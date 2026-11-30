@@ -101,6 +101,11 @@ AircraftPerf& AircraftPerf::operator=(const AircraftPerf& other)
   name = other.name;
   type = other.type;
   simulator = other.simulator;
+  simDataSource = other.simDataSource;
+  simDataCycle = other.simDataCycle;
+  navDataSource = other.navDataSource;
+  navDataCycle = other.navDataCycle;
+
   description = other.description;
 
   volume = other.volume;
@@ -254,6 +259,21 @@ void AircraftPerf::saveXmlInternal(QXmlStreamWriter& writer) const
   writer.writeTextElement(QStringLiteral("Documentation"), QStringLiteral("https://www.littlenavmap.org/lnmperf.html"));
   writer.writeEndElement(); // Header
 
+  // Nav and sim metadata =======================================================
+  writer.writeStartElement(QStringLiteral("SimData"));
+  if(!simDataCycle.isEmpty())
+    writer.writeAttribute(QStringLiteral("Cycle"), simDataCycle);
+  if(!simDataSource.isEmpty())
+    writer.writeCharacters(simDataSource);
+  writer.writeEndElement(); // SimData
+
+  writer.writeStartElement(QStringLiteral("NavData"));
+  if(!navDataCycle.isEmpty())
+    writer.writeAttribute(QStringLiteral("Cycle"), navDataCycle);
+  if(!navDataSource.isEmpty())
+    writer.writeCharacters(navDataSource);
+  writer.writeEndElement(); // NavData
+
   // Options =======================================================
   writer.writeStartElement(QStringLiteral("Options"));
   writer.writeTextElement(QStringLiteral("Name"), name);
@@ -337,6 +357,7 @@ void AircraftPerf::loadXmlInternal(atools::util::XmlStreamReader& xmlStream)
 {
   xmlStream.readUntilElement(QStringLiteral("LittleNavmap"));
   xmlStream.readUntilElement(QStringLiteral("AircraftPerf"));
+  QXmlStreamReader *reader = xmlStream.getReader();
 
   while(xmlStream.readNextStartElement())
   {
@@ -346,6 +367,17 @@ void AircraftPerf::loadXmlInternal(atools::util::XmlStreamReader& xmlStream)
       // Skip header without warning
       xmlStream.skipCurrentElement();
       continue;
+    }
+    // Simulator and navdata type and cycle =========================================
+    else if(reader->name() == QStringLiteral("SimData"))
+    {
+      simDataCycle = reader->attributes().value(QStringLiteral("Cycle")).toString();
+      simDataSource = reader->readElementText();
+    }
+    else if(reader->name() == QStringLiteral("NavData"))
+    {
+      navDataCycle = reader->attributes().value(QStringLiteral("Cycle")).toString();
+      navDataSource = reader->readElementText();
     }
     else if(xmlStream.name() == QStringLiteral("Options"))
     {
@@ -453,19 +485,6 @@ void AircraftPerf::loadIniInternal(const QString& filename)
 
   if(settings.status() != QSettings::NoError)
     throw atools::Exception(tr("Cannot open aircraft performance file \"%1\" for reading.").arg(filename));
-}
-
-void AircraftPerf::saveIni(const QString& filename)
-{
-  if(QFile::exists(filename))
-    QFile::remove(filename);
-
-  QSettings settings(filename, QSettings::IniFormat);
-  writeToSettings(settings);
-  settings.sync();
-
-  if(settings.status() != QSettings::NoError)
-    throw atools::Exception(tr("Cannot open aircraft performance file \"%1\" for writing.").arg(filename));
 }
 
 FileFormat AircraftPerf::detectFormat(const QString& filename)
@@ -711,47 +730,6 @@ void AircraftPerf::readFromSettings(const QSettings& settings)
 
   minRunwayLength = settings.value(QStringLiteral("Perf/MinRunwayLength")).toFloat();
   runwayType = runwayTypeFromStr(settings.value(QStringLiteral("Perf/RunwayType"), QStringLiteral("Soft")).toString());
-}
-
-void AircraftPerf::writeToSettings(QSettings& settings)
-{
-  settings.remove(QStringLiteral("Perf/TaxiFuelLbs"));
-  settings.remove(QStringLiteral("Perf/ReserveFuelLbs"));
-  settings.remove(QStringLiteral("Perf/ExtraFuelLbs"));
-
-  settings.setValue(QStringLiteral("Options/Metadata"), atools::programFileInfo());
-  settings.setValue(QStringLiteral("Options/ProgramVersion"), QCoreApplication::applicationVersion());
-  settings.setValue(QStringLiteral("Options/FormatVersion"), FORMAT_VERSION);
-  settings.setValue(QStringLiteral("Options/Name"), name);
-  settings.setValue(QStringLiteral("Options/AircraftType"), type);
-  settings.setValue(QStringLiteral("Options/Description"), description);
-  settings.setValue(QStringLiteral("Options/Simulator"), simulator);
-
-  settings.setValue(QStringLiteral("Options/FuelAsVolume"), volume);
-  settings.setValue(QStringLiteral("Options/JetFuel"), jetFuel);
-
-  settings.setValue(QStringLiteral("Perf/UsableFuel"), QString::number(usableFuel));
-  settings.setValue(QStringLiteral("Perf/TaxiFuelLbsGal"), QString::number(taxiFuel));
-  settings.setValue(QStringLiteral("Perf/ReserveFuelLbsGal"), QString::number(reserveFuel));
-  settings.setValue(QStringLiteral("Perf/ExtraFuelLbsGal"), QString::number(extraFuel));
-  settings.setValue(QStringLiteral("Perf/ContingencyFuelPercent"), QString::number(contingencyFuel));
-
-  settings.setValue(QStringLiteral("Perf/ClimbVertSpeedFtPerMin"), QString::number(climbVertSpeed));
-  settings.setValue(QStringLiteral("Perf/ClimbSpeedKtsTAS"), QString::number(climbSpeed));
-  settings.setValue(QStringLiteral("Perf/ClimbFuelFlowLbsGalPerHour"), QString::number(climbFuelFlow));
-
-  settings.setValue(QStringLiteral("Perf/CruiseSpeedKtsTAS"), QString::number(cruiseSpeed));
-  settings.setValue(QStringLiteral("Perf/CruiseFuelFlowLbsGalPerHour"), QString::number(cruiseFuelFlow));
-
-  settings.setValue(QStringLiteral("Perf/DescentSpeedKtsTAS"), QString::number(descentSpeed));
-  settings.setValue(QStringLiteral("Perf/DescentVertSpeedFtPerMin"), QString::number(descentVertSpeed));
-  settings.setValue(QStringLiteral("Perf/DescentFuelFlowLbsGalPerHour"), QString::number(descentFuelFlow));
-
-  settings.setValue(QStringLiteral("Perf/AlternateSpeed"), QString::number(alternateSpeed));
-  settings.setValue(QStringLiteral("Perf/AlternateFuelFlow"), QString::number(alternateFuelFlow));
-
-  settings.setValue(QStringLiteral("Perf/MinRunwayLength"), QString::number(minRunwayLength));
-  settings.setValue(QStringLiteral("Perf/RunwayType"), runwayTypeToStr(runwayType));
 }
 
 } // namespace perf

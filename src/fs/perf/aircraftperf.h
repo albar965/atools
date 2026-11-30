@@ -79,9 +79,6 @@ public:
   void loadXmlStr(const QString& string);
   void loadXmlGz(const QByteArray& bytes);
 
-  /* Save using the old INI format (<= LNM 2.4.5) */
-  void saveIni(const QString& filename);
-
   static FileFormat detectFormat(const QString& filename);
 
   /* Set all speed, fuel flow and fuel values to 0 */
@@ -334,6 +331,15 @@ public:
     simulator = value;
   }
 
+  void setMetadata(const QString& simDataSourceParam, const QString& simDataCycleParam, const QString& navDataSourceParam,
+                   const QString& navDataCycleParam)
+  {
+    simDataSource = simDataSourceParam;
+    simDataCycle = simDataCycleParam;
+    navDataSource = navDataSourceParam;
+    navDataCycle = navDataCycleParam;
+  }
+
   /* Current format */
   const static QLatin1String FORMAT_VERSION;
 
@@ -446,7 +452,6 @@ public:
 
 private:
   void readFromSettings(const QSettings& settings);
-  void writeToSettings(QSettings& settings);
   void loadIniInternal(const QString& filename);
 
   void loadXmlInternal(atools::util::XmlStreamReader& xmlStream);
@@ -455,7 +460,8 @@ private:
   bool volume, jetFuel;
   const bool DEFAULT_VOLUME = false, DEFAULT_JET_FUEL = false;
 
-  QString name, type, simulator, description;
+  QString name, type, simulator, description, simDataSource, simDataCycle, navDataSource, navDataCycle;
+
   const QString DEFAULT_NAME, DEFAULT_TYPE, DEFAULT_SIMULATOR, DEFAULT_DESCRIPTION;
 
   /* Default values set in constructor give no fuel consumption, no reserve and about 3 NM per 1000 ft climb and descent */
