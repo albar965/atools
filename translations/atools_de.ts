@@ -2375,7 +2375,7 @@ Nachtzeit: %5</translation>
         <translation> und </translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="514"/>
+        <location filename="../src/gui/application.cpp" line="524"/>
         <source>Version %5 (revision %6).</source>
         <translation>Version %5 (Revision %6).</translation>
     </message>
@@ -3486,27 +3486,27 @@ Zeile %2.</translation>
         <translation type="vanished">&lt;b&gt;Ausnahmefehler in der Datei %1 Zeile %2 aufgetreten.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;i&gt;%3&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;h3&gt;Klicken Sie OK, um die Anwendung zu beenden.&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="431"/>
+        <location filename="../src/gui/application.cpp" line="441"/>
         <source>&lt;b&gt;Caught unknown exception in file %1 line %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Press OK to exit application.&lt;/h3&gt;</source>
         <translation>&lt;b&gt;Ausnahmefehler in der Datei %1 Zeile %2 aufgetreten.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Klicken Sie OK, um die Anwendung zu beenden.&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="456"/>
+        <location filename="../src/gui/application.cpp" line="466"/>
         <source>&lt;b&gt;Contact:&lt;/b&gt;&lt;br/&gt;</source>
         <translation>&lt;b&gt;Kontakt:&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="481"/>
+        <location filename="../src/gui/application.cpp" line="491"/>
         <source>&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;</source>
         <translation>&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="485"/>
+        <location filename="../src/gui/application.cpp" line="495"/>
         <source>&lt;a href=&quot;%1&quot;&gt;%2&lt;/a&gt;&lt;br/&gt;</source>
         <translation>&lt;a href=&quot;%1&quot;&gt;%2&lt;/a&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="488"/>
+        <location filename="../src/gui/application.cpp" line="498"/>
         <source>&lt;br/&gt;</source>
         <translation>&lt;br/&gt;</translation>
     </message>
@@ -3535,7 +3535,7 @@ Zeile %2.</translation>
         <translation type="vanished">&lt;p style=&quot;white-space:pre&quot;&gt;&lt;b&gt;%1 wurde beim letzten Mal nicht sauber beendet.&lt;/b&gt;&lt;/p&gt;&lt;p style=&quot;white-space:pre&quot;&gt;Dies wurde wahrscheinlich durch einen Absturz verursacht.&lt;/p&gt;&lt;p style=&quot;white-space:pre&quot;&gt;Ein Absturzbericht wurde erstellt und mit allen zugehörigen Dateien in einem Zip-Archiv gespeichert.&lt;/p&gt;&lt;p style=&quot;white-space:pre&quot;&gt;&lt;a href=&quot;%2&quot;&gt;&lt;b&gt;Hier klicken, um das Verzeichnis zu öffnen, das den Bericht &quot;%3&quot; enthält&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;p style=&quot;white-space:pre&quot;&gt;Sie sollten diese Datei an den Autor von %4 senden, um den Absturz zu untersuchen.&lt;/p&gt;&lt;p style=&quot;white-space:pre&quot;&gt;&lt;a href=&quot;%5&quot;&gt;&lt;b&gt;Hier für Kontaktinformationen klicken&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;Jetzt im abgesicherten Modus starten, was bedeutet, dass das Laden aller Standarddateien wie Flugpläne, Fensteranordnung und andere Einstellungen, die den vorherigen Absturz verursacht haben könnten, jetzt übersprungen werden?&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="450"/>
+        <location filename="../src/gui/application.cpp" line="460"/>
         <source>&lt;b&gt;Contact:&lt;/b&gt;&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%2 - Contact and Support&lt;/a&gt;</source>
         <translation>&lt;b&gt;Kontakt:&lt;/b&gt;&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%2 - Kontakt und Unterstützung&lt;/a&gt;</translation>
     </message>
@@ -3573,32 +3573,32 @@ Zeile %2.</translation>
         <translation type="vanished">&lt;p&gt;&lt;b&gt;%1 wurde das letzte Mal nicht sauber beendet.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Dies wurde wahrscheinlich durch einen Absturz verursacht.&lt;/p&gt;&lt;p&gt;Ein Fehlerbericht wurde mit allen relevanten Dateien in ein Zip-Archiv gespeichert.&lt;/p&gt;&lt;p&gt;%2 (zum Anzeigen klicken)&lt;/p&gt;&lt;p&gt;Sie können diese Datei an den Autor von %1 senden, damit er den Absturz zu untersuchen kann.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Bitte achten Sie darauf, die neueste Version von %1 zu verwenden, bevor Sie einen Crash melden. Bitte alle Schritte beschreiben, die nötig sind um das Problem zu reproduzieren.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Klicken Sie hier für Kontaktinformationen&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;Jetzt im sicheren Modus starten, was bedeutet, das Laden aller Standarddateien wie Flugpläne, Fensteranordnung und andere Einstellungen zu überspringen, die den vorherigen Abstrurz verursacht haben können?&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="507"/>
+        <location filename="../src/gui/application.cpp" line="517"/>
         <source> 64-bit</source>
         <translation> 64-Bit</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="509"/>
+        <location filename="../src/gui/application.cpp" line="519"/>
         <source> 32-bit</source>
         <translation> 32-Bit</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="385"/>
+        <location filename="../src/gui/application.cpp" line="395"/>
         <source>&lt;b&gt;If the problem persists or occurs during startup delete all settings and database files of %1 and try again.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;If you wish to report this error attach a text copy or a screenshot of this dialog, the log file and the configuration files to your report, add all other available information and send it to the contact address below.&lt;/b&gt;&lt;br/&gt;</source>
         <translation>&lt;b&gt;Wenn der Fehler weiterhin besteht oder während des Programmstarts auftritt, löschen Sie alle Einstellungen und Datenbankdateien von %1 und versuchen Sie es erneut.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Wenn Sie diesen Fehler melden wollen, hängen Sie die Log- und Konfigurationsdateien an Ihren Bericht an, fügen alle anderen verfügbaren Informationen hinzu und senden alles an die unten genannte Kontaktadresse.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="224"/>
+        <location filename="../src/gui/application.cpp" line="220"/>
         <source>&lt;p&gt;&lt;b&gt;You pressed the Ctrl key during startup of %1 to enter the safe mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Cancel&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Sie haben beim Start von %1 die Strg-Taste gedrückt, um den abgesicherten Modus aufzurufen.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Wählen Sie die Optionen aus, die für einen sicheren Start übersprungen werden sollen, oder wählen Sie &quot;Abbrechen&quot;, um normal fortzufahren.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="228"/>
+        <location filename="../src/gui/application.cpp" line="229"/>
         <source>&lt;p&gt;&lt;b&gt;%1 did not exit cleanly the last time.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This was most likely caused by a crash.&lt;/p&gt;&lt;p&gt;A crash report was generated and saved with all related files in a Zip archive.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(click to show)&lt;/p&gt;&lt;p&gt;You might want to send this file to the author of %1 to investigate the crash.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Please make sure to use the latest version of %1 before reporting a crash and describe all steps to reproduce the problem.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Click here for contact information&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;Start in safe mode now which means to skip loading of all default files and other settings now which may have caused the previous crash?&lt;/b&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;%1 wurde beim letzten Mal nicht ordnungsgemäß beendet.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Dies wurde höchstwahrscheinlich durch einen Absturz verursacht.&lt;/p&gt;&lt;p&gt;Es wurde ein Absturzbericht erstellt und zusammen mit allen zugehörigen Dateien in einem ZIP-Archiv gespeichert.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(zum Anzeigen anklicken)&lt;/p&gt;&lt;p&gt;Sie sollten diese Datei an den Autor von %1 senden, damit dieser den Absturz untersuchen kann. &lt;/p&gt;&lt;p&gt;&lt;b&gt;Bitte sicherstellen, dass die neueste Version von %1 verwendet wird, bevor Sie einen Absturz melden, und beschreiben Sie alle Schritte, mit denen sich das Problem reproduzieren lässt.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Klicken Sie hier für Kontaktinformationen&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;Jetzt im abgesicherten Modus starten, d.&#x202f;h. das Laden aller Standarddateien und anderer Einstellungen überspringen, die den vorherigen Absturz verursacht haben könnten?&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="411"/>
+        <location filename="../src/gui/application.cpp" line="421"/>
         <source>&lt;b&gt;Caught exception in file &quot;%1&quot; line %2.&lt;/b&gt;%3%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;b&gt;Press OK to exit application.&lt;/b&gt;</source>
         <translation>&lt;b&gt;Ausnahmefehler in der Datei %1 in Zeile %2 aufgetreten.&lt;/b&gt;%3%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;b&gt;Klicken Sie OK, um die Anwendung zu beenden.&lt;/b&gt;</translation>
     </message>
