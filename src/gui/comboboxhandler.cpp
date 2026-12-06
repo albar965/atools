@@ -159,16 +159,19 @@ void ComboBoxHandler::saveState()
 
     // Remove duplicates and empty entries
     entries.removeDuplicates();
-    entries.removeAll(QStringLiteral());
+    entries.removeAll(QString());
 
     Settings::instance().setValue(settingsKey, entries);
   }
 }
 
-void ComboBoxHandler::restoreState()
+void ComboBoxHandler::restoreState(bool restoreEditField)
 {
   if(!settingsKey.isEmpty())
   {
+    if(!restoreEditField)
+      comboBox->addItem(QString());
+
     const QStringList entries = Settings::instance().valueStrList(settingsKey);
 
     for(const QString& entry : entries)

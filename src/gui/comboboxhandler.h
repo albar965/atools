@@ -53,7 +53,7 @@ public:
   /* Save or restore text entries of combo box list using given settingsKeyParam.
    * Does not save state or content of the line edit. This has to be done separately. */
   void saveState();
-  void restoreState();
+  void restoreState(bool restoreEditField);
 
   /* Show tooltips in context menu */
   void setMenuTooltipsVisible(bool newMenuTooltipsVisible)
