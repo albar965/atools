@@ -405,9 +405,9 @@ HtmlBuilder& HtmlBuilder::row2(const QString& name, const QString& value, html::
 HtmlBuilder& HtmlBuilder::td(const QString& str, html::Flags flags, QColor color)
 {
   htmlText.append(QStringLiteral("<td") %
-                  (flags.testFlag(html::ALIGN_RIGHT) ? QStringLiteral(" align=\"right\"") : QStringLiteral()) %
-                  (flags.testFlag(html::ALIGN_LEFT) ? QStringLiteral(" align=\"left\"") : QStringLiteral()) %
-                  (flags.testFlag(html::ALIGN_CENTER) ? QStringLiteral(" align=\"center\"") : QStringLiteral()) %
+                  (flags.testFlag(html::ALIGN_RIGHT) ? QStringLiteral(" align=\"right\"") : QString()) %
+                  (flags.testFlag(html::ALIGN_LEFT) ? QStringLiteral(" align=\"left\"") : QString()) %
+                  (flags.testFlag(html::ALIGN_CENTER) ? QStringLiteral(" align=\"center\"") : QString()) %
                   QStringLiteral(">"));
   text(str, flags, color);
   htmlText.append(QStringLiteral("</td>\n"));
@@ -417,9 +417,9 @@ HtmlBuilder& HtmlBuilder::td(const QString& str, html::Flags flags, QColor color
 HtmlBuilder& HtmlBuilder::tdF(html::Flags flags)
 {
   htmlText.append(QStringLiteral("<td") %
-                  (flags.testFlag(html::ALIGN_RIGHT) ? QStringLiteral(" align=\"right\"") : QStringLiteral()) %
-                  (flags.testFlag(html::ALIGN_LEFT) ? QStringLiteral(" align=\"left\"") : QStringLiteral()) %
-                  (flags.testFlag(html::ALIGN_CENTER) ? QStringLiteral(" align=\"center\"") : QStringLiteral()) %
+                  (flags.testFlag(html::ALIGN_RIGHT) ? QStringLiteral(" align=\"right\"") : QString()) %
+                  (flags.testFlag(html::ALIGN_LEFT) ? QStringLiteral(" align=\"left\"") : QString()) %
+                  (flags.testFlag(html::ALIGN_CENTER) ? QStringLiteral(" align=\"center\"") : QString()) %
                   QStringLiteral(">"));
   return *this;
 }
@@ -455,10 +455,10 @@ HtmlBuilder& HtmlBuilder::tdEnd()
 HtmlBuilder& HtmlBuilder::th(const QString& str, html::Flags flags, QColor color, int colspan)
 {
   htmlText.append(QStringLiteral("<th") %
-                  (flags.testFlag(html::ALIGN_RIGHT) ? QStringLiteral(" align=\"right\"") : QStringLiteral()) %
-                  (flags.testFlag(html::ALIGN_LEFT) ? QStringLiteral(" align=\"left\"") : QStringLiteral()) %
-                  (flags.testFlag(html::ALIGN_CENTER) ? QStringLiteral(" align=\"center\"") : QStringLiteral()) %
-                  (colspan != -1 ? QStringLiteral(" colspan=\"") % QString::number(colspan) % QStringLiteral("\"") : QStringLiteral()) %
+                  (flags.testFlag(html::ALIGN_RIGHT) ? QStringLiteral(" align=\"right\"") : QString()) %
+                  (flags.testFlag(html::ALIGN_LEFT) ? QStringLiteral(" align=\"left\"") : QString()) %
+                  (flags.testFlag(html::ALIGN_CENTER) ? QStringLiteral(" align=\"center\"") : QString()) %
+                  (colspan != -1 ? QStringLiteral(" colspan=\"") % QString::number(colspan) % QStringLiteral("\"") : QString()) %
                   QStringLiteral(">"));
   text(str, flags, color);
   htmlText.append(QStringLiteral("</th>\n"));
@@ -547,7 +547,7 @@ HtmlBuilder& HtmlBuilder::tableEndIf()
 HtmlBuilder& HtmlBuilder::h(int level, const QString& str, html::Flags flags, QColor color, const QString& id)
 {
   QString num = QString::number(level);
-  htmlText.append(QStringLiteral("<h") % num % (id.isEmpty() ? QStringLiteral() : QStringLiteral(" id=\"") %
+  htmlText.append(QStringLiteral("<h") % num % (id.isEmpty() ? QString() : QStringLiteral(" id=\"") %
                                                 id % QStringLiteral("\"")) % QStringLiteral(">") % txt(str, flags, color, QColor()));
   return *this;
 }
@@ -789,7 +789,7 @@ QString HtmlBuilder::anchor(const QString& text, const QString& href, html::Flag
     return styleStart % txt(atools::elideTextShortMiddle(text, elideText), flags,
                             QApplication::palette().color(QPalette::Disabled, QPalette::WindowText), QColor()) % styleEnd;
   else
-    return QStringLiteral("<a") % (href.isEmpty() ? QStringLiteral() : QStringLiteral(" href=\"") %
+    return QStringLiteral("<a") % (href.isEmpty() ? QString() : QStringLiteral(" href=\"") %
                                    href % QStringLiteral("\"")) % QStringLiteral(">") % styleStart %
            txt(atools::elideTextShortMiddle(text, elideText), flags, color, QColor()) % styleEnd % QStringLiteral("</a>");
 }
@@ -820,7 +820,7 @@ QString HtmlBuilder::aFileName(const QString& filepath, html::Flags flags, QColo
 
 HtmlBuilder& HtmlBuilder::img(const QIcon& icon, QSize size)
 {
-  return img(icon, QStringLiteral(), QStringLiteral(), size);
+  return img(icon, QString(), QString(), size);
 }
 
 HtmlBuilder& HtmlBuilder::img(const QIcon& icon, const QString& alt, const QString& style, QSize size)
@@ -843,17 +843,17 @@ HtmlBuilder& HtmlBuilder::img(const QIcon& icon, const QString& alt, const QStri
 
 HtmlBuilder& HtmlBuilder::img(const QString& src, QSize size)
 {
-  return img(src, QStringLiteral(), QStringLiteral(), size);
+  return img(src, QString(), QString(), size);
 }
 
 HtmlBuilder& HtmlBuilder::img(const QString& src, const QString& alt, const QString& style, QSize size)
 {
   QString widthAtt = size.width() > 0 ?
-                     QStringLiteral(" width=\"") % QString::number(size.width()) % QStringLiteral("\"") : QStringLiteral();
+                     QStringLiteral(" width=\"") % QString::number(size.width()) % QStringLiteral("\"") : QString();
   QString heightAtt = size.height() > 0 ?
-                      QStringLiteral(" height=\"") % QString::number(size.height()) % QStringLiteral("\"") : QStringLiteral();
-  QString altAtt = alt.isEmpty() ? QStringLiteral() : QStringLiteral(" alt=\"") % alt % QStringLiteral("\"");
-  QString styleAtt = style.isEmpty() ? QStringLiteral() : QStringLiteral(" style=\"") % style % QStringLiteral("\"");
+                      QStringLiteral(" height=\"") % QString::number(size.height()) % QStringLiteral("\"") : QString();
+  QString altAtt = alt.isEmpty() ? QString() : QStringLiteral(" alt=\"") % alt % QStringLiteral("\"");
+  QString styleAtt = style.isEmpty() ? QString() : QStringLiteral(" style=\"") % style % QStringLiteral("\"");
 
   htmlText.append(QStringLiteral("<img src='") % src %
                   QStringLiteral("'") % styleAtt % altAtt % widthAtt % heightAtt % QStringLiteral("/>"));
@@ -863,7 +863,7 @@ HtmlBuilder& HtmlBuilder::img(const QString& src, const QString& alt, const QStr
 
 HtmlBuilder& HtmlBuilder::imgText(const QString& src, QSize size, const QString& label, html::Flags flags, QColor color)
 {
-  return imgText(src, QStringLiteral(), QStringLiteral(), size, label, flags, color);
+  return imgText(src, QString(), QString(), size, label, flags, color);
 }
 
 HtmlBuilder& HtmlBuilder::imgText(const QString& src, const QString& alt, const QString& style, QSize size, const QString& label,
@@ -874,7 +874,7 @@ HtmlBuilder& HtmlBuilder::imgText(const QString& src, const QString& alt, const 
 
 HtmlBuilder& HtmlBuilder::imgText(const QIcon& icon, QSize size, const QString& label, html::Flags flags, QColor color)
 {
-  return imgText(icon, QStringLiteral(), QStringLiteral(), size, label, flags, color);
+  return imgText(icon, QString(), QString(), size, label, flags, color);
 }
 
 HtmlBuilder& HtmlBuilder::imgText(const QIcon& icon, const QString& alt, const QString& style, QSize size, const QString& label,

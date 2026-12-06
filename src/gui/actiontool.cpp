@@ -72,7 +72,7 @@ void ActionTool::finishTexts(const QString& objectText)
   for(QAction *action : std::as_const(stateSaver->actions))
   {
     if(action->text().contains("%1"))
-      action->setText(action->text().arg(action->isEnabled() ? objectText : QStringLiteral()));
+      action->setText(action->text().arg(action->isEnabled() ? objectText : QString()));
     action->setText(action->text().replace(QStringLiteral("  "), QStringLiteral(" ")));
   }
 }

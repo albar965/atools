@@ -81,13 +81,13 @@ void Metar::parseAll(bool useTimestamp)
 void Metar::clearAll()
 {
   station.resetParsed();
-  station.setMetar(QStringLiteral());
+  station.setMetar(QString());
 
   interpolated.resetParsed();
-  interpolated.setMetar(QStringLiteral());
+  interpolated.setMetar(QString());
 
   nearest.resetParsed();
-  nearest.setMetar(QStringLiteral());
+  nearest.setMetar(QString());
 }
 
 void Metar::cleanFsxP3dAll()

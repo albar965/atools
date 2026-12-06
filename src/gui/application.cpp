@@ -138,7 +138,7 @@ void Application::addStartupOptionStrIf(const QString& key, const QString& value
 void Application::addStartupOptionBoolIf(const QString& key, bool value)
 {
   if(value)
-    startupOptions->setPropertyStr(key, QStringLiteral());
+    startupOptions->setPropertyStr(key, QString());
 }
 
 void Application::addStartupOptionStrList(const QString& key, const QStringList& value)

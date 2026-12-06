@@ -119,7 +119,7 @@ GlobeReader::GlobeReader(const QString& dataDirParam)
   : dataCache(CACHE_MAX_BYTES_DEFAULT), dataDir(dataDirParam)
 {
   // Fill lists with empty values
-  dataFilenames.fill(QStringLiteral(), NUM_DATAFILES);
+  dataFilenames.fill(QString(), NUM_DATAFILES);
 }
 
 GlobeReader::~GlobeReader()

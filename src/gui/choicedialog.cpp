@@ -69,7 +69,7 @@ ChoiceDialog::~ChoiceDialog()
 
 void ChoiceDialog::addCheckBoxHiddenById(ChoiceDialogIdType id)
 {
-  addCheckBoxById(id, QStringLiteral(), QStringLiteral(), false /* checked*/, true /* disabled */, true /* hidden */);
+  addCheckBoxById(id, QString(), QString(), false /* checked*/, true /* disabled */, true /* hidden */);
 }
 
 void ChoiceDialog::addWidgetById(ChoiceDialogIdType id, QWidget *widget)
@@ -98,7 +98,7 @@ void ChoiceDialog::addCheckBoxById(ChoiceDialogIdType id, const QString& text, c
 
 void ChoiceDialog::addRadioButtonHiddenById(ChoiceDialogIdType id, ChoiceDialogGroupType groupId)
 {
-  addRadioButtonById(id, groupId, QStringLiteral(), QStringLiteral(), false /* checked*/, true /* disabled */, true /* hidden */);
+  addRadioButtonById(id, groupId, QString(), QString(), false /* checked*/, true /* disabled */, true /* hidden */);
 }
 
 void ChoiceDialog::addRadioButtonById(ChoiceDialogIdType id, ChoiceDialogGroupType groupId, const QString& text, const QString& tooltip,

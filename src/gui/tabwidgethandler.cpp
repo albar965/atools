@@ -214,7 +214,7 @@ void TabWidgetHandler::tableContextMenu(const QPoint& pos)
   QMenu menu;
 
   // Create close this tab action
-  QAction *closeAction = new QAction(QStringLiteral(), &menu);
+  QAction *closeAction = new QAction(QString(), &menu);
   int index = tabWidget->tabBar()->tabAt(pos);
   if(index != -1 && tabWidget->count() > 1)
     // Enabled
@@ -372,7 +372,7 @@ int TabWidgetHandler::getCurrentTabId() const
 
 QString TabWidgetHandler::getCurrentTabText() const
 {
-  return tabWidget->currentIndex() == -1 ? QStringLiteral() : tabWidget->tabText(tabWidget->currentIndex());
+  return tabWidget->currentIndex() == -1 ? QString() : tabWidget->tabText(tabWidget->currentIndex());
 }
 
 void TabWidgetHandler::setCurrentTab(int id, bool left)

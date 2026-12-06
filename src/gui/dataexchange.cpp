@@ -201,7 +201,7 @@ DataExchange::DataExchange(const QString& programGuid, bool noDataExchange, bool
 
           if(!properties.contains(atools::gui::dataexchange::STARTUP_COMMAND_QUIT))
             // Always raise other window except on quit
-            properties.setPropertyStr(atools::gui::dataexchange::STARTUP_COMMAND_ACTIVATE, QStringLiteral());
+            properties.setPropertyStr(atools::gui::dataexchange::STARTUP_COMMAND_ACTIVATE, QString());
 
           if(verbose)
             qDebug() << Q_FUNC_INFO << "Sending" << properties;

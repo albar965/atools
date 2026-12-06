@@ -77,7 +77,7 @@ void WidgetTool::clear()
     else if(QTextEdit *textEdit = dynamic_cast<QTextEdit *>(widget))
       textEdit->clear();
     else if(QAction *action = dynamic_cast<QAction *>(widget))
-      action->setText(QStringLiteral());
+      action->setText(QString());
   }
 }
 

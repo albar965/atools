@@ -117,7 +117,7 @@ ListWidgetIndex::ListWidgetIndex(QSplitter *splitterWidgetParam, QListWidget *li
 ListWidgetIndex::~ListWidgetIndex()
 {
   disconnect(listWidget);
-  setLabel(QStringLiteral());
+  setLabel(QString());
   delete tooltipLabel;
   delete map;
 }
@@ -134,7 +134,7 @@ void ListWidgetIndex::updateLabelStyle()
 
 void ListWidgetIndex::resetView()
 {
-  setLabel(QStringLiteral());
+  setLabel(QString());
 
   // Restore visibility
   for(int i = 0; i < listWidget->count(); i++)
@@ -487,7 +487,7 @@ QStringList ListWidgetIndex::cleanTextList(const QStringList& texts)
     for(const QString& text : texts)
       cleanTexts.append(cleanText(text).split(' '));
 
-    cleanTexts.removeAll(QStringLiteral());
+    cleanTexts.removeAll(QString());
   }
   return cleanTexts;
 }

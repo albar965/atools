@@ -68,7 +68,7 @@ QString nodeTypeToStr(atools::routing::NodeType type)
   else if(type == atools::routing::NODE_DESTINATION)
     return "NODE_DESTINATION";
 
-  return QStringLiteral();
+  return QString();
 }
 
 QString nodeConnectionsToStr(NodeConnection con)

@@ -483,7 +483,7 @@ void XpAirportReader::bindTaxiEdge(const QStringList& line, const atools::fs::xp
   airportRect.extend(start);
   airportRect.extend(end);
 
-  QString name = line.size() > te::NAME ? at(line, te::NAME).simplified() : QStringLiteral();
+  QString name = line.size() > te::NAME ? at(line, te::NAME).simplified() : QString();
 
   // Filter out the various garbage names
   QString nameCompare = name.toUpper();
@@ -793,7 +793,7 @@ void XpAirportReader::writeStartupLocation(const QStringList& line, const atools
     // else if(type == QStringLiteral("misc"))
 
     // Need at least an empty string bound
-    insertParkingQuery->bindValue(QStringLiteral(":type"), QStringLiteral());
+    insertParkingQuery->bindValue(QStringLiteral(":type"), QString());
   }
 
   // has_jetway integer not null,     -- 1 if the parking has a jetway attached
@@ -969,7 +969,7 @@ void XpAirportReader::writeStartup(const QStringList& line, const atools::fs::xp
   insertParkingQuery->bindNullStr(":airline_codes");
   insertParkingQuery->bindValue(":name", mid(line, s::NAME, true /* ignore error */));
   insertParkingQuery->bindValue(":has_jetway", 0);
-  insertParkingQuery->bindValue(":type", QStringLiteral());
+  insertParkingQuery->bindValue(":type", QString());
 
   finishStartupLocation();
 }
@@ -1543,7 +1543,7 @@ void XpAirportReader::bindAirport(const QStringList& line, AirportRowCode rowCod
     bool military = atools::fs::util::isNameMilitary(name);
 
     // Remove [H], [S], [g], [x] and [mil] indicators
-    name.replace(REPLACE_SPECIAL_REGEXP, QStringLiteral());
+    name.replace(REPLACE_SPECIAL_REGEXP, QString());
 
     // Check military before converting to caps
     name = atools::fs::util::capAirportName(name.simplified());
@@ -1810,7 +1810,7 @@ void XpAirportReader::initQueries()
   insertRunwayQuery->prepare(util.buildInsertStatement(QStringLiteral("runway")));
 
   insertRunwayEndQuery = new SqlQuery(db);
-  insertRunwayEndQuery->prepare(util.buildInsertStatement(QStringLiteral("runway_end"), QStringLiteral(), {QStringLiteral("num_strobes")}));
+  insertRunwayEndQuery->prepare(util.buildInsertStatement(QStringLiteral("runway_end"), QString(), {QStringLiteral("num_strobes")}));
 
   insertHelipadQuery = new SqlQuery(db);
   insertHelipadQuery->prepare(util.buildInsertStatement(QStringLiteral("helipad")));
@@ -1822,15 +1822,15 @@ void XpAirportReader::initQueries()
   insertStartQuery->prepare(util.buildInsertStatement(QStringLiteral("start")));
 
   insertParkingQuery = new SqlQuery(db);
-  insertParkingQuery->prepare(util.buildInsertStatement(QStringLiteral("parking"), QStringLiteral(), {QStringLiteral("pushback")}));
+  insertParkingQuery->prepare(util.buildInsertStatement(QStringLiteral("parking"), QString(), {QStringLiteral("pushback")}));
 
   insertApronQuery = new SqlQuery(db);
-  insertApronQuery->prepare(util.buildInsertStatement(QStringLiteral("apron"), QStringLiteral(),
+  insertApronQuery->prepare(util.buildInsertStatement(QStringLiteral("apron"), QString(),
                                                       {QStringLiteral("vertices"), QStringLiteral("vertices2"),
                                                        QStringLiteral("triangles")}));
 
   insertTaxiQuery = new SqlQuery(db);
-  insertTaxiQuery->prepare(util.buildInsertStatement(QStringLiteral("taxi_path"), QStringLiteral(),
+  insertTaxiQuery->prepare(util.buildInsertStatement(QStringLiteral("taxi_path"), QString(),
                                                      {QStringLiteral("start_dir"), QStringLiteral("end_dir")}));
 
   insertAirportFileQuery = new SqlQuery(db);

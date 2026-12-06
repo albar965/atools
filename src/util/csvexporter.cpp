@@ -77,7 +77,7 @@ void CsvExporter::exportColumns(QTextStream& stream, int row)
 
   stream << exporter->getResultSetRow(variantList) %
     (additionalHeaders.isEmpty() ||
-     !additionalFieldFunction ? QStringLiteral() : ';' % additionalFieldFunction(row).join(';')) << Qt::endl;
+     !additionalFieldFunction ? QString() : ';' % additionalFieldFunction(row).join(';')) << Qt::endl;
 
   numRowsExported++;
 }
@@ -152,12 +152,12 @@ QString CsvExporter::buildHeader() const
 
     if(isExported(columnLogicalIndex))
       headers.append(model->headerData(columnLogicalIndex, Qt::Horizontal).toString().
-                     replace(QStringLiteral("-\n"), QStringLiteral()).replace('\n', ' '));
+                     replace(QStringLiteral("-\n"), QString()).replace('\n', ' '));
   }
 
   return exporter->getResultSetHeader(headers) %
          (additionalHeaders.isEmpty() ||
-          !additionalFieldFunction ? QStringLiteral() : ';' % additionalHeaders.join(';'));
+          !additionalFieldFunction ? QString() : ';' % additionalHeaders.join(';'));
 }
 
 } // namespace util

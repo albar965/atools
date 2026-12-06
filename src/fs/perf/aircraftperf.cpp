@@ -174,7 +174,7 @@ void AircraftPerf::resetToDefault(const QString& simulatorParam)
 
 void AircraftPerf::setNull()
 {
-  resetToDefault(QStringLiteral());
+  resetToDefault(QString());
 
   // Set only relevant values back to null
   taxiFuel = reserveFuel = extraFuel = contingencyFuel =

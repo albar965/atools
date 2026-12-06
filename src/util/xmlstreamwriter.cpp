@@ -186,7 +186,7 @@ void XmlStreamWriter::checkError()
   {
     // Try to get filename for report
     QFileDevice *df = dynamic_cast<QFileDevice *>(writer->device());
-    QString name = df != nullptr ? df->fileName() : QStringLiteral();
+    QString name = df != nullptr ? df->fileName() : QString();
 
     QString msg = tr("Error writing \"%1\"").arg(name);
     qWarning() << Q_FUNC_INFO << msg;

@@ -425,7 +425,7 @@ static const QHash<QString, QString> NAME_CODE_MAP({
 QString runwayFlags(QString runway, bool& prefixRw, bool& noPrefixNull, bool& suffixTrue)
 {
   if(runway.isEmpty())
-    return QStringLiteral();
+    return QString();
 
   prefixRw = runway.startsWith(QStringLiteral("RW"));
   if(prefixRw)
@@ -514,7 +514,7 @@ bool isNameMilitary(QString airportName)
 QString capWaypointNameString(const QString& ident, const QString& name, bool emptyIfEqual)
 {
   if(ident == name)
-    return emptyIfEqual ? QStringLiteral() : name;
+    return emptyIfEqual ? QString() : name;
   else
   {
     if(name.contains('('))
@@ -561,7 +561,7 @@ QString adjustMsfsUserWpName(QString name, int length, int *number)
   static const QRegularExpression USER_WP_NAME_REGEXP_MSFS("[^A-Za-z0-9\\ \\/\\(\\)\\=\\?\\;\\,\\:\\.\\_\\-\\*]");
 
   name = atools::normalizeStr(name);
-  name.replace(USER_WP_NAME_REGEXP_MSFS, QStringLiteral());
+  name.replace(USER_WP_NAME_REGEXP_MSFS, QString());
   name = name.left(length).trimmed();
   if(name.isEmpty())
   {
@@ -576,7 +576,7 @@ QString adjustMsfsUserWpName(QString name, int length, int *number)
 QString adjustIdent(QString ident, int length, int id)
 {
   static const QRegularExpression IDENT_REGEXP("[^A-Z0-9]");
-  ident = ident.toUpper().replace(IDENT_REGEXP, QStringLiteral()).left(length);
+  ident = ident.toUpper().replace(IDENT_REGEXP, QString()).left(length);
   if(ident.isEmpty())
   {
     if(id != -1)
@@ -590,7 +590,7 @@ QString adjustIdent(QString ident, int length, int id)
 QString adjustRegion(QString region)
 {
   static const QRegularExpression IDENT_REGEXP("[^A-Z0-9]");
-  region = region.toUpper().replace(IDENT_REGEXP, QStringLiteral()).left(2);
+  region = region.toUpper().replace(IDENT_REGEXP, QString()).left(2);
   if(region.length() != 2)
     region = QStringLiteral("ZZ");
   return region.toUpper();
@@ -882,7 +882,7 @@ QString runwayBestFitFromList(const QString& runwayName, const QStringList& airp
     }
   }
 
-  return QStringLiteral();
+  return QString();
 }
 
 QString runwayBestFit(const QString& runwayName, const QStringList& airportRunwayNames)
@@ -913,7 +913,7 @@ QString runwayBestFit(const QString& runwayName, const QStringList& airportRunwa
     }
   }
 
-  return QStringLiteral();
+  return QString();
 }
 
 QString runwayDesignatorLong(const QString& designatorName)
@@ -1272,7 +1272,7 @@ QString runwayNumber(const QString& runwayName)
   if(atools::fs::util::runwayNameSplitNum(runwayName, &number))
     return QString::number(number);
   else
-    return QStringLiteral();
+    return QString();
 }
 
 QString runwayDesignator(const QString& runwayName)
@@ -1281,7 +1281,7 @@ QString runwayDesignator(const QString& runwayName)
   if(atools::fs::util::runwayNameSplitNum(runwayName, nullptr, &designator))
     return atools::fs::util::runwayDesignatorLong(designator);
   else
-    return QStringLiteral();
+    return QString();
 }
 
 QString capAdminName(const QString& str)

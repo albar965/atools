@@ -272,7 +272,7 @@ void HttpDownloader::downloadProgressInternal(qint64 bytesReceived, qint64 bytes
 
 QString HttpDownloader::curUrl()
 {
-  return reply != nullptr ? reply->url().toString() : QStringLiteral();
+  return reply != nullptr ? reply->url().toString() : QString();
 }
 
 void HttpDownloader::httpFinished()

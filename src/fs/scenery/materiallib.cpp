@@ -59,7 +59,7 @@ void MaterialLib::readCommunity(const QString& basePath)
       qCritical() << "Caught unknown exception reading" << filepath;
       progressHandler->reportError();
       if(sceneryErrors != nullptr)
-        sceneryErrors->appendFileError(SceneryFileError(filepath, QStringLiteral()));
+        sceneryErrors->appendFileError(SceneryFileError(filepath, QString()));
     }
   }
 }
@@ -89,7 +89,7 @@ void MaterialLib::readOfficial(const QString& basePath)
       qCritical() << "Caught unknown exception reading" << filepath;
       progressHandler->reportError();
       if(sceneryErrors != nullptr)
-        sceneryErrors->appendFileError(SceneryFileError(filepath, QStringLiteral()));
+        sceneryErrors->appendFileError(SceneryFileError(filepath, QString()));
     }
   }
 
@@ -115,7 +115,7 @@ void MaterialLib::readOfficial(const QString& basePath)
       qCritical() << "Caught unknown exception reading" << filepath;
       progressHandler->reportError();
       if(sceneryErrors != nullptr)
-        sceneryErrors->appendFileError(SceneryFileError(filepath, QStringLiteral()));
+        sceneryErrors->appendFileError(SceneryFileError(filepath, QString()));
     }
   }
 }

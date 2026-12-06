@@ -517,7 +517,7 @@ void changeWidgetColor(QPushButton *button, QColor backgroundColor)
     button->setPalette(palette);
   }
   else
-    button->setStyleSheet(QStringLiteral());
+    button->setStyleSheet(QString());
 #else
   QPalette palette = button->palette();
   palette.setColor(QPalette::Button, backgroundColor);

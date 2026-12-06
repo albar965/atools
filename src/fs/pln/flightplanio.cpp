@@ -1532,16 +1532,16 @@ void FlightplanIO::loadPln(atools::fs::pln::Flightplan& plan, const QString& fil
     {
       // Clear airway of departure airport to avoid problems from third party tools
       // like PFPX that abuse the airway name to add approach procedures
-      plan.first().setAirway(QStringLiteral());
+      plan.first().setAirway(QString());
 
       if(plan.size() > 1)
       {
         // Clear airway to first waypoint
-        plan[1].setAirway(QStringLiteral());
+        plan[1].setAirway(QString());
 
         if(plan.constLast().getWaypointType() == entry::AIRPORT)
           // Clear airway to destination
-          plan.last().setAirway(QStringLiteral());
+          plan.last().setAirway(QString());
       }
 
       // Collect MSFS procedure information from all legs ========================================
@@ -1593,8 +1593,8 @@ void FlightplanIO::loadPln(atools::fs::pln::Flightplan& plan, const QString& fil
         if(i == plan.size() - 1)
         {
           // Clear procedure information in destination airport to prevent deletion further down
-          entry.setApproach(QStringLiteral(), QStringLiteral(), QStringLiteral());
-          entry.setRunway(QStringLiteral(), QStringLiteral());
+          entry.setApproach(QString(), QString(), QString());
+          entry.setRunway(QString(), QString());
         }
       } // for(int i = 0; i < plan.size(); i++)
     } // if(!plan.isEmpty() && format != atools::fs::pln::MSFS_PLN_2024)
@@ -1858,7 +1858,7 @@ void FlightplanIO::writeElementPosIf(QXmlStreamWriter& writer, const atools::geo
   else
   {
     QFileDevice *df = dynamic_cast<QFileDevice *>(writer.device());
-    QString filename = df != nullptr ? df->fileName() : QStringLiteral();
+    QString filename = df != nullptr ? df->fileName() : QString();
     qWarning() << Q_FUNC_INFO << "Position invalid" << "in file" << filename;
   }
 }
@@ -2123,10 +2123,10 @@ void FlightplanIO::savePlnInternal(const Flightplan& plan, const QString& filena
     writer.writeTextElement(QStringLiteral("DepartureID"), plan.departureIdent);
     // Use parking position
     writer.writeTextElement(QStringLiteral("DepartureLLA"), plan.getDepartureParkingPosition().isValid() ?
-                            plan.getDepartureParkingPosition().toLongString(starDeg) : QStringLiteral());
+                            plan.getDepartureParkingPosition().toLongString(starDeg) : QString());
     writer.writeTextElement(QStringLiteral("DestinationID"), plan.destinationIdent);
     writer.writeTextElement(QStringLiteral("DestinationLLA"),
-                            plan.destinationPos.isValid() ? plan.destinationPos.toLongString(starDeg) : QStringLiteral());
+                            plan.destinationPos.isValid() ? plan.destinationPos.toLongString(starDeg) : QString());
     writer.writeTextElement(QStringLiteral("Descr"), plan.getDescr());
   }
   else
@@ -2765,19 +2765,19 @@ void FlightplanIO::saveFlpInternal(const atools::fs::pln::Flightplan& plan, cons
     }
 
     // Departure - SID ============================================
-    saveFlpKeyValue(stream, pln, QStringLiteral(), QStringLiteral("SID"), SID);
-    saveFlpKeyValue(stream, pln, QStringLiteral(), alternateFmt ? QStringLiteral("SIDEnrTrans") : QStringLiteral("SID_Trans"), SID_TRANS);
+    saveFlpKeyValue(stream, pln, QString(), QStringLiteral("SID"), SID);
+    saveFlpKeyValue(stream, pln, QString(), alternateFmt ? QStringLiteral("SIDEnrTrans") : QStringLiteral("SID_Trans"), SID_TRANS);
 
     // Arrival STAR ============================================
-    saveFlpKeyValue(stream, pln, QStringLiteral(), QStringLiteral("STAR"), STAR);
-    saveFlpKeyValue(stream, pln, QStringLiteral(), alternateFmt ? QStringLiteral("EnrSTARTrans") : QStringLiteral("STAR_Trans"),
+    saveFlpKeyValue(stream, pln, QString(), QStringLiteral("STAR"), STAR);
+    saveFlpKeyValue(stream, pln, QString(), alternateFmt ? QStringLiteral("EnrSTARTrans") : QStringLiteral("STAR_Trans"),
                     STAR_TRANS);
     if(alternateFmt)
       stream << "STARApprTrans=" << Qt::endl;
 
     // Arrival approach and transition ============================================
-    saveFlpKeyValue(stream, pln, QStringLiteral(), alternateFmt ? QStringLiteral("Appr_Trans") : QStringLiteral("APPR_Trans"), TRANSITION);
-    saveFlpKeyValue(stream, pln, QStringLiteral(), QStringLiteral("RwyArrFinal"), APPROACH_ARINC);
+    saveFlpKeyValue(stream, pln, QString(), alternateFmt ? QStringLiteral("Appr_Trans") : QStringLiteral("APPR_Trans"), TRANSITION);
+    saveFlpKeyValue(stream, pln, QString(), QStringLiteral("RwyArrFinal"), APPROACH_ARINC);
 
     if(alternateFmt)
     {
@@ -3858,7 +3858,7 @@ void FlightplanIO::saveFpr(const atools::fs::pln::Flightplan& plan, const QStrin
       leg->legSegType = fpr::NavSystem_LEG_SEGMENT_FP_CRS;
 
       writeBinaryString(leg->legType, QStringLiteral("TF"), sizeof(leg->legType));
-      writeBinaryString(leg->transition, QStringLiteral(), sizeof(leg->transition));
+      writeBinaryString(leg->transition, QString(), sizeof(leg->transition));
       writeBinaryString(leg->waypoint.designator, entry.getIdent(), sizeof(leg->waypoint.designator));
       writeBinaryString(leg->waypoint.fullName, entry.getName(), sizeof(leg->waypoint.fullName));
 
@@ -4103,8 +4103,8 @@ void FlightplanIO::saveGarminFpl(atools::fs::pln::Flightplan plan, const QString
 
       if(i > 0 && i < plan.size() - 1)
       {
-        entry.setAirway(QStringLiteral());
-        entry.setRegion(QStringLiteral());
+        entry.setAirway(QString());
+        entry.setRegion(QString());
         entry.setIdent(entry.getIdent());
         entry.setWaypointType(entry::USER);
       }
@@ -4159,7 +4159,7 @@ void FlightplanIO::saveGarminFpl(atools::fs::pln::Flightplan plan, const QString
         ident = entry.getIdent();
 
         // Remove all invalid characters
-        ident.replace(INVALID_REGEXP, QStringLiteral());
+        ident.replace(INVALID_REGEXP, QString());
         ident = ident.left(12);
 
         if(ident.isEmpty() || addedUserWaypoints.contains(ident))
@@ -4222,7 +4222,7 @@ void FlightplanIO::saveGarminFpl(atools::fs::pln::Flightplan plan, const QString
       writer.writeTextElement(QStringLiteral("lat"), QString::number(pos.getLatY(), 'f', 6));
       writer.writeTextElement(QStringLiteral("lon"), QString::number(pos.getLonX(), 'f', 6));
 
-      writer.writeTextElement(QStringLiteral("comment"), QStringLiteral());
+      writer.writeTextElement(QStringLiteral("comment"), QString());
 
       writer.writeEndElement(); // waypoint
     }
@@ -4314,7 +4314,7 @@ void FlightplanIO::loadGarminGfp(atools::fs::pln::Flightplan& plan, const QStrin
 
     // Read line and remove header
     QString line = stream.readLine();
-    line.replace(QStringLiteral("FPN/RI:"), QStringLiteral());
+    line.replace(QStringLiteral("FPN/RI:"), QString());
 
     // Loop through keys and values
     QString lastKey;
@@ -4655,7 +4655,7 @@ QString FlightplanIO::gnsType(const atools::fs::pln::FlightplanEntry& entry) con
       return QStringLiteral("NDB");
       // <xsd:enumeration value="INT-VRP" /> ignored
   }
-  return QStringLiteral();
+  return QString();
 }
 
 void FlightplanIO::writeBinaryString(char *mem, QString str, int length) const

@@ -221,7 +221,7 @@ int UserdataManager::importCsv(const QStringList& filepaths, atools::fs::userdat
       QString idBinding(QStringLiteral(":") % idColumnName);
 
       // Autogenerate id
-      QString insert = SqlUtil(db).buildInsertStatement(tableName, QStringLiteral(), QStringList(), true /* namedBindings */);
+      QString insert = SqlUtil(db).buildInsertStatement(tableName, QString(), QStringList(), true /* namedBindings */);
       SqlQuery insertQuery(db);
       insertQuery.prepare(insert);
 
@@ -239,7 +239,7 @@ int UserdataManager::importCsv(const QStringList& filepaths, atools::fs::userdat
 
         if(lineNum == 1)
         {
-          QString header = QString(line).simplified().replace(' ', QStringLiteral()).replace('"', QStringLiteral()).toLower();
+          QString header = QString(line).simplified().replace(' ', QString()).replace('"', QString()).toLower();
           if(flags & CSV_HEADER || header.startsWith(QStringLiteral("type,name,ident,latitude,longitude")))
           {
             lineNum++;
@@ -335,7 +335,7 @@ int UserdataManager::importXplane(const QString& filepath)
     atools::sql::DataManagerUndoHandler undoHandler(this, id);
     QString idBinding(QStringLiteral(":") % idColumnName);
 
-    QString insert = SqlUtil(db).buildInsertStatement(tableName, QStringLiteral(),
+    QString insert = SqlUtil(db).buildInsertStatement(tableName, QString(),
                                                       {QStringLiteral("description"), QStringLiteral("altitude")},
                                                       true /* namedBindings */);
     SqlQuery insertQuery(db);
@@ -374,7 +374,7 @@ int UserdataManager::importXplane(const QString& filepath)
       QStringList tags;
       tags.append(at(cols, xp::AIRPORT, true /* nowarn */));
       tags.append(atools::fs::util::waypointFlagsFromXplane(at(cols, xp::FLAGS, true /* nowarn */)).replace(' ', '_'));
-      tags.removeAll(QStringLiteral());
+      tags.removeAll(QString());
 
       insertQuery.bindValue(idBinding, id++);
       insertQuery.bindValue(QStringLiteral(":type"), QStringLiteral("Waypoint"));
@@ -438,7 +438,7 @@ int UserdataManager::importGarmin(const QString& filepath)
     atools::sql::DataManagerUndoHandler undoHandler(this, id);
     QString idBinding(QStringLiteral(":") % idColumnName);
 
-    QString insert = SqlUtil(db).buildInsertStatement(tableName, QStringLiteral(),
+    QString insert = SqlUtil(db).buildInsertStatement(tableName, QString(),
                                                       {QStringLiteral("description"), QStringLiteral("altitude"), QStringLiteral("region")},
                                                       true /* namedBindings */);
     SqlQuery insertQuery(db);

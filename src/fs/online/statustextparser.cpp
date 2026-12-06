@@ -141,7 +141,7 @@ QString StatusTextParser::getRandomUrl(bool& gzipped, bool& json)
     return urlList.at(curUrlIndex);
   }
   else
-    return QStringLiteral();
+    return QString();
 }
 
 QString StatusTextParser::getRandomVoiceUrl()
@@ -152,7 +152,7 @@ QString StatusTextParser::getRandomVoiceUrl()
     return urlListVoice.at(curVoiceUrlIndex);
   }
   else
-    return QStringLiteral();
+    return QString();
 }
 
 } // namespace online

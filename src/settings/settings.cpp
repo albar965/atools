@@ -193,7 +193,7 @@ QString Settings::getOverloadedLocalPath(const QString& filename, bool ignoreMis
   else if(!ignoreMissing)
     errorMessages.append(QStringLiteral("Settings::getOverloadedPath: cannot resolve path \"%1\"").arg(filename));
 
-  return QStringLiteral();
+  return QString();
 }
 
 QString Settings::getOverloadedPath(const QString& filename, bool ignoreMissing)
@@ -210,7 +210,7 @@ QString Settings::getOverloadedPath(const QString& filename, bool ignoreMissing)
   else if(!ignoreMissing)
     errorMessages.append(QStringLiteral("Settings::getOverloadedPath: cannot resolve path \"%1\"").arg(filename));
 
-  return QStringLiteral();
+  return QString();
 }
 
 QVariant Settings::getAndStoreValue(const QString& key, const QVariant& defaultValue) const

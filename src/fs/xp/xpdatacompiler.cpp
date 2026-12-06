@@ -87,7 +87,7 @@ XpDataCompiler::XpDataCompiler(sql::SqlDatabase& sqlDb, const NavDatabaseOptions
   : options(opts), db(sqlDb), progress(progressHandler), errors(navdatabaseErrors)
 {
   // Build base for earth_fix.dat earth_awy.dat and earth_nav.dat - these files have to match and exist in the same folder
-  basePath = buildBasePath(options, QStringLiteral());
+  basePath = buildBasePath(options, QString());
 
   qInfo() << Q_FUNC_INFO << "Using X-Plane data path" << basePath;
 
@@ -630,7 +630,7 @@ bool XpDataCompiler::openFile(QTextStream& stream, QFile& filepath, const QStrin
                                   minFileVersion));
       }
 
-      metadataWriter->writeFile(filename, QStringLiteral(), curSceneryId, ++curFileId);
+      metadataWriter->writeFile(filename, QString(), curSceneryId, ++curFileId);
       progress->incNumFiles();
       retval = true;
 
@@ -660,7 +660,7 @@ bool XpDataCompiler::openFile(QTextStream& stream, QFile& filepath, const QStrin
     }
     else
     {
-      metadataWriter->writeFile(filename, QStringLiteral(), curSceneryId, ++curFileId);
+      metadataWriter->writeFile(filename, QString(), curSceneryId, ++curFileId);
       progress->incNumFiles();
       retval = true;
     }
@@ -729,7 +729,7 @@ QStringList XpDataCompiler::findCustomAptDatFiles(const QString& path, const ato
   QFileInfoList entries;
   if(!userInclude)
     // No user defined path - read entries directly ====================
-    entries = QDir(path, QStringLiteral(), QDir::Name, filters).entryInfoList();
+    entries = QDir(path, QString(), QDir::Name, filters).entryInfoList();
   else
   {
     // Read entries recursively for user added folder ===================
@@ -745,7 +745,7 @@ QStringList XpDataCompiler::findCustomAptDatFiles(const QString& path, const ato
       else
       {
         // Folder does not contain airport - enqueue and descent further
-        const QFileInfoList entryInfoList = QDir(currentDir.absoluteFilePath(), QStringLiteral(), QDir::Name, filters).entryInfoList();
+        const QFileInfoList entryInfoList = QDir(currentDir.absoluteFilePath(), QString(), QDir::Name, filters).entryInfoList();
         for(const QFileInfo& fileinfo : entryInfoList)
           queue.enqueue(fileinfo);
       }
