@@ -55,6 +55,11 @@ public:
    */
   void rollFiles(const QStringList& filenames);
 
+  /* File operations and logging to info channel */
+  static void removeFile(const QString& file);
+  static void renameFile(const QString& fromFile, const QString& toFile);
+  static void copyFile(const QString& fromFile, const QString& toFile);
+
 private:
   void renameSafe(const QString& fromFile, const QString& toFile, bool originalFile) const;
   QString buildFilename(const QString& filename, int num) const;

@@ -41,17 +41,17 @@ void FileRoller::rollFile(const QString& filename)
 {
   for(int i = maxFiles; i >= 1; --i)
   {
-    QFile oldFile(buildFilename(filename, i));
-    QFile newFile(buildFilename(filename, i + 1));
+    const QString oldFile = buildFilename(filename, i);
+    const QString newFile = buildFilename(filename, i + 1);
 
-    if(oldFile.exists())
+    if(QFile(oldFile).exists())
     {
       if(i == maxFiles)
         // Remove oldest
-        oldFile.remove();
+        removeFile(oldFile);
       else
         // Move all other to higher number
-        renameSafe(oldFile.fileName(), newFile.fileName(), false /* originalFile */);
+        renameSafe(oldFile, newFile, false /* originalFile */);
     }
   }
 
@@ -74,12 +74,30 @@ QString FileRoller::buildFilename(const QString& filename, int num) const
 void FileRoller::renameSafe(const QString& fromFile, const QString& toFile, bool originalFile) const
 {
   if(QFile::exists(toFile))
-    QFile(toFile).remove();
+    removeFile(toFile);
 
   if(keepOriginalFile && originalFile)
-    QFile(fromFile).copy(toFile);
+    copyFile(fromFile, toFile);
   else
-    QFile(fromFile).rename(toFile);
+    renameFile(fromFile, toFile);
+}
+
+void FileRoller::removeFile(const QString& file)
+{
+  bool result = QFile(file).remove();
+  qInfo() << Q_FUNC_INFO << "Removed" << file << "result" << result;
+}
+
+void FileRoller::renameFile(const QString& fromFile, const QString& toFile)
+{
+  bool result = QFile(fromFile).rename(toFile);
+  qInfo() << Q_FUNC_INFO << "Renamed" << fromFile << "to" << toFile << "result" << result;
+}
+
+void FileRoller::copyFile(const QString& fromFile, const QString& toFile)
+{
+  bool result = QFile(fromFile).copy(toFile);
+  qInfo() << Q_FUNC_INFO << "Copied" << fromFile << "to" << toFile << "result" << result;
 }
 
 } /* namespace io */
