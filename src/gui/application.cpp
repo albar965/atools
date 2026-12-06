@@ -325,6 +325,14 @@ void Application::buildCrashReport(const QString& crashReportFile, const QString
 
 bool Application::notify(QObject *receiver, QEvent *event)
 {
+  // Omit these when shutting down to avoid slow quitting due to buggy Qt
+  if(isShuttingDown() && (event->type() == QEvent::ApplicationFontChange ||
+                          event->type() == QEvent::ApplicationStateChange ||
+                          event->type() == QEvent::FontChange ||
+                          event->type() == QEvent::StyleChange ||
+                          event->type() == QEvent::WindowDeactivate))
+    return false;
+
   if(event->type() == QEvent::ApplicationFontChange)
   {
     // Qt sends a whole pile of font events in case of update - catch only one which actually changes the font
