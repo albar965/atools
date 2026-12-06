@@ -63,6 +63,7 @@ atools::util::Properties *Application::startupOptions = nullptr;
 QElapsedTimer Application::timer;
 QFont Application::lastFontChanged;
 QPalette Application::lastPaletteChanged;
+QElapsedTimer Application::shutdownTimer;
 
 Application::Application(int& argc, char **argv, int)
   : QApplication(argc, argv)
@@ -81,6 +82,7 @@ Application::~Application()
 {
   ATOOLS_DELETE_LOG(splashScreen);
   ATOOLS_DELETE_LOG(startupOptions);
+  qDebug() << Q_FUNC_INFO << "Shutdown time" << shutdownTimer.elapsed() / 1000L << "seconds";
 }
 
 void Application::applicationAboutToQuitInternal()
@@ -99,6 +101,7 @@ void Application::setShuttingDown(bool value)
 {
   qDebug() << Q_FUNC_INFO << value;
   shuttingDown = value;
+  shutdownTimer.start();
 }
 
 const atools::util::Properties& Application::getStartupOptions()
@@ -202,32 +205,41 @@ void Application::recordStartAndDetectCrash(QWidget *parent, const QString& lock
 
   // Check if lock file exists - no for last clean exit and yes for crash
   int result = QMessageBox::No;
-#ifndef DEBUG_INFORMATION_ALWAYS_DETECT_CRASH
-  if(QFile::exists(lockFileParam))
-#endif
+  bool ctrlPressed = QApplication::queryKeyboardModifiers().testFlag(Qt::ControlModifier);
+  bool unsafeShutdown = QFile::exists(lockFileParam);
+
+  if(unsafeShutdown || ctrlPressed)
   {
-    qWarning() << Q_FUNC_INFO << "Found previous crash";
+    qWarning() << Q_FUNC_INFO << "unsafeShutdown" << unsafeShutdown << "ctrlPressed" << ctrlPressed;
 
     // Do not open splash to avoid dialog re-appearing
     showSplash = false;
 
-    // Build a report with all relevant files in a Zip archive
-    qWarning() << Q_FUNC_INFO << "Creating crash report" << crashReportFile << filenames;
-    buildCrashReport(crashReportFile, filenames);
+    QString message;
+    if(ctrlPressed && !unsafeShutdown)
+      message = tr("<p><b>You pressed the Ctrl key during startup of %1 to enter the safe mode.</b></p>"
+                     "<p><b>Select options to skip for a safe start or select \"Cancel\" to continue normally.</b></p>").
+                arg(applicationName());
+    else
+    {
+      // Build a report with all relevant files in a Zip archive
+      qWarning() << Q_FUNC_INFO << "Creating crash report" << crashReportFile << filenames;
+      buildCrashReport(crashReportFile, filenames);
 
-    QString message = tr("<p><b>%1 did not exit cleanly the last time.</b></p>"
-                           "<p>This was most likely caused by a crash.</p>"
-                             "<p>A crash report was generated and saved with all related files in a Zip archive.</p>"
-                               "<p>%2&nbsp;(click to show)</p>"
-                                 "<p>You might want to send this file to the author of %1 to investigate the crash.</p>"
-                                   "<p><b>Please make sure to use the latest version of %1 before reporting a crash and "
-                                     "describe all steps to reproduce the problem.</b></p>"
-                                     "<p><a href=\"%3\"><b>Click here for contact information</b></a></p>"
-                                       "<hr/>"
-                                       "<p><b>Start in safe mode now which means to skip loading of all default files and "
-                                         "other settings now which may have caused the previous crash?</b></p>").
-                      arg(applicationName(), atools::util::HtmlBuilder::aFilePath(crashReportFile, atools::util::html::NOBR_WHITESPACE),
-                          contactUrl);
+      message = tr("<p><b>%1 did not exit cleanly the last time.</b></p>"
+                     "<p>This was most likely caused by a crash.</p>"
+                       "<p>A crash report was generated and saved with all related files in a Zip archive.</p>"
+                         "<p>%2&nbsp;(click to show)</p>"
+                           "<p>You might want to send this file to the author of %1 to investigate the crash.</p>"
+                             "<p><b>Please make sure to use the latest version of %1 before reporting a crash and "
+                               "describe all steps to reproduce the problem.</b></p>"
+                               "<p><a href=\"%3\"><b>Click here for contact information</b></a></p>"
+                                 "<hr/>"
+                                 "<p><b>Start in safe mode now which means to skip loading of all default files and "
+                                   "other settings now which may have caused the previous crash?</b></p>").
+                arg(applicationName(), atools::util::HtmlBuilder::aFilePath(crashReportFile, atools::util::html::NOBR_WHITESPACE),
+                    contactUrl);
+    }
 
     atools::gui::MessageBox box(parent);
     box.setShowInFileManager();
@@ -237,6 +249,7 @@ void Application::recordStartAndDetectCrash(QWidget *parent, const QString& lock
 
     box.addRejectButton(QDialogButtonBox::No);
     box.addAcceptButton(QDialogButtonBox::Yes);
+    box.setDefaultButton(QDialogButtonBox::No);
     box.setMessage(message);
     box.setIcon(QMessageBox::Critical);
     result = box.exec();

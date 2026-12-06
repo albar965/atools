@@ -259,6 +259,7 @@ private:
   static QElapsedTimer timer;
   static QFont lastFontChanged; /* Remember font to avoid multiple change events sent */
   static QPalette lastPaletteChanged;
+  static QElapsedTimer shutdownTimer;
 };
 
 } // namespace gui
