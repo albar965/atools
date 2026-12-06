@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created with Liquid Technologies Online Tools 1.0 (https://www.liquid-technologies.com) -->
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:annotation>
+    <xs:documentation xml:lang="en">
+      Relaxed schema for validating Little Navmap map marker files.
+      See https://www.littlenavmap.org/lnmmarker.html for more information.
+    </xs:documentation>
+  </xs:annotation>
+  <xs:element name="LittleNavmap">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="MapMarkers">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Header">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="CreationDate" type="xs:dateTime" />
+                    <xs:element name="FileVersion" type="xs:decimal" />
+                    <xs:element name="ProgramName" type="xs:string" />
+                    <xs:element name="ProgramVersion" type="xs:string" />
+                    <xs:element name="Documentation" type="xs:string" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="SimData">
+                <xs:complexType>
+                  <xs:simpleContent>
+                    <xs:extension base="xs:string">
+                      <xs:attribute name="Cycle" type="xs:unsignedShort" use="required" />
+                    </xs:extension>
+                  </xs:simpleContent>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="NavData">
+                <xs:complexType>
+                  <xs:simpleContent>
+                    <xs:extension base="xs:string">
+                      <xs:attribute name="Cycle" type="xs:unsignedShort" use="required" />
+                    </xs:extension>
+                  </xs:simpleContent>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="MapMarkerList">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="MeasurementLineList">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element maxOccurs="unbounded" name="MeasurementLine">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="Text" type="xs:string" />
+                                <xs:element name="Color" type="xs:string" />
+                                <xs:element name="PosFrom">
+                                  <xs:complexType>
+                                    <xs:attribute name="Lon" type="xs:decimal" use="required" />
+                                    <xs:attribute name="Lat" type="xs:decimal" use="required" />
+                                  </xs:complexType>
+                                </xs:element>
+                                <xs:element name="PosTo">
+                                  <xs:complexType>
+                                    <xs:attribute name="Lon" type="xs:decimal" use="required" />
+                                    <xs:attribute name="Lat" type="xs:decimal" use="required" />
+                                  </xs:complexType>
+                                </xs:element>
+                                <xs:element name="ManualLabel" type="xs:boolean" />
+                                <xs:element name="Nav">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element name="NavType" type="xs:string" />
+                                      <xs:element minOccurs="0" name="NavIdent" type="xs:string" />
+                                      <xs:element name="MagVarDeg" type="xs:decimal" />
+                                      <xs:element minOccurs="0" name="Vor">
+                                        <xs:complexType>
+                                          <xs:attribute name="DmeOnly" type="xs:boolean" use="required" />
+                                          <xs:attribute name="HasDme" type="xs:boolean" use="required" />
+                                          <xs:attribute name="Tacan" type="xs:boolean" use="required" />
+                                          <xs:attribute name="Vortac" type="xs:boolean" use="required" />
+                                        </xs:complexType>
+                                      </xs:element>
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="RangeRingList">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element maxOccurs="unbounded" name="RangeRing">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="Text" type="xs:string" />
+                                <xs:element name="Color" type="xs:string" />
+                                <xs:element name="Ranges">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element maxOccurs="unbounded" name="RangeNM" type="xs:unsignedByte" />
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                                <xs:element name="AttachedToNavaid" type="xs:boolean" />
+                                <xs:element name="ManualLabel" type="xs:boolean" />
+                                <xs:element name="AircraftRange" type="xs:boolean" />
+                                <xs:element name="Pos">
+                                  <xs:complexType>
+                                    <xs:attribute name="Lon" type="xs:decimal" use="required" />
+                                    <xs:attribute name="Lat" type="xs:decimal" use="required" />
+                                  </xs:complexType>
+                                </xs:element>
+                                <xs:element name="Nav">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element name="NavType" type="xs:string" />
+                                      <xs:element minOccurs="0" name="NavIdent" type="xs:string" />
+                                      <xs:element name="MagVarDeg" type="xs:decimal" />
+                                      <xs:element minOccurs="0" name="Vor">
+                                        <xs:complexType>
+                                          <xs:attribute name="DmeOnly" type="xs:boolean" use="required" />
+                                          <xs:attribute name="HasDme" type="xs:boolean" use="required" />
+                                          <xs:attribute name="Tacan" type="xs:boolean" use="required" />
+                                          <xs:attribute name="Vortac" type="xs:boolean" use="required" />
+                                        </xs:complexType>
+                                      </xs:element>
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="PatterMarkerList">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="PatterMarker">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="AirportIdent" type="xs:string" />
+                                <xs:element name="RunwayName" type="xs:unsignedByte" />
+                                <xs:element name="Color" type="xs:string" />
+                                <xs:element name="TurnRight" type="xs:boolean" />
+                                <xs:element name="Base45Degree" type="xs:boolean" />
+                                <xs:element name="ShowEntryExit" type="xs:boolean" />
+                                <xs:element name="RunwayLengthFt" type="xs:unsignedShort" />
+                                <xs:element name="DownwindParallelDistanceNM" type="xs:unsignedByte" />
+                                <xs:element name="FinalDistanceNM" type="xs:unsignedByte" />
+                                <xs:element name="DepartureDistanceNM" type="xs:unsignedByte" />
+                                <xs:element name="CourseTrueDeg" type="xs:decimal" />
+                                <xs:element name="Pos">
+                                  <xs:complexType>
+                                    <xs:attribute name="Lon" type="xs:decimal" use="required" />
+                                    <xs:attribute name="Lat" type="xs:decimal" use="required" />
+                                    <xs:attribute name="Alt" type="xs:unsignedShort" use="required" />
+                                  </xs:complexType>
+                                </xs:element>
+                                <xs:element name="Nav">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element name="NavType" type="xs:string" />
+                                      <xs:element name="NavIdent" type="xs:string" />
+                                      <xs:element name="MagVarDeg" type="xs:decimal" />
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="HoldingList">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element maxOccurs="unbounded" name="Holding">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element minOccurs="0" name="Text" type="xs:string" />
+                                <xs:element name="Color" type="xs:string" />
+                                <xs:element name="TurnLeft" type="xs:boolean" />
+                                <xs:element name="TimeMin" type="xs:unsignedByte" />
+                                <xs:element name="SpeedKts" type="xs:unsignedByte" />
+                                <xs:element name="CourseTrueDeg" type="xs:decimal" />
+                                <xs:element name="Pos">
+                                  <xs:complexType>
+                                    <xs:attribute name="Lon" type="xs:decimal" use="required" />
+                                    <xs:attribute name="Lat" type="xs:decimal" use="required" />
+                                    <xs:attribute name="Alt" type="xs:unsignedShort" use="required" />
+                                  </xs:complexType>
+                                </xs:element>
+                                <xs:element name="Nav">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element name="NavType" type="xs:string" />
+                                      <xs:element minOccurs="0" name="NavIdent" type="xs:string" />
+                                      <xs:element name="MagVarDeg" type="xs:decimal" />
+                                      <xs:element minOccurs="0" name="Vor">
+                                        <xs:complexType>
+                                          <xs:attribute name="DmeOnly" type="xs:boolean" use="required" />
+                                          <xs:attribute name="HasDme" type="xs:boolean" use="required" />
+                                          <xs:attribute name="Tacan" type="xs:boolean" use="required" />
+                                          <xs:attribute name="Vortac" type="xs:boolean" use="required" />
+                                        </xs:complexType>
+                                      </xs:element>
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="MsaDiagramList">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="MsaDiagram">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="AirportIdent" type="xs:string" />
+                                <xs:element name="Region" type="xs:string" />
+                                <xs:element name="RadiusNM" type="xs:unsignedByte" />
+                                <xs:element name="TrueBearing" type="xs:boolean" />
+                                <xs:element name="Bearings">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element maxOccurs="unbounded" name="BearingDeg" type="xs:unsignedShort" />
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                                <xs:element name="Altitudes">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element maxOccurs="unbounded" name="AltitudeFt" type="xs:unsignedShort" />
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                                <xs:element name="Pos">
+                                  <xs:complexType>
+                                    <xs:attribute name="Lon" type="xs:decimal" use="required" />
+                                    <xs:attribute name="Lat" type="xs:decimal" use="required" />
+                                  </xs:complexType>
+                                </xs:element>
+                                <xs:element name="Nav">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element name="NavType" type="xs:string" />
+                                      <xs:element name="NavIdent" type="xs:string" />
+                                      <xs:element name="MagVarDeg" type="xs:decimal" />
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
