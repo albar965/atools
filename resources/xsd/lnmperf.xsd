@@ -18,6 +18,8 @@
       <xs:sequence>
         <xs:element ref="Header"/>
         <xs:element ref="Options"/>
+        <xs:element minOccurs="0" maxOccurs="1" ref="SimData"/>
+        <xs:element minOccurs="0" maxOccurs="1" ref="NavData"/>
         <xs:element ref="Perf"/>
       </xs:sequence>
     </xs:complexType>
@@ -54,6 +56,24 @@
   <xs:element name="Description" type="xs:string"/>
   <xs:element name="FuelAsVolume" type="xs:boolean"/>
   <xs:element name="JetFuel" type="xs:boolean"/>
+    <xs:element name="SimData">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:string">
+          <xs:attribute name="Cycle" type="xs:integer"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NavData">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:string">
+          <xs:attribute name="Cycle" type="xs:integer"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="Perf">
     <xs:complexType>
       <xs:sequence>
