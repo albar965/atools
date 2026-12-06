@@ -155,6 +155,9 @@ public:
   void setCancelButtonText(const QString& text);
   void setHelpButtonText(const QString& text);
 
+  void setDefaultButtonOk();
+  void setDefaultButtonCancel();
+
 signals:
   /* Emitted when a button is toggled */
   void buttonToggled(ChoiceDialogIdType id, bool checked);

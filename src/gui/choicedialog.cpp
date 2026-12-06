@@ -219,6 +219,16 @@ void ChoiceDialog::setHelpButtonText(const QString& text)
   ui->buttonBoxChoice->button(QDialogButtonBox::Help)->setText(text);
 }
 
+void ChoiceDialog::setDefaultButtonOk()
+{
+  ui->buttonBoxChoice->button(QDialogButtonBox::Ok)->setDefault(true);
+}
+
+void ChoiceDialog::setDefaultButtonCancel()
+{
+  ui->buttonBoxChoice->button(QDialogButtonBox::Cancel)->setDefault(true);
+}
+
 void ChoiceDialog::saveState() const
 {
   QList<const QObject *> widgets({this});

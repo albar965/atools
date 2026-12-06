@@ -91,6 +91,9 @@ public:
   /* Faster than rowCount */
   bool hasRows(const QString& tablename, const QString& criteria = QString()) const;
 
+  /* true if at least one has rows and tables exist */
+  bool hasRows(const QStringList& tablenames) const;
+
   /* Copy all values from one query to another
    * @param from a valid query as data source
    * @param to a valid prepared query having the same number of bind variables

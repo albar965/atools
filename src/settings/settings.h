@@ -215,7 +215,7 @@ public:
   void setValue(const QString& key, const QStringList& value)
   {
     if(value.isEmpty())
-      qSettings->setValue(key, QStringLiteral());
+      qSettings->setValue(key, QString());
     else
       qSettings->setValue(key, value);
   }

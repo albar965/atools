@@ -182,6 +182,16 @@ bool SqlUtil::hasRows(const QString& tablename, const QString& criteria) const
   return q.next();
 }
 
+bool SqlUtil::hasRows(const QStringList& tablenames) const
+{
+  for(const QString& table : tablenames)
+  {
+    if(hasTable(table) && hasRows(table))
+      return true;
+  }
+  return false;
+}
+
 void SqlUtil::copyRowValues(const SqlQuery& from, SqlQuery& to)
 {
   copyRowValuesInternal(from, to, from.record(), to.boundPlaceholderAndValueMap());
