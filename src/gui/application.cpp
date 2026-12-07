@@ -47,6 +47,7 @@ QSet<QObject *> Application::tooltipExceptions;
 bool Application::showSplash = true;
 bool Application::shuttingDown = false;
 bool Application::startingUp = false;
+bool Application::logEvents = false;
 
 QString Application::lockFile;
 bool Application::safeMode = false;
@@ -64,6 +65,7 @@ QElapsedTimer Application::timer;
 QFont Application::lastFontChanged;
 QPalette Application::lastPaletteChanged;
 QElapsedTimer Application::shutdownTimer;
+QSet<QEvent::Type> Application::ignoreEventTypes;
 
 Application::Application(int& argc, char **argv, int)
   : QApplication(argc, argv)
@@ -325,13 +327,29 @@ void Application::buildCrashReport(const QString& crashReportFile, const QString
 
 bool Application::notify(QObject *receiver, QEvent *event)
 {
+  if(logEvents)
+    qDebug() << Q_FUNC_INFO << event->type() << receiver->objectName() << receiver->metaObject()->className();
+
+  if(!ignoreEventTypes.isEmpty() && ignoreEventTypes.contains(event->type()))
+  {
+    if(logEvents)
+      qDebug() << Q_FUNC_INFO << QStringLiteral("Ignored") << event->type() << receiver->objectName()
+               << receiver->metaObject()->className();
+    return false;
+  }
+
   // Omit these when shutting down to avoid slow quitting due to buggy Qt
   if(isShuttingDown() && (event->type() == QEvent::ApplicationFontChange ||
                           event->type() == QEvent::ApplicationStateChange ||
                           event->type() == QEvent::FontChange ||
                           event->type() == QEvent::StyleChange ||
                           event->type() == QEvent::WindowDeactivate))
+  {
+    if(logEvents)
+      qDebug() << Q_FUNC_INFO << QStringLiteral("Ignored by shutdown") << event->type() << receiver->objectName()
+               << receiver->metaObject()->className();
     return false;
+  }
 
   if(event->type() == QEvent::ApplicationFontChange)
   {
@@ -350,14 +368,6 @@ bool Application::notify(QObject *receiver, QEvent *event)
       emit paletteChanged(lastPaletteChanged);
     }
   }
-
-#ifdef DEBUG_LOG_ALL_MESSAGES
-  if(receiver != nullptr)
-    qInfo() << Q_FUNC_INFO << receiver->objectName();
-
-  if(event != nullptr)
-    qInfo() << Q_FUNC_INFO << event->type();
-#endif
 
 #ifndef DEBUG_NO_APPLICATION_EXCEPTION
   try

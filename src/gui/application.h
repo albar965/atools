@@ -228,6 +228,16 @@ public:
     showSplash = showSplashParam;
   }
 
+  static void  setLogEvents(bool logEventsParam)
+  {
+    logEvents = logEventsParam;
+  }
+
+  static void setIgnoreEventTypes(const QSet<QEvent::Type>& ignoreEventTypesParam)
+  {
+    ignoreEventTypes = ignoreEventTypesParam;
+  }
+
 signals:
   /* Called by queued connection from QGuiApplication::commitDataRequest */
   void applicationAboutToQuit();
@@ -254,7 +264,10 @@ private:
 
   static atools::util::Properties *startupOptions;
 
-  static bool showExceptionDialog, restartApplication, resetSettings, resetWindowLayout, tooltipsDisabled, shuttingDown, startingUp;
+  static bool showExceptionDialog, restartApplication, resetSettings, resetWindowLayout, tooltipsDisabled, shuttingDown, startingUp,
+              logEvents;
+
+  static QSet<QEvent::Type> ignoreEventTypes;
 
   static QElapsedTimer timer;
   static QFont lastFontChanged; /* Remember font to avoid multiple change events sent */
