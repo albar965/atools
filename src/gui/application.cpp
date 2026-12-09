@@ -84,7 +84,8 @@ Application::~Application()
 {
   ATOOLS_DELETE_LOG(splashScreen);
   ATOOLS_DELETE_LOG(startupOptions);
-  qDebug() << Q_FUNC_INFO << "Shutdown time" << shutdownTimer.elapsed() / 1000L << "seconds";
+  if(isShuttingDown())
+    qDebug() << Q_FUNC_INFO << "Shutdown time" << shutdownTimer.elapsed() / 1000L << "seconds";
 }
 
 void Application::applicationAboutToQuitInternal()

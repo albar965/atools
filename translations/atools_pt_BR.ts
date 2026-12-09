@@ -7,7 +7,7 @@
         <location filename="../src/gui/actiontool.cpp" line="45"/>
         <source> ...</source>
         <comment>Ending ellipsis for menu items</comment>
-        <translation type="unfinished"></translation>
+        <translation> ...</translation>
     </message>
 </context>
 <context>
@@ -15,12 +15,12 @@
     <message>
         <location filename="../src/fs/scenery/addonpackage.cpp" line="73"/>
         <source>Cannot open file %1. Reason: %2</source>
-        <translation>Não é possível abrir o arquivo %1. Razão: %2</translation>
+        <translation>Não é possível abrir o arquivo %1. Motivo: %2</translation>
     </message>
     <message>
         <location filename="../src/fs/scenery/addonpackage.cpp" line="70"/>
         <source>Cannot read file %1. Reason: %2</source>
-        <translation>Nãe é possivel ler o arquivo %1. Razão: %2</translation>
+        <translation>Não é possível ler o arquivo %1. Motivo: %2</translation>
     </message>
 </context>
 <context>
@@ -39,17 +39,17 @@
     <message>
         <location filename="../src/fs/perf/aircraftperf.cpp" line="208"/>
         <source>Cannot open aircraft performance file &quot;%1&quot; for reading. Invalid format.</source>
-        <translation>Não é possível abrir o arquivo de desempenho da aeronave &quot;%1&quot; para leitura. Formato Inválido.</translation>
+        <translation>Não é possível abrir o arquivo de performance da aeronave &quot;%1&quot; para leitura. Formato inválido.</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperf.cpp" line="236"/>
         <source>Cannot open file %1. Reason: %2</source>
-        <translation>Não é possível abrir o arquivo %1. Razão: %2</translation>
+        <translation>Não é possível abrir o arquivo %1. Motivo: %2</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperf.cpp" line="342"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2</source>
-        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Razão: %2</translation>
+        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Motivo: %2</translation>
     </message>
     <message>
         <source>Cannot open aircraft performance file &quot;%1&quot; for writing.</source>
@@ -71,7 +71,7 @@
     <message>
         <location filename="../src/fs/userdata/airspacereaderbase.cpp" line="125"/>
         <source>In file &quot;%1&quot; on line %2: Index out of bounds: Index: %1, size: %2</source>
-        <translation>No arquivo &quot;%1&quot; on line %2: Índice está fora do limite: Índice: %1, tamanho: %2</translation>
+        <translation>No arquivo &quot;%1&quot; na linha %2: Índice fora dos limites: Índice: %1, tamanho: %2</translation>
     </message>
 </context>
 <context>
@@ -79,11 +79,11 @@
     <message>
         <location filename="../src/fs/db/airwayresolver.cpp" line="194"/>
         <source>Creating airways: %1...</source>
-        <translation>Criando airways: %1...</translation>
+        <translation>Criando aerovias: %1...</translation>
     </message>
     <message>
         <source>Populating VOR/NDB Routing Table</source>
-        <translation type="vanished">Tabela de preenchimento VOR/NDB</translation>
+        <translation type="vanished">Preenchendo tabela de rotas VOR/NDB</translation>
     </message>
 </context>
 <context>
@@ -109,12 +109,12 @@
     <message>
         <location filename="../src/io/binarystream.cpp" line="253"/>
         <source>Read past file end</source>
-        <translation>Leia o final do arquivo passado</translation>
+        <translation>Leitura além do fim do arquivo</translation>
     </message>
     <message>
         <location filename="../src/io/binarystream.cpp" line="257"/>
         <source>Read corrupted data</source>
-        <translation>Ler dados corrompidos</translation>
+        <translation>Leitura de dados corrompidos</translation>
     </message>
     <message>
         <location filename="../src/io/binarystream.cpp" line="261"/>
@@ -124,7 +124,7 @@
     <message>
         <location filename="../src/io/binarystream.cpp" line="266"/>
         <source>Size limit exceeded</source>
-        <translation type="unfinished"></translation>
+        <translation>Limite de tamanho excedido</translation>
     </message>
     <message>
         <location filename="../src/io/binarystream.cpp" line="271"/>
@@ -164,7 +164,7 @@
     <message>
         <location filename="../src/fs/scenery/contentxml.cpp" line="157"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2</source>
-        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Razão: %2</translation>
+        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Motivo: %2</translation>
     </message>
 </context>
 <context>
@@ -172,12 +172,12 @@
     <message>
         <location filename="../src/fs/db/datawriter.cpp" line="396"/>
         <source>Cannot read file. Falling back to world magnetic model.</source>
-        <translation>Não é possível abrir o arquivo. Retornando ao modelo magnético mundial.</translation>
+        <translation>Não é possível ler o arquivo. Retornando ao modelo magnético mundial.</translation>
     </message>
     <message>
         <location filename="../src/fs/db/datawriter.cpp" line="409"/>
         <source>File not valid. Falling back to world magnetic model.</source>
-        <translation>Arquivo não é válido. Retornando ao modelo magnético mundial.</translation>
+        <translation>Arquivo inválido. Retornando ao modelo magnético mundial.</translation>
     </message>
     <message>
         <location filename="../src/fs/db/datawriter.cpp" line="416"/>
@@ -195,17 +195,17 @@
     <message>
         <location filename="../src/gui/desktopservices.cpp" line="112"/>
         <source>File does not exist &quot;%1&quot;.</source>
-        <translation>Arquivo não encontrado &quot;%1&quot;.</translation>
+        <translation>O arquivo &quot;%1&quot; não existe.</translation>
     </message>
     <message>
         <location filename="../src/gui/desktopservices.cpp" line="141"/>
         <source>Error opening URL &quot;%1&quot;.</source>
-        <translation>Erro em abrir a URL de ajuda &quot;%1&quot;.</translation>
+        <translation>Erro ao abrir a URL &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../src/gui/desktopservices.cpp" line="163"/>
         <source>Error running program &quot;%1&quot; with arguments %2.</source>
-        <translation>Erro ao executar o programa “%1” com os argumentos %2.</translation>
+        <translation>Erro ao executar o programa &quot;%1&quot; com os argumentos %2.</translation>
     </message>
 </context>
 <context>
@@ -213,7 +213,7 @@
     <message>
         <location filename="../src/gui/dialog.cpp" line="45"/>
         <source> - </source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
 </context>
 <context>
@@ -225,7 +225,7 @@ Caught exception
 
 %2</source>
         <translation>%1
-Exceção encontrada
+Exceção capturada
 
 &quot;%2&quot;</translation>
     </message>
@@ -234,7 +234,7 @@ Exceção encontrada
         <source>%1
 Caught unknown exception</source>
         <translation>%1
-Exceção desconhecida encontrada</translation>
+Exceção desconhecida capturada</translation>
     </message>
     <message>
         <location filename="../src/gui/errorhandler.cpp" line="61"/>
@@ -243,7 +243,7 @@ IO error occured
 File: &quot;%2&quot;
 &quot;%3&quot; (%4)</source>
         <translation>%1
-IO ocorreu um erro
+Ocorreu um erro de E/S
 Arquivo: &quot;%2&quot;
 &quot;%3&quot; (%4)</translation>
     </message>
@@ -253,7 +253,7 @@ Arquivo: &quot;%2&quot;
 Sql error occured
 &quot;%2&quot;</source>
         <translation>%1
-Ocorreu um erro no Sql
+Ocorreu um erro de SQL
 &quot;%2&quot;</translation>
     </message>
 </context>
@@ -263,38 +263,38 @@ Ocorreu um erro no Sql
         <location filename="../src/util/fileoperations.cpp" line="97"/>
         <location filename="../src/util/fileoperations.cpp" line="172"/>
         <source>Cannot create directory &quot;%1&quot;.</source>
-        <translation>Não é possível criar o diretório “%1”.</translation>
+        <translation>Não é possível criar o diretório &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../src/util/fileoperations.cpp" line="131"/>
         <source>Cannot remove file &quot;%1&quot;.</source>
-        <translation>Não é possível remover o arquivo “%1”.</translation>
+        <translation>Não é possível remover o arquivo &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../src/util/fileoperations.cpp" line="145"/>
         <source>Cannot create link &quot;%1&quot; to &quot;%2&quot;.</source>
-        <translation>Não é possível criar o link “%1” para “%2”.</translation>
+        <translation>Não é possível criar o link &quot;%1&quot; para &quot;%2&quot;.</translation>
     </message>
     <message>
         <location filename="../src/util/fileoperations.cpp" line="158"/>
         <source>Cannot copy file &quot;%1&quot; to &quot;%2&quot;.</source>
-        <translation>Não é possível copiar o arquivo “%1” para “%2”.</translation>
+        <translation>Não é possível copiar o arquivo &quot;%1&quot; para &quot;%2&quot;.</translation>
     </message>
     <message>
         <location filename="../src/util/fileoperations.cpp" line="194"/>
         <source>Cannot remove standard directory, root drive or system folder &quot;%1&quot;.</source>
-        <translation>Não é possível remover o diretório padrão, unidade raiz ou pasta do sistema “%1”.</translation>
+        <translation>Não é possível remover o diretório padrão, unidade raiz ou pasta do sistema &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../src/util/fileoperations.cpp" line="208"/>
         <location filename="../src/util/fileoperations.cpp" line="269"/>
         <source>Cannot remove directory &quot;%1&quot;.</source>
-        <translation>Não é possível remover o diretório “%1”.</translation>
+        <translation>Não é possível remover o diretório &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../src/util/fileoperations.cpp" line="232"/>
         <source>Cannot move directory &quot;%1&quot; to trash.</source>
-        <translation>Não é possível mover o diretório “%1” para a lixeira.</translation>
+        <translation>Não é possível mover o diretório &quot;%1&quot; para a lixeira.</translation>
     </message>
     <message>
         <source>Trash not supported by Qt library.</source>
@@ -303,12 +303,12 @@ Ocorreu um erro no Sql
     <message>
         <location filename="../src/util/fileoperations.cpp" line="278"/>
         <source>Cannot remove &quot;%1&quot;.</source>
-        <translation>Não é possível remover “%1”.</translation>
+        <translation>Não é possível remover &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../src/util/fileoperations.cpp" line="285"/>
         <source>Directory does not exist &quot;%1&quot;.</source>
-        <translation>Diretório não existe “%1”.</translation>
+        <translation>O diretório &quot;%1&quot; não existe.</translation>
     </message>
 </context>
 <context>
@@ -328,7 +328,7 @@ Ocorreu um erro no Sql
     <name>Flightplan</name>
     <message>
         <source>Empty Flight Plan</source>
-        <translation type="vanished">Plano de voo Vazio</translation>
+        <translation type="vanished">Plano de Voo Vazio</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplan.cpp" line="68"/>
@@ -345,17 +345,17 @@ Ocorreu um erro no Sql
     <message>
         <location filename="../src/fs/pln/flightplan.cpp" line="162"/>
         <source>File pattern has no extension. It should end with &quot;.%1&quot;.</source>
-        <translation>O padrão do arquivo não possui uma extensão. Deve terminar com &quot;.%1&quot;.</translation>
+        <translation>O padrão do arquivo não tem extensão. Ele deve terminar com &quot;.%1&quot;.</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplan.cpp" line="165"/>
         <source>File pattern uses a wrong extension &quot;.%1&quot;. It should end with &quot;.%2&quot;.</source>
-        <translation>O padrão do arquivo usa uma extensão incorreta &quot;.%1&quot;. Deve terminar com &quot;.%2&quot;.</translation>
+        <translation>O padrão do arquivo usa uma extensão incorreta &quot;.%1&quot;. Ele deve terminar com &quot;.%2&quot;.</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplan.cpp" line="180"/>
         <source>Pattern contains invalid characters, double spaces or is longer than %1 characters.%2Not allowed are: %3</source>
-        <translation>O padrão contém caracteres inválidos, espaços duplos ou é maior que %1 caracteres.%2Não são permitidos: %3</translation>
+        <translation>O padrão contém caracteres inválidos, espaços duplos ou tem mais de %1 caracteres.%2Não são permitidos: %3</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplan.cpp" line="190"/>
@@ -405,36 +405,36 @@ Ocorreu um erro no Sql
     </message>
     <message>
         <source> Track</source>
-        <translation type="vanished"> Rastrear</translation>
+        <translation type="vanished"> Track</translation>
     </message>
     <message>
         <source>Cannot open FLP file %1. Reason: %2</source>
-        <translation type="vanished">Não foi possível abrir o arquivo FLP %1. Razão: %2</translation>
+        <translation type="vanished">Não foi possível abrir o arquivo FLP %1. Motivo: %2</translation>
     </message>
     <message>
         <source>Cannot open FLTPLAN file %1. Reason: %2</source>
-        <translation type="vanished">Não foi possível abrir o arquivo FLTPLAN %1. Razão: %2</translation>
+        <translation type="vanished">Não foi possível abrir o arquivo FLTPLAN %1. Motivo: %2</translation>
     </message>
     <message>
         <source>Cannot open FMS file %1. Reason: %2</source>
-        <translation type="vanished">Não foi possível abrir o arquivo FMS %1. Razão: %2</translation>
+        <translation type="vanished">Não foi possível abrir o arquivo FMS %1. Motivo: %2</translation>
     </message>
     <message>
         <source>Cannot open PLN file %1. Reason: %2</source>
-        <translation type="vanished">Não foi possível abrir o arquivo PLN %1. Razão: %2</translation>
+        <translation type="vanished">Não foi possível abrir o arquivo PLN %1. Motivo: %2</translation>
     </message>
     <message>
         <source>Cannot open RTE file %1. Reason: %2</source>
-        <translation type="vanished">Não foi possível abrir o arquivo RTE %1. Razão: %2</translation>
+        <translation type="vanished">Não foi possível abrir o arquivo RTE %1. Motivo: %2</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="189"/>
         <source>Cannot open empty flight plan file &quot;%1&quot;.</source>
-        <translation>Não foi possível abrir um arquivo de plano de voo vazio &quot;%1&quot;.</translation>
+        <translation>Não foi possível abrir o arquivo de plano de voo vazio &quot;%1&quot;.</translation>
     </message>
     <message>
         <source>Invalid position in LNMPLN. Ordinates out of range: %1</source>
-        <translation type="vanished">Posição inválida em LNMPLN. Ordinates fora de alcance: %1</translation>
+        <translation type="vanished">Posição inválida em LNMPLN. Coordenadas fora do intervalo: %1</translation>
     </message>
     <message>
         <source>Invalid position in GPX.</source>
@@ -445,38 +445,38 @@ Ocorreu um erro no Sql
         <location filename="../src/fs/pln/flightplanio.cpp" line="1633"/>
         <location filename="../src/fs/pln/flightplanio.cpp" line="4290"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2</source>
-        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Razão: %2</translation>
+        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Motivo: %2</translation>
     </message>
     <message>
         <source>Cannot open flight plan file &quot;%1&quot;. No supported flight plan format detected. Only PLN (FSX XML, FS9 INI and FSC), FMS and FLP are supported.</source>
         <oldsource>Cannot open flight plan file &quot;%1&quot;. No supported flight plan format detected. Only PLN (FSX XML and FS9 INI), FMS and FLP are supported.</oldsource>
-        <translation type="vanished">Não é possível abrir o arquivo de plano de voo &quot;%1&quot;. Nenhum formato de plano de voo suportado detectado. somente PLN (FSX XML e FS9 INI), FMS e FLP são suportados.</translation>
+        <translation type="vanished">Não é possível abrir o arquivo de plano de voo &quot;%1&quot;. Nenhum formato de plano de voo suportado detectado. Apenas PLN (FSX XML e FS9 INI), FMS e FLP são suportados.</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="3883"/>
         <source>Internal error writing %1: File has invalid size %2 != %3 will not be usable.</source>
-        <translation>Erro de escrita interna %1: Tamanho do arquivo inválido %2 != %3 não poderá ser usado.</translation>
+        <translation>Erro interno ao gravar %1: o arquivo tem tamanho inválido %2 != %3 e não poderá ser usado.</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="463"/>
         <source>Invalid FMS file. Cannot read version number: %1</source>
-        <translation>FMS arquivo inválido. Não é possível ler o número da versão: %1</translation>
+        <translation>Arquivo FMS inválido. Não é possível ler o número da versão: %1</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="116"/>
         <source>Cannot open file %1. Reason: %2</source>
-        <translation>Não é possível abrir o arquivo %1. Razão: %2</translation>
+        <translation>Não é possível abrir o arquivo %1. Motivo: %2</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="128"/>
         <source>Cannot open flight plan file &quot;%1&quot;. No supported flight plan format detected. Supported formats are LNMPLN, PLN (FSX XML, MSFS XML, FS9 INI and FSC), X-Plane FMS, FLP and FlightGear FGFP.</source>
         <oldsource>Cannot open flight plan file &quot;%1&quot;. No supported flight plan format detected. Only LNMPLN, PLN (FSX XML, FS9 INI and FSC), X-Plane FMS, FLP and FlightGear FGFP are supported.</oldsource>
-        <translation>Não é possível abrir o arquivo de plano de voo &quot;%1&quot;. Nenhum formato de plano de voo suportado detectado. somente PLN (FSX XML,MSFS XML, FS9 INI e FSC), X-Plane FMS, FLP e FlightGear FGFP.</translation>
+        <translation>Não é possível abrir o arquivo de plano de voo &quot;%1&quot;. Nenhum formato de plano de voo suportado detectado. Os formatos suportados são LNMPLN, PLN (FSX XML, MSFS XML, FS9 INI e FSC), X-Plane FMS, FLP e FlightGear FGFP.</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="478"/>
         <source>Invalid FMS file. Invalid version %2: %1</source>
-        <translation>FMS arquivo inválido. Versão invalida %2: %1</translation>
+        <translation>Arquivo FMS inválido. Versão inválida %2: %1</translation>
     </message>
     <message>
         <source>Invalid FMS file. Invalid altitude in %1</source>
@@ -495,12 +495,12 @@ Ocorreu um erro no Sql
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="610"/>
         <source>Invalid FMS file. Invalid waypoint type in %1</source>
-        <translation>Arquivo FMS inválido. Tipo de ponto de referência inválido em %1</translation>
+        <translation>Arquivo FMS inválido. Tipo de waypoint inválido em %1</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="619"/>
         <source>Invalid FMS file. Number of sections is not %2: %1</source>
-        <translation>FMS arquivo inválido . Numero de seções %2: %1</translation>
+        <translation>Arquivo FMS inválido. O número de seções não é %2: %1</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="991"/>
@@ -516,12 +516,12 @@ Ocorreu um erro no Sql
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1024"/>
         <source>Invalid position in LNMPLN file &quot;%1&quot;. Ordinates out of range: %1</source>
-        <translation>Posição inválida no arquivo LNMPLN &quot;%1&quot;. Ordenadas fora de alcance: %1</translation>
+        <translation>Posição inválida no arquivo LNMPLN &quot;%1&quot;. Coordenadas fora do intervalo: %1</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1033"/>
         <source>Invalid position in LNMPLN file &quot;%1&quot;. Ordinate(s) are not numbers.</source>
-        <translation>Posição inválida no arquivo LNMPLN &quot;%1&quot;. As ordenadas não são números.</translation>
+        <translation>Posição inválida no arquivo LNMPLN &quot;%1&quot;. As coordenadas não são números.</translation>
     </message>
     <message>
         <source>Invalid position in GPX file &quot;%1&quot;.</source>
@@ -540,12 +540,12 @@ Ocorreu um erro no Sql
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1839"/>
         <source>Cannot open FlightGear file &quot;%1&quot;. Reason: %2</source>
-        <translation>Não é possível abrir o arquivo FlightGear &quot;%1&quot;. Razão: %2</translation>
+        <translation>Não é possível abrir o arquivo FlightGear &quot;%1&quot;. Motivo: %2</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="3740"/>
         <source>PMDG RTE Created by %1 Version %2 (revision %3) on %4 </source>
-        <translation>PMDG RTE Criado por %1 Versão %2 (revisão %3) em %4 </translation>
+        <translation>PMDG RTE criado por %1 versão %2 (revisão %3) em %4 </translation>
     </message>
 </context>
 <context>
@@ -558,7 +558,7 @@ Ocorreu um erro no Sql
     <message>
         <location filename="../src/fs/gpx/gpxio.cpp" line="55"/>
         <source>Cannot open empty GPX file &quot;%1&quot;.</source>
-        <translation>Não é possível abrir o arquivo GPX vazio “%1”.</translation>
+        <translation>Não é possível abrir o arquivo GPX vazio &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../src/fs/gpx/gpxio.cpp" line="84"/>
@@ -586,12 +586,12 @@ Ocorreu um erro no Sql
     <message>
         <location filename="../src/grib/gribreader.cpp" line="109"/>
         <source>Not a valid GRIB file: &quot;%1&quot;</source>
-        <translation>Não é um arquivo GRIB válido: “%1”</translation>
+        <translation>Não é um arquivo GRIB válido: &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../src/grib/gribreader.cpp" line="142"/>
         <source>Cannot seek in file %1</source>
-        <translation>Não é possível procurar o arquivo %1</translation>
+        <translation>Não é possível posicionar no arquivo %1</translation>
     </message>
     <message>
         <location filename="../src/grib/gribreader.cpp" line="147"/>
@@ -612,12 +612,12 @@ Ocorreu um erro no Sql
     <message>
         <location filename="../src/grib/gribreader.cpp" line="474"/>
         <source>GRIB data empty</source>
-        <translation>Dados GRIB vazio</translation>
+        <translation>Dados GRIB vazios</translation>
     </message>
     <message>
         <location filename="../src/grib/gribreader.cpp" line="477"/>
         <source>Not a GRIB file</source>
-        <translation>Não há um arquivo GRIB</translation>
+        <translation>Não é um arquivo GRIB</translation>
     </message>
 </context>
 <context>
@@ -660,7 +660,7 @@ Linha %2.</translation>
     </message>
     <message>
         <source>Cannot open file &quot;%1&quot;. Reason: %2.</source>
-        <translation type="vanished">Não foi possível abrir o arquivo &quot;%1&quot;. Razão: %2.</translation>
+        <translation type="vanished">Não foi possível abrir o arquivo &quot;%1&quot;. Motivo: %2.</translation>
     </message>
     <message>
         <source>Imported from X-Plane logbook %1
@@ -676,7 +676,7 @@ Tempo de IFR: %4
 Tempo em voo noturno: %5</translatorcomment>
         <translation type="vanished">Importado do logbook do X-Plane %1
 Número de pousos: %2
-Hora do país: %3
+Tempo de voo de cross country: %3
 Tempo IFR: %4
 Tempo Noturno: %5</translation>
     </message>
@@ -690,23 +690,23 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/common/magdecreader.cpp" line="116"/>
         <source>Number of longitude values is not valid when reading magdec.bgl: %1</source>
-        <translation>Os valores de longitude não é válido ao ler magdec.bgl: %1</translation>
+        <translation>O número de valores de longitude é inválido ao ler magdec.bgl: %1</translation>
     </message>
     <message>
         <location filename="../src/fs/common/magdecreader.cpp" line="123"/>
         <source>Number of latitude values is not valid when reading magdec.bgl: %1</source>
-        <translation>Os valores de latitude não é válido ao ler magdec.bgl: %1</translation>
+        <translation>O número de valores de latitude é inválido ao ler magdec.bgl: %1</translation>
     </message>
     <message>
         <location filename="../src/fs/common/magdecreader.cpp" line="143"/>
         <source>Cannot read %1. Reason: %2</source>
-        <translation>Nãe é possivel ler %1. Razão: %2</translation>
+        <translation>Não é possível ler %1. Motivo: %2</translation>
     </message>
     <message>
         <location filename="../src/fs/common/magdecreader.cpp" line="164"/>
         <location filename="../src/fs/common/magdecreader.cpp" line="246"/>
         <source>MagDecReader is invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>MagDecReader inválido</translation>
     </message>
     <message>
         <location filename="../src/fs/common/magdecreader.cpp" line="198"/>
@@ -716,7 +716,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/common/magdecreader.cpp" line="229"/>
         <source>Magnetic declination values are invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>Os valores de declinação magnética são inválidos</translation>
     </message>
 </context>
 <context>
@@ -724,12 +724,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/wmm/magdectool.cpp" line="88"/>
         <source>Magnetic coeffizient file: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Arquivo de coeficientes magnéticos: %1.</translation>
     </message>
     <message>
         <location filename="../src/wmm/magdectool.cpp" line="109"/>
         <source>Magnetic coeffizient file &quot;%1&quot; not found.</source>
-        <translation>Arquivo magnético de coeficiente &quot;%1&quot; não encontrado.</translation>
+        <translation>Arquivo de coeficientes magnéticos &quot;%1&quot; não encontrado.</translation>
     </message>
     <message>
         <location filename="../src/wmm/magdectool.cpp" line="114"/>
@@ -744,12 +744,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/wmm/magdectool.cpp" line="205"/>
         <source>Geoid buffer file file: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Arquivo de buffer do geoide: %1.</translation>
     </message>
     <message>
         <location filename="../src/wmm/magdectool.cpp" line="225"/>
         <source>Cannot open geoid buffer &quot;%1&quot;.</source>
-        <translation>Não é possível abrir o buffer geoid &quot;%1&quot;.</translation>
+        <translation>Não é possível abrir o buffer do geoide &quot;%1&quot;.</translation>
     </message>
 </context>
 <context>
@@ -883,12 +883,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="853"/>
         <source>Heavy</source>
-        <translation>Pesado</translation>
+        <translation>Forte</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="1352"/>
         <source>Heavy </source>
-        <translation>Pesado </translation>
+        <translation>Forte </translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="160"/>
@@ -898,22 +898,22 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="161"/>
         <source>Ice pellets</source>
-        <translation>Bolas de gelo</translation>
+        <translation>Pelotas de gelo</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="847"/>
         <source>Light</source>
-        <translation>Luzes</translation>
+        <translation>Fraco</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="1350"/>
         <source>Light </source>
-        <translation>Luzes </translation>
+        <translation>Fraco </translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="149"/>
         <source>Low drifting</source>
-        <translation>Baixa deriva</translation>
+        <translation>Deriva baixa</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="166"/>
@@ -928,12 +928,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="1356"/>
         <source>Moderate </source>
-        <translation>Moderada </translation>
+        <translation>Moderado </translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="185"/>
         <source>No significant weather</source>
-        <translation>Nenhum clima significante</translation>
+        <translation>Sem tempo significativo</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="152"/>
@@ -943,7 +943,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="147"/>
         <source>Patches of</source>
-        <translation>Manchas de</translation>
+        <translation>Bancos de</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="162"/>
@@ -958,7 +958,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="816"/>
         <source>Routine delayed observation</source>
-        <translation>Observação de atraso de rotina</translation>
+        <translation>Observação de rotina atrasada</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="173"/>
@@ -978,12 +978,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="145"/>
         <source>Showers of</source>
-        <translation>Chuva</translation>
+        <translation>Pancadas de</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="159"/>
         <source>Small hail and/or snow pellets</source>
-        <translation>Pouco granizo/ ou bola de neve</translation>
+        <translation>Granizo pequeno e/ou pelotas de neve</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="170"/>
@@ -1008,12 +1008,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="178"/>
         <source>Squalls</source>
-        <translation>Torres</translation>
+        <translation>Rajadas</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="146"/>
         <source>Thunderstorm with</source>
-        <translation>Tempestade com</translation>
+        <translation>Trovoada com</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="180"/>
@@ -1028,12 +1028,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="174"/>
         <source>Volcanic ash</source>
-        <translation>Cinzas de vulcão</translation>
+        <translation>Cinzas vulcânicas</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="177"/>
         <source>Well-developed dust/sand whirls</source>
-        <translation>Giros de poeira/ areia bem desenvolvida</translation>
+        <translation>Redemoinhos de poeira/areia bem desenvolvidos</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="193"/>
@@ -1053,17 +1053,17 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="202"/>
         <source>altocumulus</source>
-        <translation>altocumulos</translation>
+        <translation>altocúmulos</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="203"/>
         <source>altocumulus castellanus</source>
-        <translation>autocumulos castellano</translation>
+        <translation>altocúmulos castellanus</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="204"/>
         <source>altocumulus standing lenticular</source>
-        <translation>altocumulos permanente lenticular</translation>
+        <translation>altocúmulos lenticulares estacionários</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="205"/>
@@ -1078,7 +1078,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="209"/>
         <source>cirrocumulus standing lenticular</source>
-        <translation>cirrocumulus permanente lenticula</translation>
+        <translation>cirrocúmulos lenticulares estacionários</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="211"/>
@@ -1093,12 +1093,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="225"/>
         <source>clear and dry</source>
-        <translation>limpo e seco</translation>
+        <translation>limpa e seca</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="1765"/>
         <source>cleared</source>
-        <translation>limpo</translation>
+        <translation>desobstruída</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="233"/>
@@ -1108,12 +1108,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="206"/>
         <source>cumulonimbus</source>
-        <translation>cumulusnimbus</translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="207"/>
         <source>cumulonimbus mammatus</source>
-        <translation>cumulosnimbus mammatus</translation>
+        <translation>cumulonimbus mammatus</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="212"/>
@@ -1128,7 +1128,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="226"/>
         <source>damp</source>
-        <translation>úmido</translation>
+        <translation>úmida</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="229"/>
@@ -1138,7 +1138,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="262"/>
         <source>friction: unreliable measurement</source>
-        <translation>Fricção:medição não confiável</translation>
+        <translation>Atrito: medição não confiável</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="228"/>
@@ -1148,12 +1148,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="234"/>
         <source>frozen ridges</source>
-        <translation>cumes congelados</translation>
+        <translation>cristas congeladas</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="258"/>
         <source>good braking action</source>
-        <translation>ação de freio ótimo</translation>
+        <translation>boa ação de frenagem</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="232"/>
@@ -1168,20 +1168,20 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="256"/>
         <source>medium braking action</source>
-        <translation>ação de freio médio</translation>
+        <translation>ação de frenagem média</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="257"/>
         <source>medium/good braking action</source>
-        <translation>ação de freio bom</translation>
+        <translation>ação de frenagem média a boa</translation>
     </message>
     <message>
         <source>metar data bogus</source>
-        <translation type="vanished">dados do metar falsos</translation>
+        <translation type="vanished">dados do METAR inválidos</translation>
     </message>
     <message>
         <source>metar data incomplete </source>
-        <translation type="vanished">dados do metar incompleto </translation>
+        <translation type="vanished">dados do METAR incompletos </translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="214"/>
@@ -1191,22 +1191,22 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="254"/>
         <source>poor braking action</source>
-        <translation>má travagem</translation>
+        <translation>ação de frenagem ruim</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="255"/>
         <source>poor/medium braking action</source>
-        <translation>fraca travagem</translation>
+        <translation>ação de frenagem ruim a média</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="652"/>
         <source>METAR &quot;%1&quot; has errors.</source>
-        <translation>METAR &quot;%1&quot; tem erros.</translation>
+        <translation>O METAR &quot;%1&quot; contém erros.</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="704"/>
         <source>METAR &quot;%1&quot; is incomplete.</source>
-        <translation>METAR &quot;%1&quot; está incompleto.</translation>
+        <translation>O METAR &quot;%1&quot; está incompleto.</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="1651"/>
@@ -1251,7 +1251,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="1801"/>
         <source>runway not in use</source>
-        <translation>Pista não está em uso</translation>
+        <translation>pista fora de uso</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="231"/>
@@ -1271,7 +1271,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="217"/>
         <source>stratocumulus standing lenticular</source>
-        <translation>stratocumulus permanente lenticular</translation>
+        <translation>stratocumulus lenticulares estacionários</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="218"/>
@@ -1286,12 +1286,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="220"/>
         <source>towering cumulus</source>
-        <translation>alto cumulus</translation>
+        <translation>cumulus congestus</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="227"/>
         <source>wet or puddles</source>
-        <translation>molhado ou poças</translation>
+        <translation>molhada ou com poças</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="230"/>
@@ -1335,7 +1335,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="964"/>
         <source>Analyze Database</source>
-        <translation>Analizando Banco de Dados</translation>
+        <translation>Analisando Banco de Dados</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="1023"/>
@@ -1394,7 +1394,7 @@ Tempo Noturno: %5</translation>
         <location filename="../src/fs/navdatabase.cpp" line="2005"/>
         <location filename="../src/fs/navdatabase.cpp" line="2016"/>
         <source>Custom scenery path %1</source>
-        <translation>Caminho personalizado do cenário: %1</translation>
+        <translation>Caminho personalizado de cenário: %1</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="2301"/>
@@ -1406,7 +1406,7 @@ Tempo Noturno: %5</translation>
         <location filename="../src/fs/navdatabase.cpp" line="1170"/>
         <location filename="../src/fs/navdatabase.cpp" line="1418"/>
         <source>Clean up</source>
-        <translation>Limpando</translation>
+        <translation>Limpeza</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="876"/>
@@ -1421,7 +1421,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="153"/>
         <source>Cleaning Database</source>
-        <translation>Limpeza do Banco de Dados</translation>
+        <translation>Limpando Banco de Dados</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="167"/>
@@ -1469,7 +1469,7 @@ Tempo Noturno: %5</translation>
     </message>
     <message>
         <source>Creating airways</source>
-        <translation type="vanished">Criando airways</translation>
+        <translation type="vanished">Criando aerovias</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="1020"/>
@@ -1487,69 +1487,69 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="882"/>
         <source>Creating indexes for search</source>
-        <translation>Criando índices para fazer a procura</translation>
+        <translation>Criando índices para pesquisa</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="1584"/>
         <source>Creating report on coordinate duplicates</source>
-        <translation>Criando relatório em coordenadas duplicadas</translation>
+        <translation>Criando relatório sobre coordenadas duplicadas</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="1546"/>
         <source>Creating report on duplicates</source>
-        <translation>Criando relatório em duplicata</translation>
+        <translation>Criando relatório sobre duplicatas</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="1540"/>
         <source>Creating report on values</source>
-        <translation>Criando relatório em valores</translation>
+        <translation>Criando relatório sobre valores</translation>
     </message>
     <message>
         <source>Creating route edges waypoints</source>
-        <translation type="vanished">Criando pontas de rotas waypoints</translation>
+        <translation type="vanished">Criando waypoints de bordas de rota</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="1534"/>
         <source>Creating table statistics</source>
-        <translation>Criando tabela de estatísticas</translation>
+        <translation>Criando estatísticas da tabela</translation>
     </message>
     <message>
         <source>Directory does not exist</source>
-        <translation type="vanished">Diretório não existe</translation>
+        <translation type="vanished">O diretório não existe</translation>
     </message>
     <message>
         <source>Directory is not readable</source>
-        <translation type="vanished">Diretório não é legível</translation>
+        <translation type="vanished">O diretório não é legível</translation>
     </message>
     <message>
         <source>Does not contain a &quot;Scenery&quot; directory</source>
-        <translation type="vanished">Não contém o diretório do &quot;Scenery&quot;</translation>
+        <translation type="vanished">Não contém um diretório &quot;Scenery&quot;</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="949"/>
         <source>Dropping All Indexes</source>
-        <translation>Retirando todos os índices</translation>
+        <translation>Removendo Todos os Índices</translation>
     </message>
     <message>
         <source>File does not exist</source>
-        <translation type="vanished">Arquivo não encontrado</translation>
+        <translation type="vanished">O arquivo não existe</translation>
     </message>
     <message>
         <source>File is not a regular file</source>
-        <translation type="vanished">Este arquivo não é comum</translation>
+        <translation type="vanished">O arquivo não é um arquivo regular</translation>
     </message>
     <message>
         <source>File is not readable</source>
-        <translation type="vanished">Arquivo não é legível</translation>
+        <translation type="vanished">O arquivo não é legível</translation>
     </message>
     <message>
         <source>Is not a directory</source>
-        <translation type="vanished">Não é o diretório</translation>
+        <translation type="vanished">Não é um diretório</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="807"/>
         <source>Merging VOR and TACAN to VORTAC</source>
-        <translation>Fundindo VOR e TACAN para VORTAC</translation>
+        <translation>Mesclando VOR e TACAN em VORTAC</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="701"/>
@@ -1563,11 +1563,11 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="1180"/>
         <source>Preparing Airways</source>
-        <translation>Preparando Airways</translation>
+        <translation>Preparando Aerovias</translation>
     </message>
     <message>
         <source>Removing Airport Facilites</source>
-        <translation type="vanished">Removendo as Instalações do Aeroporto</translation>
+        <translation type="vanished">Removendo Instalações do Aeroporto</translation>
     </message>
     <message>
         <source>Removing Airports</source>
@@ -1575,23 +1575,23 @@ Tempo Noturno: %5</translation>
     </message>
     <message>
         <source>Removing Approaches</source>
-        <translation type="vanished">Removendo Aproximação</translation>
+        <translation type="vanished">Removendo Aproximações</translation>
     </message>
     <message>
         <source>Removing Metadata</source>
-        <translation type="vanished">Removendo Metadata</translation>
+        <translation type="vanished">Removendo Metadados</translation>
     </message>
     <message>
         <source>Removing Navigation Aids</source>
-        <translation type="vanished">Removendo Navegação Aids</translation>
+        <translation type="vanished">Removendo Auxílios à Navegação</translation>
     </message>
     <message>
         <source>Removing Routing and Search</source>
-        <translation type="vanished">Removendo Rota e Pesquisa</translation>
+        <translation type="vanished">Removendo Roteamento e Pesquisa</translation>
     </message>
     <message>
         <source>Removing Views</source>
-        <translation type="vanished">Removendo visualização</translation>
+        <translation type="vanished">Removendo Visualizações</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="834"/>
@@ -1608,7 +1608,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="856"/>
         <source>Updating ILS Count</source>
-        <translation>Atualizando contagem do ILS</translation>
+        <translation>Atualizando Contagem de ILS</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="830"/>
@@ -1623,7 +1623,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="956"/>
         <source>Vacuum Database</source>
-        <translation>Banco de Dados de Vácuo</translation>
+        <translation>Compactando Banco de Dados</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="715"/>
@@ -1635,7 +1635,7 @@ Tempo Noturno: %5</translation>
     <name>QObject</name>
     <message>
         <source>&lt;b&gt;A fatal error has occured.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;i&gt;%1&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%3&lt;hr/&gt;%4&lt;br/&gt;&lt;h3&gt;Press OK to exit application.&lt;/h3&gt;</source>
-        <translation type="vanished">&lt;b&gt;Ocorreu um grave erro.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;i&gt;%1&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%3&lt;hr/&gt;%4&lt;br/&gt;&lt;h3&gt;Press OK para fechar o programa.&lt;/h3&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Ocorreu um erro fatal.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;i&gt;%1&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%3&lt;hr/&gt;%4&lt;br/&gt;&lt;h3&gt;Pressione OK para sair do aplicativo.&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="343"/>
@@ -1675,12 +1675,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="291"/>
         <source>ATC Applicant (AS1)</source>
-        <translation></translation>
+        <translation>Candidato a ATC (AS1)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="294"/>
         <source>ATC Trainee (AS2)</source>
-        <translation></translation>
+        <translation>Aluno ATC (AS2)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="267"/>
@@ -1695,22 +1695,22 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="297"/>
         <source>Advanced ATC Trainee (AS3)</source>
-        <translation>Treinamento Avançado ATC (AS3</translation>
+        <translation>Aluno ATC Avançado (AS3)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="218"/>
         <source>Advanced flight student (FS3)</source>
-        <translation>Estudo de voo avançado (FS3)</translation>
+        <translation>Aluno de voo avançado (FS3)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="300"/>
         <source>Aerodrome Controller (ADC)</source>
-        <translation>Controle do Aerodromo (ADC)</translation>
+        <translation>Controle de Aeródromo (ADC)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="230"/>
         <source>Airline transport pilot (ATP)</source>
-        <translation>Piloto de transporte aéreo (ATP)</translation>
+        <translation>Piloto de linha aérea (ATP)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="66"/>
@@ -1725,7 +1725,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="212"/>
         <source>Basic flight student (FS1)</source>
-        <translation>Estudante de voo básico (FS1)</translation>
+        <translation>Aluno de voo básico (FS1)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="352"/>
@@ -1760,7 +1760,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/atools.cpp" line="102"/>
         <source>Error reading &quot;%1&quot;: %2</source>
-        <translation>Erro de leitura &quot;%1&quot;: %2</translation>
+        <translation>Erro ao ler &quot;%1&quot;: %2</translation>
     </message>
     <message>
         <location filename="../src/atools.cpp" line="183"/>
@@ -1808,7 +1808,7 @@ Tempo Noturno: %5</translation>
         <location filename="../src/atools.cpp" line="183"/>
         <source>☆</source>
         <comment>For empty rating</comment>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../src/atools.cpp" line="491"/>
@@ -1816,7 +1816,7 @@ Tempo Noturno: %5</translation>
         <location filename="../src/fs/weather/weathertypes.cpp" line="80"/>
         <location filename="../src/fs/weather/weathertypes.cpp" line="84"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2.</source>
-        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Razão: %2.</translation>
+        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Motivo: %2.</translation>
     </message>
     <message>
         <location filename="../src/atools.cpp" line="914"/>
@@ -1856,12 +1856,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/atools.cpp" line="977"/>
         <source>File &quot;%1&quot; is not readable.</source>
-        <translation>Arquivo &quot;%1&quot; não é legível.</translation>
+        <translation>O arquivo &quot;%1&quot; não é legível.</translation>
     </message>
     <message>
         <location filename="../src/atools.cpp" line="983"/>
         <source>File &quot;%1&quot; is empty.</source>
-        <translation>Arquivo &quot;%1&quot; está vazio.</translation>
+        <translation>O arquivo &quot;%1&quot; está vazio.</translation>
     </message>
     <message>
         <location filename="../src/atools.cpp" line="1135"/>
@@ -1871,22 +1871,22 @@ Tempo Noturno: %5</translation>
     </message>
     <message>
         <source>Cannot open runways.xml file &quot;%1&quot;. Reason: %2.</source>
-        <translation type="vanished">Não foi possível abrir o arquivo runways.xml &quot;%1&quot;. Razão: %2.</translation>
+        <translation type="vanished">Não foi possível abrir o arquivo runways.xml &quot;%1&quot;. Motivo: %2.</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="306"/>
         <source>Center Controller (ACC)</source>
-        <translation>Centro de Controle (ACC)</translation>
+        <translation>Controle de Área (ACC)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="315"/>
         <source>Chief ATC Instructor (CAI)</source>
-        <translation>Instrutor chefe ATC (CAI)</translation>
+        <translation>Instrutor-Chefe ATC (CAI)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="236"/>
         <source>Chief flight instructor (CFI)</source>
-        <translation>Instrutor chefe de voo (CFI)</translation>
+        <translation>Instrutor-chefe de voo (CFI)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="227"/>
@@ -1906,16 +1906,16 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="57"/>
         <source>Delivery</source>
-        <translation>Entrega</translation>
+        <translation>Autorização de Tráfego</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="72"/>
         <source>Departure</source>
-        <translation>Saída</translation>
+        <translation>Partida</translation>
     </message>
     <message>
         <source>Error reading runways.xml file &quot;%1&quot;. Reason: %2.</source>
-        <translation type="vanished">Erro de leitura do arquivo runways.xml &quot;%1&quot;. Razão: %2.</translation>
+        <translation type="vanished">Erro ao ler o arquivo runways.xml &quot;%1&quot;. Motivo: %2.</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="54"/>
@@ -1925,7 +1925,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="69"/>
         <source>Area Control Center</source>
-        <translation>Centro de Controle da Área</translation>
+        <translation>Centro de Controle de Área</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="249"/>
@@ -1975,7 +1975,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="215"/>
         <source>Flight student (FS2)</source>
-        <translation></translation>
+        <translation>Aluno de voo (FS2)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="424"/>
@@ -1995,7 +1995,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="33"/>
         <source>Follow me car</source>
-        <translation>Siga-me carro</translation>
+        <translation>Carro Follow-Me</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="60"/>
@@ -2005,7 +2005,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/sc/simconnectdatabase.cpp" line="51"/>
         <source>Incomplete write</source>
-        <translation>Escrita incompleta</translation>
+        <translation>Gravação incompleta</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/simconnectdatabase.cpp" line="45"/>
@@ -2015,7 +2015,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/sc/simconnectdatabase.cpp" line="42"/>
         <source>No Error</source>
-        <translation>Nehum erro</translation>
+        <translation>Nenhum erro</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="246"/>
@@ -2079,22 +2079,22 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="312"/>
         <source>Senior ATC Instructor (SAI)</source>
-        <translation>Instrutor Senior do ATC (SAI)</translation>
+        <translation>Instrutor Sênior de ATC (SAI)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="309"/>
         <source>Senior Controller (SEC)</source>
-        <translation>Controle Senior (SEC)</translation>
+        <translation>Controlador Sênior (SEC)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="233"/>
         <source>Senior flight instructor (SFI)</source>
-        <translation>Instrutor de voo Senior (SFI)</translation>
+        <translation>Instrutor de voo sênior (SFI)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="224"/>
         <source>Senior private pilot (SPP)</source>
-        <translation>Piloto Privado Senior (SPP)</translation>
+        <translation>Piloto privado sênior (SPP)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="191"/>
@@ -2112,7 +2112,7 @@ Tempo Noturno: %5</translation>
     </message>
     <message>
         <source>The file is not an runways.xml file. Element &quot;data&quot; not found.</source>
-        <translation type="vanished">O arquivo não é um runways.xml . &quot;Dado&quot; elementar não encontrado.</translation>
+        <translation type="vanished">O arquivo não é um runways.xml. Elemento &quot;data&quot; não encontrado.</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="63"/>
@@ -2143,7 +2143,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/sc/simconnectdatabase.cpp" line="54"/>
         <source>Write error</source>
-        <translation>Erro na escrita</translation>
+        <translation>Erro de gravação</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="397"/>
@@ -2181,7 +2181,7 @@ Tempo Noturno: %5</translation>
     </message>
     <message>
         <source>File or directory &quot;%1&quot; does not exist.</source>
-        <translation type="vanished">Arquivo ou diretório &quot;%1&quot; não existe.</translation>
+        <translation type="vanished">O arquivo ou diretório &quot;%1&quot; não existe.</translation>
     </message>
     <message>
         <location filename="../src/gui/tools.cpp" line="83"/>
@@ -2201,12 +2201,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/gui/tools.cpp" line="114"/>
         <source>extra light</source>
-        <translation>luz extra</translation>
+        <translation>extra leve</translation>
     </message>
     <message>
         <location filename="../src/gui/tools.cpp" line="116"/>
         <source>light</source>
-        <translation>luz</translation>
+        <translation>leve</translation>
     </message>
     <message>
         <location filename="../src/gui/tools.cpp" line="118"/>
@@ -2221,7 +2221,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/gui/tools.cpp" line="122"/>
         <source>demi bold</source>
-        <translation>semi negrito</translation>
+        <translation>seminegrito</translation>
     </message>
     <message>
         <location filename="../src/gui/tools.cpp" line="124"/>
@@ -2246,7 +2246,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/gui/tools.cpp" line="134"/>
         <source>overline</source>
-        <translation></translation>
+        <translation>linha superior</translation>
     </message>
     <message>
         <location filename="../src/gui/tools.cpp" line="137"/>
@@ -2256,12 +2256,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/gui/tools.cpp" line="140"/>
         <source>strike out</source>
-        <translation>atacar</translation>
+        <translation>tachado</translation>
     </message>
     <message>
         <location filename="../src/gui/tools.cpp" line="143"/>
         <source>fixed pitch</source>
-        <translation>pitch fixo</translation>
+        <translation>espaçamento fixo</translation>
     </message>
     <message>
         <source>System font: %1</source>
@@ -2279,12 +2279,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/weather/weathertypes.cpp" line="81"/>
         <source>Is not a file.</source>
-        <translation>não é um arquivo.</translation>
+        <translation>Não é um arquivo.</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/weathertypes.cpp" line="85"/>
         <source>File does not exist</source>
-        <translation>Arquivo não existe</translation>
+        <translation>O arquivo não existe</translation>
     </message>
     <message>
         <location filename="../src/track/tracktypes.cpp" line="56"/>
@@ -2319,9 +2319,9 @@ Tempo Noturno: %5</translation>
         <translation type="vanished">Versão %5 (revisão %6)</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="534"/>
+        <location filename="../src/gui/application.cpp" line="535"/>
         <source>Version %5 (revision %6).</source>
-        <translation type="unfinished"></translation>
+        <translation>Versão %5 (revisão %6).</translation>
     </message>
 </context>
 <context>
@@ -2329,12 +2329,12 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/gui/qrcodedialog.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished">Diálogo</translation>
+        <translation>Diálogo</translation>
     </message>
     <message>
         <location filename="../src/gui/qrcodedialog.ui" line="42"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
 </context>
 <context>
@@ -2342,7 +2342,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/scenery/scenerycfg.cpp" line="50"/>
         <source>No valid scenery areas found</source>
-        <translation>Nehuma área do cenário válido foi encontrado</translation>
+        <translation>Nenhuma área de cenário válida foi encontrada</translation>
     </message>
 </context>
 <context>
@@ -2390,7 +2390,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="653"/>
         <source>Loading airport taxiways and parking</source>
-        <translation>Carregando taxiways e estacionamentos do aeroporto</translation>
+        <translation>Carregando taxiways e pátios de estacionamento do aeroporto</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="671"/>
@@ -2412,15 +2412,15 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="1059"/>
         <source>Navaid file: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Arquivo de auxílios à navegação: %1.</translation>
     </message>
     <message>
         <source>Too many errors reading airport data. Stopping.</source>
-        <translation type="vanished">Erros excessivos ao ler dados do aeroporto. Parando.</translation>
+        <translation type="vanished">Erros excessivos ao ler dados do aeroporto. Interrompendo.</translation>
     </message>
     <message>
         <source>Too many errors reading navaid data. Stopping.</source>
-        <translation type="vanished">Erros excessivos ao ler dados de navaid. Parando.</translation>
+        <translation type="vanished">Erros excessivos ao ler dados de navaid. Interrompendo.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="1196"/>
@@ -2453,17 +2453,17 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/fs/sc/db/simconnectwriter.cpp" line="1260"/>
         <source>Caught exception writing airport %1. Error: %2</source>
-        <translation>Exceção capturada ao gravar aeroporto %1. Erro: %2</translation>
+        <translation>Exceção capturada ao gravar o aeroporto %1. Erro: %2</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectwriter.cpp" line="1267"/>
         <source>Caught unknown exception writing airport %1.</source>
-        <translation>Exceção desconhecida capturada ao gravar aeroporto %1.</translation>
+        <translation>Exceção desconhecida capturada ao gravar o aeroporto %1.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectwriter.cpp" line="1275"/>
         <source>Too many errors writing airport data. Stopping.</source>
-        <translation>Erros excessivos ao gravar dados do aeroporto. Parando.</translation>
+        <translation>Erros excessivos ao gravar dados do aeroporto. Interrompendo.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectwriter.cpp" line="1289"/>
@@ -2486,7 +2486,7 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/gui/simplewaitdialog.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished">Diálogo</translation>
+        <translation>Diálogo</translation>
     </message>
 </context>
 <context>
@@ -2502,17 +2502,17 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/io/tempfile.cpp" line="42"/>
         <source>Cannot read from &quot;%1&quot;. Error: %2</source>
-        <translation>Nãe é possivel ler de &quot;%1&quot;. Erro: %2</translation>
+        <translation>Não é possível ler de &quot;%1&quot;. Erro: %2</translation>
     </message>
     <message>
         <location filename="../src/io/tempfile.cpp" line="52"/>
         <source>Cannot open &quot;%1&quot; for reading. Error: %2</source>
-        <translation>Nãe é possivel abrir &quot;%1&quot;.para leitura. Erro: %2</translation>
+        <translation>Não é possível abrir &quot;%1&quot; para leitura. Erro: %2</translation>
     </message>
     <message>
         <location filename="../src/io/tempfile.cpp" line="105"/>
         <source>Cannot open &quot;%1&quot; for writing. Error: %2</source>
-        <translation>Nãe é possivel abrir &quot;%1&quot;.para escrita. Erro: %2</translation>
+        <translation>Não é possível abrir &quot;%1&quot; para gravação. Erro: %2</translation>
     </message>
 </context>
 <context>
@@ -2520,22 +2520,22 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/timezone/timezonemanager.cpp" line="41"/>
         <source>Error in timezone: %1 / %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Erro no fuso horário: %1 / %2.</translation>
     </message>
     <message>
         <location filename="../src/timezone/timezonemanager.cpp" line="106"/>
         <source>Cannot read %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Não é possível ler %1: %2</translation>
     </message>
     <message>
         <location filename="../src/timezone/timezonemanager.cpp" line="109"/>
         <source>Library from file %1 is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>A biblioteca do arquivo %1 está vazia</translation>
     </message>
     <message>
         <location filename="../src/timezone/timezonemanager.cpp" line="114"/>
         <source>Cannot read %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Não é possível ler %1.</translation>
     </message>
 </context>
 <context>
@@ -2543,15 +2543,15 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/track/trackreader.cpp" line="46"/>
         <source>Cannot open track file &quot;%1&quot;. Reason: %2</source>
-        <translation>Não foi possível abrir o arquivo track &quot;%1&quot;. Razão: %2</translation>
+        <translation>Não foi possível abrir o arquivo de track &quot;%1&quot;. Motivo: %2</translation>
     </message>
     <message>
         <source>Error in file on line %1. Found begin marker inside of section.</source>
-        <translation type="vanished">Erro no arquivo na linha %1. Encontrado marcador de início dentro da seção.</translation>
+        <translation type="vanished">Erro no arquivo na linha %1. Marcador de início encontrado dentro da seção.</translation>
     </message>
     <message>
         <source>Error in file on line %1. Found end marker outside of section.</source>
-        <translation type="vanished">Erro no arquivo na linha %1. Encontrado marcador final fora da seção.</translation>
+        <translation type="vanished">Erro no arquivo na linha %1. Marcador de fim encontrado fora da seção.</translation>
     </message>
 </context>
 <context>
@@ -2569,22 +2569,22 @@ Tempo Noturno: %5</translation>
     <message>
         <location filename="../src/gui/treedialog.ui" line="101"/>
         <source>&amp;Select All</source>
-        <translation>&amp;Selecionar tudo</translation>
+        <translation>&amp;Selecionar Tudo</translation>
     </message>
     <message>
         <location filename="../src/gui/treedialog.ui" line="108"/>
         <source>Select &amp;None</source>
-        <translation>Selecione &amp;Nenhum</translation>
+        <translation>Selecionar &amp;Nenhum</translation>
     </message>
     <message>
         <location filename="../src/gui/treedialog.ui" line="115"/>
         <source>&amp;Expand All</source>
-        <translation>&amp;Expandir Todos</translation>
+        <translation>&amp;Expandir Tudo</translation>
     </message>
     <message>
         <location filename="../src/gui/treedialog.ui" line="122"/>
         <source>&amp;Collapse All</source>
-        <translation>&amp;Recolher Todos</translation>
+        <translation>&amp;Recolher Tudo</translation>
     </message>
 </context>
 <context>
@@ -2598,7 +2598,7 @@ Tempo Noturno: %5</translation>
     <name>UserdataManager</name>
     <message>
         <source>Cannot open file &quot;%1&quot;. Reason: %2.</source>
-        <translation type="vanished">Não foi possível abrir o arquivo &quot;%1&quot;. Razão: %2.</translation>
+        <translation type="vanished">Não foi possível abrir o arquivo &quot;%1&quot;. Motivo: %2.</translation>
     </message>
     <message>
         <source>Coordinates are not in a valid range in line
@@ -2606,7 +2606,7 @@ Tempo Noturno: %5</translation>
 &quot;%1&quot;
 
 Import stopped.</source>
-        <translation type="vanished">Coordenadas não estão em um intervalo válido na linha
+        <translation type="vanished">As coordenadas não estão em um intervalo válido na linha
 
 &quot;%1&quot;
 
@@ -2618,7 +2618,7 @@ Importação interrompida.</translation>
 &quot;%1&quot;
 
 Import stopped.</source>
-        <translation type="vanished">Coordenadas não são válidas na linha
+        <translation type="vanished">As coordenadas não são válidas na linha
 
 &quot;%1&quot;
 
@@ -2626,7 +2626,7 @@ Importação interrompida.</translation>
     </message>
     <message>
         <source>Cannot open backup file %1. Reason: %2 (%3)</source>
-        <translation type="vanished">Não é possível abrir o arquivo de backup %1. Razão: %2 (%3)</translation>
+        <translation type="vanished">Não é possível abrir o arquivo de backup %1. Motivo: %2 (%3)</translation>
     </message>
     <message>
         <source>Coordinates are null in line
@@ -2634,7 +2634,7 @@ Importação interrompida.</translation>
 &quot;%1&quot;
 
 Import stopped.</source>
-        <translation type="vanished">Coordenadas são nulas na linha
+        <translation type="vanished">As coordenadas são nulas na linha
 
 &quot;%1&quot;
 
@@ -2646,7 +2646,7 @@ Importação interrompida.</translation>
 &quot;%1&quot;
 
 Import stopped.</source>
-        <translation type="vanished">Latitude não é um número válido na linha
+        <translation type="vanished">A latitude não é um número válido na linha
 
 &quot;%1&quot;
 
@@ -2658,7 +2658,7 @@ Importação interrompida.</translation>
 &quot;%1&quot;
 
 Import stopped.</source>
-        <translation type="vanished">Longitude não é um número válido na linha
+        <translation type="vanished">A longitude não é um número válido na linha
 
 &quot;%1&quot;
 
@@ -2685,29 +2685,29 @@ Importação interrompida.</translation>
     <message>
         <location filename="../src/util/xmlstreamreader.cpp" line="89"/>
         <source>Error reading &quot;%1&quot; on line %2 column %3: %4</source>
-        <translation type="unfinished">Erro ao ler &quot;%1&quot; na linha %2 coluna %3:%4</translation>
+        <translation>Erro ao ler &quot;%1&quot; na linha %2 coluna %3: %4</translation>
     </message>
     <message>
         <location filename="../src/util/xmlstreamreader.h" line="143"/>
         <location filename="../src/util/xmlstreamwriter.h" line="180"/>
         <source>Cannot open file %1. Reason: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Não é possível abrir o arquivo %1. Motivo: %2</translation>
     </message>
     <message>
         <location filename="../src/util/xmlstreamwriter.cpp" line="191"/>
         <source>Error writing &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Erro ao gravar &quot;%1&quot;</translation>
     </message>
 </context>
 <context>
     <name>XmlTools</name>
     <message>
         <source>Error reading &quot;%1&quot; on line %2 column %3: %4</source>
-        <translation type="vanished">Erro ao ler &quot;%1&quot; na linha %2 coluna %3:%4</translation>
+        <translation type="vanished">Erro ao ler &quot;%1&quot; na linha %2 coluna %3: %4</translation>
     </message>
     <message>
         <source>Cannot open file %1. Reason: %2</source>
-        <translation type="vanished">Não é possível abrir o arquivo %1. Razão: %2</translation>
+        <translation type="vanished">Não é possível abrir o arquivo %1. Motivo: %2</translation>
     </message>
 </context>
 <context>
@@ -2715,12 +2715,12 @@ Importação interrompida.</translation>
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="1014"/>
         <source>AIRAC cycle in file is empty.</source>
-        <translation>Arquivo do ciclo do Airac está vazio.</translation>
+        <translation>O ciclo AIRAC no arquivo está vazio.</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="1032"/>
         <source>AIRAC cycle not found in file.</source>
-        <translation>Arquivo do ciclo do Airac não foi encotrado.</translation>
+        <translation>O ciclo AIRAC não foi encontrado no arquivo.</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="1071"/>
@@ -2729,11 +2729,11 @@ Importação interrompida.</translation>
 &quot;%2&quot;
 
 Make sure that earth_fix.dat, earth_awy.dat and earth_nav.dat can be found in one of these paths.</source>
-        <translation>Não foi possível validar os arquivos para o navdata X-Plane em 
+        <translation>Não foi possível encontrar arquivos válidos de dados de navegação do X-Plane em
 &quot;%1&quot; ou
-&quot;%2&quot;
+&quot;%2&quot;.
 
-Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser encontrados nesses diretórios.</translation>
+Certifique-se de que earth_fix.dat, earth_awy.dat e earth_nav.dat possam ser encontrados em um desses caminhos.</translation>
     </message>
     <message>
         <source>Cannot find valid files for X-Plane navdata in either
@@ -2741,11 +2741,11 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
 &quot;%2&quot;
 
 Make sure that earth_fix.dat, earth_awy.dat and earth_nav.dat can be found in on of these paths.</source>
-        <translation type="vanished">Não foi possível encontrar os arquivos válidos do navdata em
+        <translation type="vanished">Não foi possível encontrar arquivos válidos de dados de navegação do X-Plane em
 &quot;%1&quot; ou
-&quot;%2&quot;
+&quot;%2&quot;.
 
-Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser encontrados nesses diretórios.</translation>
+Certifique-se de que earth_fix.dat, earth_awy.dat e earth_nav.dat possam ser encontrados em um desses caminhos.</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="135"/>
@@ -2763,46 +2763,46 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="879"/>
         <source>Counting files for Resources ...</source>
-        <translation>Contando arquivos para Recursos ...</translation>
+        <translation>Contando arquivos de Recursos ...</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="886"/>
         <source>Counting files for Custom Scenery/Global Airports ...</source>
-        <translation>Contando arquivos para Cenários Personalizados/Aeroportos Globais ...</translation>
+        <translation>Contando arquivos de Custom Scenery/Global Airports ...</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="899"/>
         <source>Counting files for Global Scenery/Global Airports ...</source>
-        <translation>Contando arquivos para Cenário Global/Aeroportos Globais...</translation>
+        <translation>Contando arquivos de Global Scenery/Global Airports ...</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="910"/>
         <source>Counting files for Airspaces ...</source>
-        <translation>Contando arquivos para Espaços Aéreos...</translation>
+        <translation>Contando arquivos de Espaços Aéreos ...</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="916"/>
         <source>Counting files for Custom Scenery ...</source>
-        <translation>Contando arquivos para Cenários Personalizados ...</translation>
+        <translation>Contando arquivos de Custom Scenery ...</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="940"/>
         <source>Counting files for Custom Data ...</source>
-        <translation>Contando arquivos para Dados Personalizados ...</translation>
+        <translation>Contando arquivos de Custom Data ...</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="950"/>
         <source>Counting files for User Included Path ...</source>
-        <translation>Contando arquivos para o caminho de inclusão do Usuário ...</translation>
+        <translation>Contando arquivos do Caminho Incluído pelo Usuário ...</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="1022"/>
         <source>Found different AIRAC cycles across navdata files. %1 and %2</source>
-        <translation>Foi encontrado um ciclo do Airac diferente nos arquivos do navdata. %1 e %2</translation>
+        <translation>Foram encontrados ciclos AIRAC diferentes nos arquivos de dados de navegação: %1 e %2</translation>
     </message>
     <message>
         <source>Post procecssing Airways</source>
-        <translation type="vanished">Processando Airways</translation>
+        <translation type="vanished">Pós-processamento de aerovias</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="331"/>
@@ -2815,15 +2815,15 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <name>XpSceneryPacks</name>
     <message>
         <source>File is not a regular file</source>
-        <translation type="vanished">Arquivo não é o regular</translation>
+        <translation type="vanished">O arquivo não é um arquivo regular</translation>
     </message>
     <message>
         <source>File is not readable</source>
-        <translation type="vanished">Arquivo não é legível</translation>
+        <translation type="vanished">O arquivo não é legível</translation>
     </message>
     <message>
         <source>File does not exist</source>
-        <translation type="vanished">Arquivo não existe</translation>
+        <translation type="vanished">O arquivo não existe</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/scenerypacks.cpp" line="84"/>
@@ -2833,51 +2833,51 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/xp/scenerypacks.cpp" line="89"/>
         <source>Intital &quot;I&quot; or &quot;A&quot; missing</source>
-        <translation>&quot;I&quot; inicial ou &quot;A&quot; perdido</translation>
+        <translation>&quot;I&quot; ou &quot;A&quot; inicial ausente</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/scenerypacks.cpp" line="94"/>
         <source>&quot;Version&quot; missing</source>
-        <translation>&quot;Versão&quot; perdida</translation>
+        <translation>&quot;Version&quot; ausente</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/scenerypacks.cpp" line="99"/>
         <source>Version number not valid</source>
-        <translation>Número da versão não válido</translation>
+        <translation>Número de versão inválido</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/scenerypacks.cpp" line="104"/>
         <source>&quot;SCENERY&quot; missing</source>
-        <translation>&quot;SCENERY&quot; perdido</translation>
+        <translation>&quot;SCENERY&quot; ausente</translation>
     </message>
     <message>
         <source>Empty line after &quot;SCENERY&quot; missing</source>
-        <translation type="vanished">Linha vazia após a falta de &quot;SCENERY&quot;</translation>
+        <translation type="vanished">Linha em branco após &quot;SCENERY&quot; ausente</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/scenerypacks.cpp" line="126"/>
         <source>Invalid entry at line %1 in &quot;%2&quot;.</source>
-        <translation>Entrada inválida na linha%1 em &quot;%2&quot;.</translation>
+        <translation>Entrada inválida na linha %1 em &quot;%2&quot;.</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/scenerypacks.cpp" line="175"/>
         <source>&quot;%1&quot; at line %2 in &quot;%3&quot; does not exist.</source>
-        <translation>&quot;%1&quot; na linha%2 em &quot;%3&quot; não existe.</translation>
+        <translation>&quot;%1&quot; na linha %2 em &quot;%3&quot; não existe.</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/scenerypacks.cpp" line="178"/>
         <source>&quot;%1&quot; at line %2 in &quot;%3&quot; is not a directory.</source>
-        <translation>&quot;%1&quot; na linha%2 em &quot;%3&quot; não é um diretório.</translation>
+        <translation>&quot;%1&quot; na linha %2 em &quot;%3&quot; não é um diretório.</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/scenerypacks.cpp" line="181"/>
         <source>&quot;%1&quot; at line %2 in &quot;%3&quot; is not readable.</source>
-        <translation>&quot;%1&quot; na linha%2 em &quot;%3&quot; não é legível.</translation>
+        <translation>&quot;%1&quot; na linha %2 em &quot;%3&quot; não é legível.</translation>
     </message>
     <message>
         <location filename="../src/fs/xp/scenerypacks.cpp" line="207"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2.</source>
-        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Razão: %2.</translation>
+        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Motivo: %2.</translation>
     </message>
 </context>
 <context>
@@ -2890,7 +2890,7 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/sql/sqlexception.cpp" line="74"/>
         <source>Database is null</source>
-        <translation>Banco de dados está nulo</translation>
+        <translation>O banco de dados é nulo</translation>
     </message>
     <message>
         <location filename="../src/sql/sqlexception.cpp" line="80"/>
@@ -2910,29 +2910,29 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/sql/sqlexception.cpp" line="95"/>
         <source>Query text is null</source>
-        <translation>Texto da consulta está nulo</translation>
+        <translation>O texto da consulta é nulo</translation>
     </message>
     <message>
         <location filename="../src/sql/sqlexception.cpp" line="100"/>
         <source>Query is null</source>
-        <translation>Consulta está nula</translation>
+        <translation>A consulta é nula</translation>
     </message>
     <message>
         <location filename="../src/sql/sqlexception.cpp" line="110"/>
         <source>Record query text is null</source>
-        <translation>Texto da consulta de registro está nulo</translation>
+        <translation>O texto da consulta de registro é nulo</translation>
     </message>
     <message>
         <location filename="../src/sql/sqlexception.cpp" line="115"/>
         <source>Record is null</source>
-        <translation>Registro está nulo</translation>
+        <translation>O registro é nulo</translation>
     </message>
 </context>
 <context>
     <name>atools::fs::bgl::BglFile</name>
     <message>
         <source>Duplicate airport ident &quot;%1&quot; in file &quot;%2&quot;. File is malformed.</source>
-        <translation type="vanished">Identificador duplicado do aeroporto &quot;%1&quot; no arquivo &quot;%2&quot;. Arquivo está malformado.</translation>
+        <translation type="vanished">Identificador duplicado do aeroporto &quot;%1&quot; no arquivo &quot;%2&quot;. O arquivo está malformado.</translation>
     </message>
 </context>
 <context>
@@ -2947,7 +2947,7 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     </message>
     <message>
         <source>Server is listening on hostname %1 </source>
-        <translation type="vanished">Servidor está conectado no hostname%1 </translation>
+        <translation type="vanished">O servidor está escutando no hostname %1 </translation>
     </message>
     <message>
         <source>Server is listening on hostnames %1 </source>
@@ -2957,25 +2957,25 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="137"/>
         <source>Server is listening.</source>
-        <translation>Servidor está conectado.</translation>
+        <translation>O servidor está aguardando conexões.</translation>
     </message>
     <message>
         <source>Server is listening on hostnames (IP-addresses) on port </source>
-        <translation type="vanished">O servidor está &quot;ouvindo&quot; em hostname (endereços IP) na porta </translation>
+        <translation type="vanished">O servidor está escutando em hostnames (endereços IP) na porta </translation>
     </message>
     <message>
         <source>Server is listening on hostname (IP-address) on port </source>
-        <translation type="vanished">O servidor está &quot;ouvindo&quot; no hostname (endereço IP) na porta </translation>
+        <translation type="vanished">O servidor está escutando no hostname (endereço IP) na porta </translation>
     </message>
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="144"/>
         <source>Server is listening on hostnames / IP addresses on port </source>
-        <translation type="unfinished"></translation>
+        <translation>O servidor está aguardando conexões em nomes de host / endereços IP na porta </translation>
     </message>
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="146"/>
         <source>Server is listening on hostname / IP address on port </source>
-        <translation type="unfinished"></translation>
+        <translation>O servidor está aguardando conexões no nome de host / endereço IP na porta </translation>
     </message>
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="147"/>
@@ -3005,7 +3005,7 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="169"/>
         <source>Use the mouse to select a hostname or an IP address.</source>
-        <translation type="unfinished"></translation>
+        <translation>Use o mouse para selecionar um nome de host ou um endereço IP.</translation>
     </message>
     <message>
         <source>Use the mouse to select a hostname or IP-address.</source>
@@ -3024,7 +3024,7 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="177"/>
         <source>Unable to start the server: %1.</source>
-        <translation>Impossível de iniciar o servidor: %1.</translation>
+        <translation>Não foi possível iniciar o servidor: %1.</translation>
     </message>
     <message>
         <source>port %3.</source>
@@ -3040,7 +3040,7 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/ns/navserverworker.cpp" line="71"/>
         <source>Connection from %1 (%2) closed.</source>
-        <translation>Conexão de %1 (%2).terminado.</translation>
+        <translation>Conexão de %1 (%2) encerrada.</translation>
     </message>
     <message>
         <location filename="../src/fs/ns/navserverworker.cpp" line="63"/>
@@ -3050,22 +3050,22 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/ns/navserverworker.cpp" line="180"/>
         <source>Dropped more than %1 packages. Reason: %2. Increase update time interval.</source>
-        <translation>Caiu mais que %1 pacotes. Razão: %2. Aumente o tempo de atualização do intervalo.</translation>
+        <translation>Mais de %1 pacotes descartados. Motivo: %2. Aumente o intervalo de tempo de atualização.</translation>
     </message>
     <message>
         <location filename="../src/fs/ns/navserverworker.cpp" line="56"/>
         <source>Error creating network socket: %1.</source>
-        <translation>Erro em criar uma conexão: %1.</translation>
+        <translation>Erro ao criar soquete de rede: %1.</translation>
     </message>
     <message>
         <location filename="../src/fs/ns/navserverworker.cpp" line="99"/>
         <source>Error reading reply: %1. Closing connection.</source>
-        <translation>Erro de leitura da resposta: %1. Terminando a conexão.</translation>
+        <translation>Erro ao ler resposta: %1. Encerrando a conexão.</translation>
     </message>
     <message>
         <location filename="../src/fs/ns/navserverworker.cpp" line="164"/>
         <source>Error writing data: %1.</source>
-        <translation>Erro na escrita dos dados: %1.</translation>
+        <translation>Erro ao gravar dados: %1.</translation>
     </message>
     <message>
         <location filename="../src/fs/ns/navserverworker.cpp" line="94"/>
@@ -3075,7 +3075,7 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/ns/navserverworker.cpp" line="147"/>
         <source>Missing reply</source>
-        <translation>Resposta perdida</translation>
+        <translation>Resposta ausente</translation>
     </message>
 </context>
 <context>
@@ -3083,7 +3083,7 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="302"/>
         <source>on ground</source>
-        <translation>em solo</translation>
+        <translation>no solo</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="304"/>
@@ -3093,7 +3093,7 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="311"/>
         <source>climbing</source>
-        <translation>em subida</translation>
+        <translation>subindo</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="313"/>
@@ -3103,22 +3103,22 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="317"/>
         <source>at cruise altitude</source>
-        <translation>em nível de cruzeiro</translation>
+        <translation>na altitude de cruzeiro</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="319"/>
         <source>below cruise altitude</source>
-        <translation>abaixo do nível de cruzeiro</translation>
+        <translation>abaixo da altitude de cruzeiro</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="321"/>
         <source>above cruise altitude</source>
-        <translation>acima do nível de cruzeiro</translation>
+        <translation>acima da altitude de cruzeiro</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="339"/>
         <source>—</source>
-        <translation type="unfinished"></translation>
+        <translation>—</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="459"/>
@@ -3133,17 +3133,17 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="465"/>
         <source>Departure Parking</source>
-        <translation>Partida de estacionamento</translation>
+        <translation>Estacionamento de partida</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="468"/>
         <source>Departure Taxi and Takeoff</source>
-        <translation>Táxi e Partida</translation>
+        <translation>Táxi e decolagem</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="471"/>
         <source>Climb</source>
-        <translation>Subir</translation>
+        <translation>Subida</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="474"/>
@@ -3158,7 +3158,7 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="480"/>
         <source>Destination Taxi</source>
-        <translation>Táxi de Destino</translation>
+        <translation>Táxi de destino</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="483"/>
@@ -3186,12 +3186,12 @@ Certifique-se que o  earth_fix.dat, earth_awy.dat e earth_nav.dat podem ser enco
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="565"/>
         <source>Cannot open &quot;%1&quot;. File is too small.</source>
-        <translation>Não foi possível abrir &quot;%1&quot;. Arquivo é muito pequeno.</translation>
+        <translation>Não foi possível abrir &quot;%1&quot;. O arquivo é muito pequeno.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="547"/>
         <source>Cannot open &quot;%1&quot;. Is not a replay file - wrong magic number.</source>
-        <translation>Não foi possível abrir &quot;%1&quot;. Não é um arquivo de repetição -número mágico errado.</translation>
+        <translation>Não foi possível abrir &quot;%1&quot;. Não é um arquivo de repetição — número mágico incorreto.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="63"/>
@@ -3213,7 +3213,7 @@ Reinicie %1 para tentar novamente.</translation>
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="428"/>
         <source>Your installed version of Little Xpconnect is not compatible with this version of %2.</source>
-        <translation>Sua versão instalada do Little Xpconnect não é compatível com esta versão de %2.</translation>
+        <translation>A versão instalada do Little Xpconnect não é compatível com esta versão de %2.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="431"/>
@@ -3223,40 +3223,40 @@ Reinicie %1 para tentar novamente.</translation>
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="554"/>
         <source>Cannot open &quot;%1&quot;. Wrong version.</source>
-        <translation>Não é possível abrir &quot;%1&quot;. Versão errada.</translation>
+        <translation>Não é possível abrir &quot;%1&quot;. Versão incorreta.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="265"/>
         <source>Connected to simulator.</source>
-        <translation>Conectado com o simulador.</translation>
+        <translation>Conectado ao simulador.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="369"/>
         <source>Error reading &quot;%1&quot;: %2.</source>
-        <translation>Erro de leitura &quot;%1&quot;; %2.</translation>
+        <translation>Erro ao ler &quot;%1&quot;: %2.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="239"/>
         <source>No flight simulator installation found. SimConnect not loaded.</source>
-        <translation>Instalação do flight simulator não foi encontrada. SimConnect não pode ser carregado.</translation>
+        <translation>Nenhuma instalação do simulador de voo encontrada. SimConnect não carregado.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="245"/>
         <source>Not connected to the simulator. Waiting ...</source>
-        <translation>Não conectado com o simulador. Aguarde ...</translation>
+        <translation>Não conectado ao simulador. Aguardando ...</translation>
     </message>
     <message>
         <source>Too many errors reading from simulator. Disconnected. Restart &lt;i&gt;%1&lt;/i&gt; to try again.</source>
-        <translation type="vanished">Muitos erros de leitura do simulador. Desconectado. Reinicie &lt;i&gt;%1&lt;/i&gt; para tentar novamente.</translation>
+        <translation type="vanished">Muitos erros ao ler do simulador. Desconectado. Reinicie &lt;i&gt;%1&lt;/i&gt; para tentar novamente.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="422"/>
         <source>Error reading from simulator: %1. Disconnected. Restart &lt;i&gt;%2&lt;/i&gt; to try again.</source>
-        <translation>Erro ao ler do simulador:%1. Desconectado. Reinicie &lt;i&gt;%2&lt;/i&gt; para tentar novamente.</translation>
+        <translation>Erro ao ler do simulador: %1. Desconectado. Reinicie &lt;i&gt;%2&lt;/i&gt; para tentar novamente.</translation>
     </message>
     <message>
         <source>Your installed version of &lt;i&gt;Little Xpconnect&lt;/i&gt; is not compatible with this version of &lt;i&gt;%2&lt;/i&gt;.</source>
-        <translation type="vanished">Sua versão instalada do &lt;i&gt;Little Xpconnect&lt;/i&gt; não é compatível com esta versão de &lt;i&gt;%2&lt;/i&gt;.</translation>
+        <translation type="vanished">A versão instalada do &lt;i&gt;Little Xpconnect&lt;/i&gt; não é compatível com esta versão de &lt;i&gt;%2&lt;/i&gt;.</translation>
     </message>
     <message>
         <source>Install the latest version of &lt;i&gt;Little Xpconnect&lt;/i&gt;.</source>
@@ -3265,16 +3265,16 @@ Reinicie %1 para tentar novamente.</translation>
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="559"/>
         <source>Replaying from &quot;%1&quot;.</source>
-        <translation>Repitindo de &quot;%1&quot;.</translation>
+        <translation>Repetindo de &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="581"/>
         <source>Saving replay to &quot;%1&quot;.</source>
-        <translation>Salvando a repetição para &quot;%1&quot;.</translation>
+        <translation>Salvando repetição em &quot;%1&quot;.</translation>
     </message>
     <message>
         <source>Too many errors reading from simulator. Restart program.</source>
-        <translation type="vanished">Erro de leitura do simulador. Reinicie o programa.</translation>
+        <translation type="vanished">Muitos erros ao ler do simulador. Reinicie o programa.</translation>
     </message>
 </context>
 <context>
@@ -3287,7 +3287,7 @@ Reinicie %1 para tentar novamente.</translation>
     <message>
         <location filename="../src/io/abstractinireader.cpp" line="179"/>
         <source>Cannot open file %1. Reason: %2</source>
-        <translation>Não é possível abrir o arquivo %1. Razão: %2</translation>
+        <translation>Não é possível abrir o arquivo %1. Motivo: %2</translation>
     </message>
 </context>
 <context>
@@ -3301,7 +3301,7 @@ Reinicie %1 para tentar novamente.</translation>
     <name>atools::fs::userdata::AirspaceReaderOpenAir</name>
     <message>
         <source>Cannot open file &quot;%1&quot;. Reason: %2 (%3)</source>
-        <translation type="vanished">Não foi possível abrir o arquivo &quot;%1&quot;. Razão: %2 (%3)</translation>
+        <translation type="vanished">Não foi possível abrir o arquivo &quot;%1&quot;. Motivo: %2 (%3)</translation>
     </message>
 </context>
 <context>
@@ -3327,7 +3327,7 @@ Linha %2.</translation>
         <source>File is not valid. Neither departure nor destination ident is set.
 &quot;%1&quot;
 Line %2.</source>
-        <translation>O arquivo não é válido. Nem a identificação de partida nem de destino estão definidas.
+        <translation>O arquivo não é válido. Nem o identificador de partida nem o de destino estão definidos.
 &quot;%1&quot;
 Linha %2.</translation>
     </message>
@@ -3336,7 +3336,7 @@ Linha %2.</translation>
         <location filename="../src/fs/userdata/logdatamanager.cpp" line="504"/>
         <location filename="../src/fs/userdata/logdatamanager.cpp" line="573"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2.</source>
-        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Razão: %2.</translation>
+        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Motivo: %2.</translation>
     </message>
     <message>
         <location filename="../src/fs/userdata/logdatamanager.cpp" line="475"/>
@@ -3348,13 +3348,13 @@ Night time: %5</source>
         <extracomment>The text &quot;Imported from X-Plane logbook&quot; has to match the one in LogdataController::importXplane</extracomment>
         <translation>Importado do logbook do X-Plane %1
 Número de pousos: %2
-Hora do país: %3
+Tempo de voo de cross country: %3
 Tempo IFR: %4
-Tempo Noturno: %5</translation>
+Tempo noturno: %5</translation>
     </message>
     <message>
         <source>Cannot open backup file %1. Reason: %2 (%3)</source>
-        <translation type="vanished">Não é possível abrir o arquivo de backup %1. Razão: %2 (%3)</translation>
+        <translation type="vanished">Não é possível abrir o arquivo de backup %1. Motivo: %2 (%3)</translation>
     </message>
 </context>
 <context>
@@ -3365,7 +3365,7 @@ Tempo Noturno: %5</translation>
 &quot;%1&quot;
 Line %2.</source>
         <translation>O arquivo contém dados inválidos.
-&quot;%1”
+&quot;%1&quot;
 Linha %2.</translation>
     </message>
     <message>
@@ -3378,7 +3378,7 @@ Linha %2.</translation>
         <location filename="../src/fs/userdata/userdatamanager.cpp" line="679"/>
         <location filename="../src/fs/userdata/userdatamanager.cpp" line="722"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2.</source>
-        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Razão: %2.</translation>
+        <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Motivo: %2.</translation>
     </message>
     <message>
         <location filename="../src/fs/userdata/userdatamanager.cpp" line="351"/>
@@ -3415,84 +3415,84 @@ Linha %2.</translation>
 <context>
     <name>atools::gui::Application</name>
     <message>
-        <location filename="../src/gui/application.cpp" line="505"/>
+        <location filename="../src/gui/application.cpp" line="506"/>
         <source>&lt;a href=&quot;%1&quot;&gt;%2&lt;/a&gt;&lt;br/&gt;</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="501"/>
+        <location filename="../src/gui/application.cpp" line="502"/>
         <source>&lt;b&gt;%1&lt;/b&gt;&lt;br/&gt;</source>
         <translation></translation>
     </message>
     <message>
         <source>&lt;b&gt;Caught exception in file %1 line %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;i&gt;%3&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;h3&gt;Press OK to exit application.&lt;/h3&gt;</source>
-        <translation type="vanished">&lt;b&gt;Encontrado uma exceção de arquivo %1 linha %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;i&gt;%3&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;h3&gt;Press OK para sair do aplicativo.&lt;/h3&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Exceção capturada no arquivo %1 linha %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;i&gt;%3&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;h3&gt;Pressione OK para sair do aplicativo.&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="183"/>
+        <location filename="../src/gui/application.cpp" line="184"/>
         <source>&lt;p&gt;An issue report was generated and saved with all related files in a Zip archive.&lt;/p&gt;&lt;p&gt;%1&amp;nbsp;(click to show)&lt;/p&gt;&lt;p&gt;You can send this file to the author of %2 to investigate a problem. This is a Zip-file and you can look into the contents if needed.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Please make sure you are using the latest version of %2 before reporting a problem,&lt;br/&gt;and if possible, describe all the steps to reproduce the problem.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Click here for contact information&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Um relatório de problema foi gerado e salvo com todos os arquivos relacionados em um arquivo Zip.&lt;/p&gt;&lt;p&gt;%1&amp;nbsp;(clique para mostrar)&lt;/p&gt;&lt;p&gt;Você pode enviar este arquivo para o autor de %2 para investigar um problema. Este é um arquivo Zip e você pode olhar o conteúdo, se necessário.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Por favor, certifique-se de que está usando a versão mais recente de %2 antes de relatar um problema,&lt;br/&gt;e, se possível, descreva todas as etapas para reproduzir o problema.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Clique aqui para informações de contato&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Um relatório de problema foi gerado e salvo com todos os arquivos relacionados em um arquivo Zip.&lt;/p&gt;&lt;p&gt;%1&amp;nbsp;(clique para exibir)&lt;/p&gt;&lt;p&gt;Você pode enviar este arquivo ao autor de %2 para investigar um problema. Este é um arquivo Zip e você pode inspecionar o conteúdo, se necessário.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Certifique-se de estar usando a versão mais recente de %2 antes de relatar um problema&lt;br/&gt;e, se possível, descreva todas as etapas para reproduzir o problema.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Clique aqui para informações de contato&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <source>&lt;p&gt;&lt;b&gt;%1 did not exit cleanly the last time.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This was most likely caused by a crash.&lt;/p&gt;&lt;p&gt;A crash report was generated and saved with all related files in a Zip archive.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(click to show)&lt;/p&gt;&lt;p&gt;You might want to send this file to the author of %1 to investigate the crash.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Please make sure to use the latest version of %1 before reporting a crash and describe all steps to reproduce the problem.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Click here for contact information&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;Start in safe mode now which means to skip loading of all default files like flight plans, window layout and other settings now which may have caused the previous crash?&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="vanished">&lt;p&gt;&lt;b&gt;%1 não foi encerrado corretamente da última vez.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Isso provavelmente foi causado por uma falha.&lt;/p&gt;&lt;p&gt;Um relatório de falha foi gerado e salvo com todos os arquivos relacionados em um arquivo Zip.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(clique para mostrar)&lt;/p&gt;&lt;p&gt;Você pode querer enviar este arquivo para o autor de %1 para investigar a falha.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Por favor, certifique-se de usar a versão mais recente de %1 antes de relatar uma falha e descreva todas as etapas para reproduzir o problema.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Clique aqui para informações de contato&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;Iniciar agora no modo de segurança, o que significa pular o carregamento de todos os arquivos padrão como planos de voo, layout de janela e outras configurações que podem ter causado a falha anterior?&lt;/b&gt;&lt;/p&gt;</translation>
+        <translation type="vanished">&lt;p&gt;&lt;b&gt;%1 não foi encerrado corretamente da última vez.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Isso provavelmente foi causado por uma falha.&lt;/p&gt;&lt;p&gt;Um relatório de falha foi gerado e salvo com todos os arquivos relacionados em um arquivo Zip.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(clique para exibir)&lt;/p&gt;&lt;p&gt;Você pode enviar este arquivo ao autor de %1 para investigar a falha.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Certifique-se de usar a versão mais recente de %1 antes de relatar uma falha e descreva todas as etapas para reproduzir o problema.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Clique aqui para informações de contato&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;Iniciar agora no modo de segurança, o que significa ignorar o carregamento de todos os arquivos padrão, como planos de voo, layout de janela e outras configurações que possam ter causado a falha anterior?&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="222"/>
+        <location filename="../src/gui/application.cpp" line="223"/>
         <source>&lt;p&gt;&lt;b&gt;You pressed the Ctrl key during startup of %1 to enter the safe mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Cancel&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="231"/>
+        <location filename="../src/gui/application.cpp" line="232"/>
         <source>&lt;p&gt;&lt;b&gt;%1 did not exit cleanly the last time.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This was most likely caused by a crash.&lt;/p&gt;&lt;p&gt;A crash report was generated and saved with all related files in a Zip archive.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(click to show)&lt;/p&gt;&lt;p&gt;You might want to send this file to the author of %1 to investigate the crash.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Please make sure to use the latest version of %1 before reporting a crash and describe all steps to reproduce the problem.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Click here for contact information&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;Start in safe mode now which means to skip loading of all default files and other settings now which may have caused the previous crash?&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;b&gt;%1 não foi encerrado corretamente da última vez.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Isso provavelmente foi causado por uma falha.&lt;/p&gt;&lt;p&gt;Um relatório de falha foi gerado e salvo com todos os arquivos relacionados em um arquivo Zip.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(clique para exibir)&lt;/p&gt;&lt;p&gt;Você pode enviar este arquivo ao autor de %1 para investigar a falha.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Certifique-se de usar a versão mais recente de %1 antes de relatar uma falha e descreva todas as etapas para reproduzir o problema.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Clique aqui para informações de contato&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;Iniciar agora no modo de segurança, o que significa ignorar o carregamento de todos os arquivos padrão e outras configurações que possam ter causado a falha anterior?&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="431"/>
+        <location filename="../src/gui/application.cpp" line="432"/>
         <source>&lt;b&gt;Caught exception in file &quot;%1&quot; line %2.&lt;/b&gt;%3%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;b&gt;Press OK to exit application.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Exceção capturada no arquivo &quot;%1&quot; linha %2.&lt;/b&gt;%3%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;b&gt;Pressione OK para sair da aplicação.&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Exceção capturada no arquivo &quot;%1&quot; linha %2.&lt;/b&gt;%3%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;b&gt;Pressione OK para sair do aplicativo.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="451"/>
+        <location filename="../src/gui/application.cpp" line="452"/>
         <source>&lt;b&gt;Caught unknown exception in file %1 line %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Press OK to exit application.&lt;/h3&gt;</source>
-        <translation>&lt;b&gt;Encontrado uma exceção desconhecida de arquivo %1 linha %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Press OK para sair do aplicativo.&lt;/h3&gt;</translation>
+        <translation>&lt;b&gt;Exceção desconhecida capturada no arquivo %1 linha %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Pressione OK para sair do aplicativo.&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="470"/>
+        <location filename="../src/gui/application.cpp" line="471"/>
         <source>&lt;b&gt;Contact:&lt;/b&gt;&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%2 - Contact and Support&lt;/a&gt;</source>
         <translation>&lt;b&gt;Contato:&lt;/b&gt;&lt;br/&gt;&lt;a href=&quot;%1&quot;&gt;%2 - Contato e Suporte&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="476"/>
+        <location filename="../src/gui/application.cpp" line="477"/>
         <source>&lt;b&gt;Contact:&lt;/b&gt;&lt;br/&gt;</source>
         <translation>&lt;b&gt;Contato:&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="527"/>
+        <location filename="../src/gui/application.cpp" line="528"/>
         <source> 64-bit</source>
         <translation> 64-bit</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="529"/>
+        <location filename="../src/gui/application.cpp" line="530"/>
         <source> 32-bit</source>
         <translation> 32-bit</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="405"/>
+        <location filename="../src/gui/application.cpp" line="406"/>
         <source>&lt;b&gt;If the problem persists or occurs during startup delete all settings and database files of %1 and try again.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;If you wish to report this error attach a text copy or a screenshot of this dialog, the log file and the configuration files to your report, add all other available information and send it to the contact address below.&lt;/b&gt;&lt;br/&gt;</source>
         <oldsource>&lt;b&gt;If the problem persists or occurs during startup delete all settings and database files of %1 and try again.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;If you wish to report this error attach the log and configuration files to your report, add all other available information and send it to the contact address below.&lt;/b&gt;&lt;br/&gt;</oldsource>
-        <translation>&lt;b&gt;Se o problema persistir ou ocorrer durante a inicialização, delete todas as configurações e arquivos de banco de dados do %1 e tente novamente.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Se desejar relatar este erro, anexe uma cópia do texto ou uma captura de tela deste diálogo, o arquivo de log e os arquivos de configuração ao seu relatório, adicione todas as outras informações disponíveis e envie para o endereço de contato abaixo.&lt;/b&gt;&lt;br/&gt;</translation>
+        <translation>&lt;b&gt;Se o problema persistir ou ocorrer durante a inicialização, exclua todas as configurações e arquivos de banco de dados do %1 e tente novamente.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Se desejar relatar este erro, anexe uma cópia em texto ou uma captura de tela deste diálogo, o arquivo de log e os arquivos de configuração ao seu relatório, adicione todas as outras informações disponíveis e envie para o endereço de contato abaixo.&lt;/b&gt;&lt;br/&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;Caught exception in file &quot;%1&quot; line %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;i&gt;%3&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;h3&gt;Press OK to exit application.&lt;/h3&gt;</source>
-        <translation type="vanished">&lt;b&gt;Encontrado uma exceção de arquivo &quot;%1&quot; linha %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;i&gt;%3&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;h3&gt;Press OK para sair do aplicativo.&lt;/h3&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Exceção capturada no arquivo &quot;%1&quot; linha %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;i&gt;%3&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;h3&gt;Pressione OK para sair do aplicativo.&lt;/h3&gt;</translation>
     </message>
     <message>
         <source>&lt;a href=&quot;https://www.littlenavmap.org/contact.html&quot;&gt;Little Navmap - Contact and Support&lt;/a&gt;</source>
         <translation type="vanished">&lt;a href=&quot;https://www.littlenavmap.org/contact.html&quot;&gt;Little Navmap - Contato e Suporte&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="508"/>
+        <location filename="../src/gui/application.cpp" line="509"/>
         <source>&lt;br/&gt;</source>
         <translation></translation>
     </message>
@@ -3502,12 +3502,12 @@ Linha %2.</translation>
     <message>
         <location filename="../src/gui/comboboxhandler.cpp" line="66"/>
         <source>Delete &amp;current List Entry &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Excluir entrada &amp;atual da lista &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../src/gui/comboboxhandler.cpp" line="71"/>
         <source>Delete &amp;all List Entries</source>
-        <translation type="unfinished"></translation>
+        <translation>Excluir &amp;todas as entradas da lista</translation>
     </message>
 </context>
 <context>
@@ -3517,18 +3517,18 @@ Linha %2.</translation>
         <location filename="../src/gui/dockwidgethandler.cpp" line="877"/>
         <location filename="../src/gui/dockwidgethandler.cpp" line="960"/>
         <source>Error reading &quot;%1&quot;: %2</source>
-        <translation>Erro de leitura &quot;%1&quot;: %2</translation>
+        <translation>Erro ao ler &quot;%1&quot;: %2</translation>
     </message>
     <message>
         <location filename="../src/gui/dockwidgethandler.cpp" line="898"/>
         <location filename="../src/gui/dockwidgethandler.cpp" line="903"/>
         <source>Error writing &quot;%1&quot;: %2</source>
-        <translation>Erro de escrita &quot;%1&quot;: %2</translation>
+        <translation>Erro ao gravar &quot;%1&quot;: %2</translation>
     </message>
     <message>
         <location filename="../src/gui/dockwidgethandler.cpp" line="921"/>
         <source>Error reading &quot;%1&quot;: Invalid magic number. Not a window layout file.</source>
-        <translation>Erro ao ler &quot;%1&quot;: Número mágico inválido. Não é um arquivo de layout de janela.</translation>
+        <translation>Erro ao ler &quot;%1&quot;: número mágico inválido. Não é um arquivo de layout de janela.</translation>
     </message>
     <message>
         <location filename="../src/gui/dockwidgethandler.cpp" line="924"/>
@@ -3545,12 +3545,12 @@ Linha %2.</translation>
     <message>
         <location filename="../src/gui/helphandler.cpp" line="51"/>
         <source>&lt;p&gt;%1 (build and library)&lt;/p&gt;</source>
-        <translation>&lt;p&gt;%1 (build e biblioteca)&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;%1 (compilação e biblioteca)&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/helphandler.cpp" line="53"/>
         <source>&lt;p&gt;%1 (build)&lt;br/&gt;%2 (library)&lt;/p&gt;</source>
-        <translation>&lt;p&gt;%1 (build)&lt;br/&gt;%2 (biblioteca)&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;%1 (compilação)&lt;br/&gt;%2 (biblioteca)&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/helphandler.cpp" line="58"/>
@@ -3570,21 +3570,21 @@ Linha %2.</translation>
     <message>
         <location filename="../src/gui/helphandler.cpp" line="67"/>
         <source>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;%2&lt;p&gt;&lt;hr/&gt;Version %3 (revision %4)&lt;/p&gt;&lt;p&gt;atools Version %5 (revision %6)&lt;/p&gt;%7&lt;hr/&gt;%8&lt;hr/&gt;%9&lt;br/&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;%2&lt;p&gt;&lt;hr/&gt;Versão%3 (revisão %4)&lt;/p&gt;&lt;p&gt;atools Versão %5 (revisão %6)&lt;/p&gt;%7&lt;hr/&gt;%8&lt;hr/&gt;%9&lt;br/&gt;</translation>
+        <translation>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;%2&lt;p&gt;&lt;hr/&gt;Versão %3 (revisão %4)&lt;/p&gt;&lt;p&gt;atools Versão %5 (revisão %6)&lt;/p&gt;%7&lt;hr/&gt;%8&lt;hr/&gt;%9&lt;br/&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/helphandler.cpp" line="78"/>
         <source>About Qt</source>
-        <translation>Sobre Qt</translation>
+        <translation>Sobre o Qt</translation>
     </message>
     <message>
         <source>URL &quot;%1&quot; not found</source>
-        <translation type="vanished">URL &quot;%1&quot; não encontrado</translation>
+        <translation type="vanished">URL &quot;%1&quot; não encontrada</translation>
     </message>
     <message>
         <source>Error opening help URL &quot;%1&quot;</source>
         <oldsource>Error opening help URL &lt;i&gt;%1&lt;/i&gt;</oldsource>
-        <translation type="vanished">Erro em abrir o URL de ajuda &quot;%1&quot;</translation>
+        <translation type="vanished">Erro ao abrir a URL de ajuda &quot;%1&quot;</translation>
     </message>
     <message>
         <source>File &quot;%1&quot; not found</source>
@@ -3598,13 +3598,13 @@ Linha %2.</translation>
     </message>
     <message>
         <source>URL is empty for &quot;%1&quot; and anchor &quot;%2&quot;.</source>
-        <translation type="vanished">URL está vazio por &quot;%1&quot; e ancora &quot;%2&quot;.</translation>
+        <translation type="vanished">A URL está vazia para &quot;%1&quot; e âncora &quot;%2&quot;.</translation>
     </message>
     <message>
         <location filename="../src/gui/helphandler.cpp" line="156"/>
         <location filename="../src/gui/helphandler.cpp" line="172"/>
         <source>URL is empty for &quot;%1&quot;.</source>
-        <translation>O URL está vazio para &quot;%1&quot;.</translation>
+        <translation>A URL está vazia para &quot;%1&quot;.</translation>
     </message>
 </context>
 <context>
@@ -3612,22 +3612,22 @@ Linha %2.</translation>
     <message>
         <location filename="../src/gui/linktooltiphandler.cpp" line="49"/>
         <source>Open the link in a web browser</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir o link em um navegador web</translation>
     </message>
     <message>
         <location filename="../src/gui/linktooltiphandler.cpp" line="52"/>
         <source>Show the file in Windows Explorer</source>
-        <translation type="unfinished"></translation>
+        <translation>Exibir o arquivo no Explorador de Arquivos do Windows</translation>
     </message>
     <message>
         <location filename="../src/gui/linktooltiphandler.cpp" line="54"/>
         <source>Show the file in Apple Finder</source>
-        <translation type="unfinished"></translation>
+        <translation>Exibir o arquivo no Finder da Apple</translation>
     </message>
     <message>
         <location filename="../src/gui/linktooltiphandler.cpp" line="56"/>
         <source>Show the file in a file manager</source>
-        <translation type="unfinished"></translation>
+        <translation>Exibir o arquivo em um gerenciador de arquivos</translation>
     </message>
 </context>
 <context>
@@ -3635,12 +3635,12 @@ Linha %2.</translation>
     <message>
         <location filename="../src/gui/listwidgetindex.cpp" line="244"/>
         <source>No options found for &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nenhuma opção encontrada para &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../src/gui/listwidgetindex.cpp" line="255"/>
         <source>Search text &quot;%1&quot; too short.</source>
-        <translation type="unfinished"></translation>
+        <translation>O texto de pesquisa &quot;%1&quot; é muito curto.</translation>
     </message>
 </context>
 <context>
@@ -3648,7 +3648,7 @@ Linha %2.</translation>
     <message>
         <location filename="../src/gui/sqlquerydialog.cpp" line="131"/>
         <source>Nothing found to delete.</source>
-        <translation>Nada encontrado para deletar.</translation>
+        <translation>Nada encontrado para excluir.</translation>
     </message>
 </context>
 <context>
@@ -3657,62 +3657,62 @@ Linha %2.</translation>
         <location filename="../src/gui/tabwidgethandler.cpp" line="130"/>
         <source>&amp;Open all Tabs</source>
         <oldsource>&amp;Open All</oldsource>
-        <translation>&amp;Abra todas as Guias</translation>
+        <translation>&amp;Abrir todas as Guias</translation>
     </message>
     <message>
         <location filename="../src/gui/tabwidgethandler.cpp" line="131"/>
         <source>Show all tabs</source>
-        <translation>Mostrar todas as guias</translation>
+        <translation>Exibir todas as guias</translation>
     </message>
     <message>
         <location filename="../src/gui/tabwidgethandler.cpp" line="137"/>
         <source>&amp;Close all Tabs except Current</source>
         <oldsource>&amp;Close All Except Current</oldsource>
-        <translation>&amp;Feche todas as Guias, exceto a Atual</translation>
+        <translation>&amp;Fechar todas as Guias, exceto a Atual</translation>
     </message>
     <message>
         <source>Close all tabs except the current tab</source>
-        <translation type="vanished">Feche todas as guias excerto a atual</translation>
+        <translation type="vanished">Fechar todas as guias, exceto a atual</translation>
     </message>
     <message>
         <location filename="../src/gui/tabwidgethandler.cpp" line="138"/>
         <source>Close all tabs except the currently active tab</source>
-        <translation>Feche todas as guias exceto a guia atualmente ativa</translation>
+        <translation>Fechar todas as guias, exceto a guia ativa no momento</translation>
     </message>
     <message>
         <location filename="../src/gui/tabwidgethandler.cpp" line="144"/>
         <source>&amp;Reset Tab Layout</source>
-        <translation>&amp;Resete o Layout da Guia</translation>
+        <translation>&amp;Redefinir Layout das Guias</translation>
     </message>
     <message>
         <location filename="../src/gui/tabwidgethandler.cpp" line="145"/>
         <source>Show all tabs and reset order back to default</source>
-        <translation>Mostrar todas as guias e redefinir o pedido de volta ao padrão</translation>
+        <translation>Exibir todas as guias e redefinir a ordem para o padrão</translation>
     </message>
     <message>
         <location filename="../src/gui/tabwidgethandler.cpp" line="152"/>
         <source>&amp;Lock Tab Layout</source>
-        <translation>&amp;Bloquear Layout da Guia</translation>
+        <translation>&amp;Bloquear Layout das Guias</translation>
     </message>
     <message>
         <location filename="../src/gui/tabwidgethandler.cpp" line="153"/>
         <source>Hides close buttons and fixes tabs at current position</source>
-        <translation>Oculta botões e corrige guias na posição atual</translation>
+        <translation>Oculta os botões de fechar e fixa as guias na posição atual</translation>
     </message>
     <message>
         <location filename="../src/gui/tabwidgethandler.cpp" line="221"/>
         <source>&amp;Close tab %1</source>
-        <translation>&amp;Fecha a guia %1</translation>
+        <translation>&amp;Fechar guia %1</translation>
     </message>
     <message>
         <location filename="../src/gui/tabwidgethandler.cpp" line="225"/>
         <source>Close tab</source>
-        <translation>Fecha a guia</translation>
+        <translation>Fechar guia</translation>
     </message>
     <message>
         <location filename="../src/gui/tabwidgethandler.cpp" line="276"/>
         <source>Open or close tab %1</source>
-        <translation>Abrir ou fechar a guia %1</translation>
+        <translation>Abrir ou fechar guia %1</translation>
     </message>
 </context>
 <context>
@@ -3765,7 +3765,7 @@ Importação interrompida.</translation>
 &quot;%1&quot;
 
 Import stopped.</source>
-        <translation>Coordenadas não são válidas na linha
+        <translation>As coordenadas não são válidas na linha
 
 &quot;%1&quot;
 
@@ -3778,7 +3778,7 @@ Importação interrompida.</translation>
 &quot;%1&quot;
 
 Import stopped.</source>
-        <translation>Coordenadas são nulas na linha
+        <translation>As coordenadas são nulas na linha
 
 &quot;%1&quot;
 
@@ -3791,7 +3791,7 @@ Importação interrompida.</translation>
 &quot;%1&quot;
 
 Import stopped.</source>
-        <translation>Coordenadas não estão em um intervalo válido na linha
+        <translation>As coordenadas não estão em um intervalo válido na linha
 
 &quot;%1&quot;
 
@@ -3826,7 +3826,7 @@ Importação interrompida.</translation>
     <message>
         <location filename="../src/sql/datamanagerbase.cpp" line="869"/>
         <source>no %1</source>
-        <translation>não %1</translation>
+        <translation>nenhum %1</translation>
     </message>
     <message>
         <location filename="../src/sql/datamanagerbase.cpp" line="871"/>
@@ -3871,7 +3871,7 @@ Importação interrompida.</translation>
     <message>
         <location filename="../src/sql/datamanagerbase.cpp" line="894"/>
         <source>%1 deleting of %2</source>
-        <translation>%1 deletando de %2</translation>
+        <translation>%1 exclusão de %2</translation>
     </message>
     <message>
         <location filename="../src/sql/datamanagerbase.cpp" line="933"/>
