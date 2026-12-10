@@ -27,7 +27,7 @@
     <name>AircraftPerf</name>
     <message>
         <location filename="../src/fs/perf/aircraftperf.cpp" line="195"/>
-        <location filename="../src/fs/perf/aircraftperf.cpp" line="487"/>
+        <location filename="../src/fs/perf/aircraftperf.cpp" line="491"/>
         <source>Cannot open aircraft performance file &quot;%1&quot; for reading.</source>
         <translation>Kann Datei &quot;%1&quot; für Flugzeugleistung nicht zum Lesen öffnen.</translation>
     </message>
@@ -46,7 +46,7 @@
         <translation>Datei %1 kann nicht geöffnet werden. Grund: %2</translation>
     </message>
     <message>
-        <location filename="../src/fs/perf/aircraftperf.cpp" line="342"/>
+        <location filename="../src/fs/perf/aircraftperf.cpp" line="341"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2</source>
         <translation>Datei &quot;%1&quot; kann nicht geöffnet werden. Grund: %2</translation>
     </message>
@@ -83,7 +83,7 @@
     <message>
         <location filename="../src/fs/db/airwayresolver.cpp" line="194"/>
         <source>Creating airways: %1...</source>
-        <translation>Erstelle Airways: %1...</translation>
+        <translation>Erstelle Luftstraßen: %1...</translation>
     </message>
     <message>
         <source>Populating VOR/NDB Routing Table</source>
@@ -259,7 +259,7 @@ IO error occured
 File: &quot;%2&quot;
 &quot;%3&quot; (%4)</source>
         <translation>%1
-Ein Schreib-Lese-ehler ist aufgetreten
+Ein Schreib- Lesefehler ist aufgetreten
 Datei: &quot;%2&quot;
 &quot;%3&quot; (%4)</translation>
     </message>
@@ -2416,12 +2416,12 @@ Nachtzeit: %5</translation>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="602"/>
         <source>Loading airport base information</source>
-        <translation>Lade Basisinformationen für Fluplätze</translation>
+        <translation>Lade Basisinformationen für Flugplätze</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="622"/>
         <source>Loading airport COM</source>
-        <translation>Lade Fluplatzfrequenzen</translation>
+        <translation>Lade Flugplatzfrequenzen</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="627"/>
@@ -2436,7 +2436,7 @@ Nachtzeit: %5</translation>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="639"/>
         <source>Loading airport start positions</source>
-        <translation>Lade Flugplatz-Startposititionen</translation>
+        <translation>Lade Flugplatz-Startpositionen</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="645"/>
@@ -2804,7 +2804,7 @@ Importieren gestoppt.</translation>
     <message>
         <location filename="../src/fs/xp/xpdatacompiler.cpp" line="1032"/>
         <source>AIRAC cycle not found in file.</source>
-        <translation>AIRAC-Zyklus nicht in der Datei gefuden.</translation>
+        <translation>AIRAC-Zyklus nicht in der Datei gefunden.</translation>
     </message>
     <message>
         <source>Cannot find valid files for X-Plane navdata in either

@@ -36,7 +36,7 @@
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperf.cpp" line="195"/>
-        <location filename="../src/fs/perf/aircraftperf.cpp" line="487"/>
+        <location filename="../src/fs/perf/aircraftperf.cpp" line="491"/>
         <source>Cannot open aircraft performance file &quot;%1&quot; for reading.</source>
         <translation>无法打开要读取的航空器性能文件“%1”。</translation>
     </message>
@@ -51,7 +51,7 @@
         <translation>无法打开文件 %1。原因是：%2</translation>
     </message>
     <message>
-        <location filename="../src/fs/perf/aircraftperf.cpp" line="342"/>
+        <location filename="../src/fs/perf/aircraftperf.cpp" line="341"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2</source>
         <translation>无法打开文件“%1”。原因是：%2</translation>
     </message>
