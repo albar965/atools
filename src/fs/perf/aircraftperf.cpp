@@ -257,8 +257,6 @@ void AircraftPerf::saveXmlInternal(QXmlStreamWriter& writer) const
   writer.writeTextElement(QStringLiteral("ProgramName"), QCoreApplication::applicationName());
   writer.writeTextElement(QStringLiteral("ProgramVersion"), QCoreApplication::applicationVersion());
   writer.writeTextElement(QStringLiteral("Documentation"), QStringLiteral("https://www.littlenavmap.org/lnmperf.html"));
-  writer.writeEndElement(); // Header
-
   // Nav and sim metadata =======================================================
   writer.writeStartElement(QStringLiteral("SimData"));
   if(!simDataCycle.isEmpty())
@@ -273,6 +271,7 @@ void AircraftPerf::saveXmlInternal(QXmlStreamWriter& writer) const
   if(!navDataSource.isEmpty())
     writer.writeCharacters(navDataSource);
   writer.writeEndElement(); // NavData
+  writer.writeEndElement(); // Header
 
   // Options =======================================================
   writer.writeStartElement(QStringLiteral("Options"));
@@ -364,20 +363,23 @@ void AircraftPerf::loadXmlInternal(atools::util::XmlStreamReader& xmlStream)
     // Read data from header =========================================
     if(xmlStream.name() == QStringLiteral("Header"))
     {
-      // Skip header without warning
-      xmlStream.skipCurrentElement();
-      continue;
-    }
-    // Simulator and navdata type and cycle =========================================
-    else if(reader->name() == QStringLiteral("SimData"))
-    {
-      simDataCycle = reader->attributes().value(QStringLiteral("Cycle")).toString();
-      simDataSource = reader->readElementText();
-    }
-    else if(reader->name() == QStringLiteral("NavData"))
-    {
-      navDataCycle = reader->attributes().value(QStringLiteral("Cycle")).toString();
-      navDataSource = reader->readElementText();
+      while(xmlStream.readNextStartElement())
+      {
+        // Simulator and navdata type and cycle =========================================
+        if(reader->name() == QStringLiteral("SimData"))
+        {
+          simDataCycle = reader->attributes().value(QStringLiteral("Cycle")).toString();
+          simDataSource = reader->readElementText();
+        }
+        else if(reader->name() == QStringLiteral("NavData"))
+        {
+          navDataCycle = reader->attributes().value(QStringLiteral("Cycle")).toString();
+          navDataSource = reader->readElementText();
+        }
+        else
+          // Skip header without warning
+          xmlStream.skipCurrentElement();
+      }
     }
     else if(xmlStream.name() == QStringLiteral("Options"))
     {
@@ -475,6 +477,8 @@ void AircraftPerf::loadXmlInternal(atools::util::XmlStreamReader& xmlStream)
           xmlStream.skipCurrentElement(true /* warn */);
       }
     }
+    else
+      xmlStream.skipCurrentElement(true /* warn */);
   }
 }
 
