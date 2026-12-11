@@ -3440,7 +3440,7 @@ Linha %2.</translation>
     <message>
         <location filename="../src/gui/application.cpp" line="223"/>
         <source>&lt;p&gt;&lt;b&gt;You pressed the Ctrl key during startup of %1 to enter the safe mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Cancel&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;b&gt;Você pressionou a tecla Ctrl durante a inicialização do %1 para entrar no modo de segurança.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Selecione as opções a ignorar para uma inicialização segura ou selecione &quot;Cancelar&quot; para continuar normalmente.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/application.cpp" line="232"/>
