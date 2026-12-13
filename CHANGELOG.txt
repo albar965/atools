@@ -4,6 +4,23 @@ This text is partially Markdown, so the formatting is sometimes strange.
 
 ===============================================================================
 
+# Version 4.2.5
+
+* Disabled dialog window movement on Linux since window managers set the position.
+* Added options to log and ignore events in application.
+* Fixed warnings regarding QStringLiteral.
+* Now skipping useless font and style change messages when shutting down.
+* Updated German translation and translation files.
+* Added safe mode when pressing Ctrl on startup. Added shutdown time logging.
+* Combo box handler can now restore history and/or input value.
+* Changed file roller to log all actions.
+* Updated LNMPERF XSD
+* Work on aircraft perf save and load. Now adding simulator metadata to lnmperf files Removed old
+  ini style save for aircraft performance
+* Adapted build to Qt 6.12.1.
+
+===============================================================================
+
 # Version 4.2.4.beta
 
 * Reworked caching in GlobeReader. Now opening, reading and closing file in one call to ensure the
