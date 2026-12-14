@@ -26,7 +26,7 @@
 <context>
     <name>AircraftPerf</name>
     <message>
-        <location filename="../src/fs/perf/aircraftperf.cpp" line="94"/>
+        <location filename="../src/fs/perf/aircraftperf.cpp" line="93"/>
         <source>Example Performance Profile</source>
         <translation type="unfinished">Exemple de profil de performance</translation>
     </message>
@@ -35,23 +35,23 @@
         <translation type="obsolete">C172</translation>
     </message>
     <message>
-        <location filename="../src/fs/perf/aircraftperf.cpp" line="195"/>
-        <location filename="../src/fs/perf/aircraftperf.cpp" line="491"/>
+        <location filename="../src/fs/perf/aircraftperf.cpp" line="194"/>
+        <location filename="../src/fs/perf/aircraftperf.cpp" line="490"/>
         <source>Cannot open aircraft performance file &quot;%1&quot; for reading.</source>
         <translation type="unfinished">Impossible d&apos;ouvrir le fichier de performance de l&apos;avion &quot;%1&quot; pour la lecture.</translation>
     </message>
     <message>
-        <location filename="../src/fs/perf/aircraftperf.cpp" line="208"/>
+        <location filename="../src/fs/perf/aircraftperf.cpp" line="207"/>
         <source>Cannot open aircraft performance file &quot;%1&quot; for reading. Invalid format.</source>
         <translation type="unfinished">Impossible d&apos;ouvrir le fichier de performances des avions &quot;%1&quot; pour le lire. Format non valide.</translation>
     </message>
     <message>
-        <location filename="../src/fs/perf/aircraftperf.cpp" line="236"/>
+        <location filename="../src/fs/perf/aircraftperf.cpp" line="235"/>
         <source>Cannot open file %1. Reason: %2</source>
         <translation type="unfinished">Impossible d&apos;ouvrir le fichier %1. Motif: %2</translation>
     </message>
     <message>
-        <location filename="../src/fs/perf/aircraftperf.cpp" line="341"/>
+        <location filename="../src/fs/perf/aircraftperf.cpp" line="340"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2</source>
         <translation type="unfinished">Impossible d&apos;ouvrir le fichier &quot;%1&quot;. Motif: %2</translation>
     </message>
@@ -559,27 +559,27 @@ Fichier: &quot;%2&quot;
 <context>
     <name>GpxIO</name>
     <message>
-        <location filename="../src/fs/gpx/gpxio.cpp" line="46"/>
+        <location filename="../src/fs/gpx/gpxio.cpp" line="45"/>
         <source>Cannot open file %1. Reason: %2</source>
         <translation type="unfinished">Impossible d&apos;ouvrir le fichier %1. Raison : %2</translation>
     </message>
     <message>
-        <location filename="../src/fs/gpx/gpxio.cpp" line="55"/>
+        <location filename="../src/fs/gpx/gpxio.cpp" line="54"/>
         <source>Cannot open empty GPX file &quot;%1&quot;.</source>
         <translation type="unfinished">Impossible d&apos;ouvrir un fichier GPX vide &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/fs/gpx/gpxio.cpp" line="84"/>
+        <location filename="../src/fs/gpx/gpxio.cpp" line="83"/>
         <source>Invalid position in GPX file &quot;%1&quot;.</source>
         <translation type="unfinished">Position invalide dans le fichier GPX &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/fs/gpx/gpxio.cpp" line="174"/>
+        <location filename="../src/fs/gpx/gpxio.cpp" line="173"/>
         <source> - Flight Plan</source>
         <translation type="unfinished"> - Plan de vol</translation>
     </message>
     <message>
-        <location filename="../src/fs/gpx/gpxio.cpp" line="223"/>
+        <location filename="../src/fs/gpx/gpxio.cpp" line="222"/>
         <source> - Track</source>
         <translation type="unfinished"> - Piste</translation>
     </message>

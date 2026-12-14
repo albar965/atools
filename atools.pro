@@ -1128,10 +1128,11 @@ OTHER_FILES += \
 
 TRANSLATIONS = \
   translations/atools_de.ts \
+  translations/atools_es.ts \
   translations/atools_fr.ts \
   translations/atools_it.ts \
-  translations/atools_zh.ts \
-  translations/atools_pt_BR.ts
+  translations/atools_pt_BR.ts \
+  translations/atools_zh.ts
 
 # atools_es.ts
 # atools_nl.ts
