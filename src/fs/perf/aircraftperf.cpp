@@ -26,7 +26,6 @@
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QFileInfo>
-#include <QRegularExpression>
 #include <QSettings>
 #include <QXmlStreamReader>
 
