@@ -549,7 +549,6 @@ void WidgetState::restore(QObject *widget) const
         QSize size = restoreDialogSize ? settings.valueVar(keySize, dialog->geometry().size()).toSize() : dialog->geometry().size();
 
         // Linux file managers use their own dialog positioning
-#ifndef Q_OS_LINUX
         QString keyPos = keyPrefix % QStringLiteral("_") % dialog->objectName() % QStringLiteral("_pos");
         QPoint pos = restoreDialogPos ? settings.valueVar(keyPos, dialog->geometry().topLeft()).toPoint() : dialog->geometry().topLeft();
 
@@ -557,9 +556,7 @@ void WidgetState::restore(QObject *widget) const
           dialog->setGeometry(QRect(pos, size));
         else if(!pos.isNull())
           dialog->move(pos);
-        else
-#endif
-        if(!size.isNull())
+        else if(!size.isNull())
           dialog->resize(size);
         dialog->setAttribute(Qt::WA_Moved);
       }
