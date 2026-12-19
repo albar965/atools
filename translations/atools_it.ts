@@ -7,7 +7,7 @@
         <location filename="../src/gui/actiontool.cpp" line="45"/>
         <source> ...</source>
         <comment>Ending ellipsis for menu items</comment>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
 </context>
 <context>
@@ -128,7 +128,7 @@
     <message>
         <location filename="../src/io/binarystream.cpp" line="266"/>
         <source>Size limit exceeded</source>
-        <translation type="unfinished"></translation>
+        <translation>Limite di dimensione superato</translation>
     </message>
     <message>
         <location filename="../src/io/binarystream.cpp" line="271"/>
@@ -217,7 +217,7 @@
     <message>
         <location filename="../src/gui/dialog.cpp" line="45"/>
         <source> - </source>
-        <translation type="unfinished"></translation>
+        <translation> - </translation>
     </message>
 </context>
 <context>
@@ -770,7 +770,7 @@ Ore Notturne: %5</translation>
         <location filename="../src/fs/common/magdecreader.cpp" line="164"/>
         <location filename="../src/fs/common/magdecreader.cpp" line="246"/>
         <source>MagDecReader is invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>MagDecReader non valido</translation>
     </message>
     <message>
         <location filename="../src/fs/common/magdecreader.cpp" line="198"/>
@@ -780,7 +780,7 @@ Ore Notturne: %5</translation>
     <message>
         <location filename="../src/fs/common/magdecreader.cpp" line="229"/>
         <source>Magnetic declination values are invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>I valori di declinazione magnetica non sono validi</translation>
     </message>
 </context>
 <context>
@@ -788,7 +788,7 @@ Ore Notturne: %5</translation>
     <message>
         <location filename="../src/wmm/magdectool.cpp" line="88"/>
         <source>Magnetic coeffizient file: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>File del coefficiente magnetico: %1.</translation>
     </message>
     <message>
         <location filename="../src/wmm/magdectool.cpp" line="109"/>
@@ -808,7 +808,7 @@ Ore Notturne: %5</translation>
     <message>
         <location filename="../src/wmm/magdectool.cpp" line="205"/>
         <source>Geoid buffer file file: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>File di buffer del Geoide: %1.</translation>
     </message>
     <message>
         <location filename="../src/wmm/magdectool.cpp" line="225"/>
@@ -1814,7 +1814,7 @@ Ore Notturne: %5</translation>
         <location filename="../src/atools.cpp" line="183"/>
         <source>☆</source>
         <comment>For empty rating</comment>
-        <translation type="unfinished"></translation>
+        <translation>Per la valutazione “vuoto”</translation>
     </message>
     <message>
         <location filename="../src/atools.cpp" line="460"/>
@@ -1883,7 +1883,7 @@ Ore Notturne: %5</translation>
         <location filename="../src/atools.cpp" line="1135"/>
         <source> and </source>
         <comment>Used to replace character &quot;&amp;&quot; in file names, etc.</comment>
-        <translation type="unfinished"></translation>
+        <translation> e </translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="29"/>
@@ -2399,7 +2399,7 @@ Ore Notturne: %5</translation>
     <message>
         <location filename="../src/gui/application.cpp" line="535"/>
         <source>Version %5 (revision %6).</source>
-        <translation type="unfinished"></translation>
+        <translation>Versione %5 (revisione %6).</translation>
     </message>
 </context>
 <context>
@@ -2407,12 +2407,12 @@ Ore Notturne: %5</translation>
     <message>
         <location filename="../src/gui/qrcodedialog.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished">Dialogo</translation>
+        <translation>Dialogo</translation>
     </message>
     <message>
         <location filename="../src/gui/qrcodedialog.ui" line="42"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>Etichetta di Testo</translation>
     </message>
 </context>
 <context>
@@ -2490,7 +2490,7 @@ Ore Notturne: %5</translation>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="1059"/>
         <source>Navaid file: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>File aiuto alla navigazione: %1.</translation>
     </message>
     <message>
         <source>Too many errors reading airport data. Stopping.</source>
@@ -2564,7 +2564,7 @@ Ore Notturne: %5</translation>
     <message>
         <location filename="../src/gui/simplewaitdialog.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished">Dialogo</translation>
+        <translation>Dialogo</translation>
     </message>
 </context>
 <context>
@@ -2598,22 +2598,22 @@ Ore Notturne: %5</translation>
     <message>
         <location filename="../src/timezone/timezonemanager.cpp" line="41"/>
         <source>Error in timezone: %1 / %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Errore nel fuso orario: %1 / %2.</translation>
     </message>
     <message>
         <location filename="../src/timezone/timezonemanager.cpp" line="106"/>
         <source>Cannot read %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile leggere %1: %2</translation>
     </message>
     <message>
         <location filename="../src/timezone/timezonemanager.cpp" line="109"/>
         <source>Library from file %1 is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Libreria da file %1 è vuota</translation>
     </message>
     <message>
         <location filename="../src/timezone/timezonemanager.cpp" line="114"/>
         <source>Cannot read %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile leggere %1.</translation>
     </message>
 </context>
 <context>
@@ -2764,18 +2764,18 @@ Importazione interrotta.</translation>
     <message>
         <location filename="../src/util/xmlstreamreader.cpp" line="89"/>
         <source>Error reading &quot;%1&quot; on line %2 column %3: %4</source>
-        <translation type="unfinished">Errore lettura &quot;%1&quot; on-line %2 colonna %3: %4</translation>
+        <translation>Errore lettura &quot;%1&quot; on-line %2 colonna %3: %4</translation>
     </message>
     <message>
         <location filename="../src/util/xmlstreamreader.h" line="143"/>
         <location filename="../src/util/xmlstreamwriter.h" line="180"/>
         <source>Cannot open file %1. Reason: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile aprire il file %1. Motivo: %2</translation>
     </message>
     <message>
         <location filename="../src/util/xmlstreamwriter.cpp" line="191"/>
         <source>Error writing &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Errore durante la scrittura &quot;%1&quot;</translation>
     </message>
 </context>
 <context>
@@ -3024,12 +3024,12 @@ Assicurarsi che earth_fix.dat, earth_awy.dat e earth_nav.dat siano in uno di que
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="144"/>
         <source>Server is listening on hostnames / IP addresses on port </source>
-        <translation type="unfinished"></translation>
+        <translation>Il server è in ascolto sugli hostname / indirizzi IP sulla porta </translation>
     </message>
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="146"/>
         <source>Server is listening on hostname / IP address on port </source>
-        <translation type="unfinished"></translation>
+        <translation>Il server è in ascolto sull&apos;hostname / indirizzo IP sulla porta </translation>
     </message>
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="147"/>
@@ -3059,7 +3059,7 @@ Assicurarsi che earth_fix.dat, earth_awy.dat e earth_nav.dat siano in uno di que
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="169"/>
         <source>Use the mouse to select a hostname or an IP address.</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilizza il mouse per selezionare un nome host o un indirizzo IP.</translation>
     </message>
     <message>
         <source>Use the mouse to select a hostname or IP-address.</source>
@@ -3198,7 +3198,7 @@ Assicurarsi che earth_fix.dat, earth_awy.dat e earth_nav.dat siano in uno di que
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="339"/>
         <source>—</source>
-        <translation type="unfinished"></translation>
+        <translation>—</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="459"/>
@@ -3524,12 +3524,12 @@ Linea %2.</translation>
     <message>
         <location filename="../src/gui/application.cpp" line="223"/>
         <source>&lt;p&gt;&lt;b&gt;You pressed the Ctrl key during startup of %1 to enter the safe mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Cancel&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;b&gt;Hai premuto il tasto Ctrl durante l&apos;avvio di %1 per accedere alla modalità provvisoria.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Seleziona le opzioni da ignorare per un avvio in modalità provvisoria oppure seleziona “Annulla” per continuare normalmente.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/application.cpp" line="232"/>
         <source>&lt;p&gt;&lt;b&gt;%1 did not exit cleanly the last time.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This was most likely caused by a crash.&lt;/p&gt;&lt;p&gt;A crash report was generated and saved with all related files in a Zip archive.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(click to show)&lt;/p&gt;&lt;p&gt;You might want to send this file to the author of %1 to investigate the crash.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Please make sure to use the latest version of %1 before reporting a crash and describe all steps to reproduce the problem.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Click here for contact information&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;Start in safe mode now which means to skip loading of all default files and other settings now which may have caused the previous crash?&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;b&gt;L&apos;ultima volta %1 non si è chiuso correttamente.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Probabilmente ciò è stato causato da un arresto anomalo.&lt;/p&gt;&lt;p&gt;È stato generato un rapporto sull&apos;arresto anomalo, salvato insieme a tutti i file correlati in un archivio Zip.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(clicca per visualizzare)&lt;/p&gt;&lt;p&gt;Potresti inviare questo file all&apos;autore di %1 affinché possa analizzare l&apos;arresto anomalo. &lt;/p&gt;&lt;p&gt;&lt;b&gt;Assicurati di utilizzare l’ultima versione di %1 prima di segnalare un arresto anomalo e descrivi tutti i passaggi necessari per riprodurre il problema.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Clicca qui per le informazioni di contatto&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;Vuoi avviare ora in modalità provvisoria, il che significa saltare il caricamento di tutti i file predefiniti e delle altre impostazioni che potrebbero aver causato l’arresto anomalo precedente?&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/application.cpp" line="432"/>
@@ -3586,12 +3586,12 @@ Linea %2.</translation>
     <message>
         <location filename="../src/gui/comboboxhandler.cpp" line="66"/>
         <source>Delete &amp;current List Entry &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Elimina la voce &quot;%1&quot; dall&apos;elenco &amp;corrente</translation>
     </message>
     <message>
         <location filename="../src/gui/comboboxhandler.cpp" line="71"/>
         <source>Delete &amp;all List Entries</source>
-        <translation type="unfinished"></translation>
+        <translation>Elimina &amp;tutte le voci dell&apos;elenco</translation>
     </message>
 </context>
 <context>
@@ -3702,22 +3702,22 @@ Linea %2.</translation>
     <message>
         <location filename="../src/gui/linktooltiphandler.cpp" line="49"/>
         <source>Open the link in a web browser</source>
-        <translation type="unfinished"></translation>
+        <translation>Apri il link in un browser web</translation>
     </message>
     <message>
         <location filename="../src/gui/linktooltiphandler.cpp" line="52"/>
         <source>Show the file in Windows Explorer</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza il file in Esplora file di Windows</translation>
     </message>
     <message>
         <location filename="../src/gui/linktooltiphandler.cpp" line="54"/>
         <source>Show the file in Apple Finder</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostra il file in Finder di Apple</translation>
     </message>
     <message>
         <location filename="../src/gui/linktooltiphandler.cpp" line="56"/>
         <source>Show the file in a file manager</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizza il file in un gestore di file</translation>
     </message>
 </context>
 <context>
@@ -3725,12 +3725,12 @@ Linea %2.</translation>
     <message>
         <location filename="../src/gui/listwidgetindex.cpp" line="244"/>
         <source>No options found for &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nessuna opzione trovata per &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../src/gui/listwidgetindex.cpp" line="255"/>
         <source>Search text &quot;%1&quot; too short.</source>
-        <translation type="unfinished"></translation>
+        <translation>Il testo di ricerca “%1” è troppo breve.</translation>
     </message>
 </context>
 <context>
