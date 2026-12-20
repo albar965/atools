@@ -7,7 +7,7 @@
         <location filename="../src/gui/actiontool.cpp" line="45"/>
         <source> ...</source>
         <comment>Ending ellipsis for menu items</comment>
-        <translation type="unfinished"></translation>
+        <translation> ...</translation>
     </message>
 </context>
 <context>
@@ -67,7 +67,7 @@
         <location filename="../src/fs/userdata/airspacereaderopenair.cpp" line="85"/>
         <location filename="../src/fs/userdata/airspacereadervatsim.cpp" line="299"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2 (%3)</source>
-        <translation type="unfinished">No se puede abrir el archivo &quot;%1&quot;. Motivo: %2 (%3)</translation>
+        <translation>No se puede abrir el archivo &quot;%1&quot;. Motivo: %2 (%3)</translation>
     </message>
 </context>
 <context>
@@ -95,7 +95,7 @@
     <message>
         <location filename="../src/fs/bgl/bglfile.cpp" line="317"/>
         <source>Multiple duplicate airport idents &quot;%1&quot; in file &quot;%2&quot;. File is malformed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Múltiples identificadores de aeropuerto duplicados &quot;%1&quot; en el archivo &quot;%2&quot;. El archivo está mal formado.</translation>
     </message>
 </context>
 <context>
@@ -128,7 +128,7 @@
     <message>
         <location filename="../src/io/binarystream.cpp" line="266"/>
         <source>Size limit exceeded</source>
-        <translation type="unfinished"></translation>
+        <translation>Límite de tamaño superado</translation>
     </message>
     <message>
         <location filename="../src/io/binarystream.cpp" line="271"/>
@@ -213,7 +213,7 @@
     <message>
         <location filename="../src/gui/dialog.cpp" line="45"/>
         <source> - </source>
-        <translation type="unfinished"></translation>
+        <translation> - </translation>
     </message>
 </context>
 <context>
@@ -634,7 +634,7 @@ Atrapada excepción
         <location filename="../src/fs/common/magdecreader.cpp" line="164"/>
         <location filename="../src/fs/common/magdecreader.cpp" line="246"/>
         <source>MagDecReader is invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>MagDecReader no es válido</translation>
     </message>
     <message>
         <location filename="../src/fs/common/magdecreader.cpp" line="198"/>
@@ -644,7 +644,7 @@ Atrapada excepción
     <message>
         <location filename="../src/fs/common/magdecreader.cpp" line="229"/>
         <source>Magnetic declination values are invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>Los valores de declinación magnética no son válidos</translation>
     </message>
 </context>
 <context>
@@ -652,7 +652,7 @@ Atrapada excepción
     <message>
         <location filename="../src/wmm/magdectool.cpp" line="88"/>
         <source>Magnetic coeffizient file: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Archivo de coeficientes magnéticos: %1.</translation>
     </message>
     <message>
         <location filename="../src/wmm/magdectool.cpp" line="109"/>
@@ -672,7 +672,7 @@ Atrapada excepción
     <message>
         <location filename="../src/wmm/magdectool.cpp" line="205"/>
         <source>Geoid buffer file file: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Archivo de búfer del geoide: %1.</translation>
     </message>
     <message>
         <location filename="../src/wmm/magdectool.cpp" line="225"/>
@@ -776,7 +776,7 @@ Atrapada excepción
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="226"/>
         <source>damp</source>
-        <translation>humedo</translation>
+        <translation>húmedo</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="216"/>
@@ -806,7 +806,7 @@ Atrapada excepción
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="847"/>
         <source>Light</source>
-        <translation>Verde</translation>
+        <translation>Ligero</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="170"/>
@@ -906,7 +906,7 @@ Atrapada excepción
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="1352"/>
         <source>Heavy </source>
-        <translation>Pesado </translation>
+        <translation>Fuerte </translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="219"/>
@@ -916,7 +916,7 @@ Atrapada excepción
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="1350"/>
         <source>Light </source>
-        <translation>Suave </translation>
+        <translation>Ligero </translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="165"/>
@@ -1086,7 +1086,7 @@ Atrapada excepción
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="177"/>
         <source>Well-developed dust/sand whirls</source>
-        <translation>Torbelllinos de polvo/arena bien desarrollados</translation>
+        <translation>Torbellinos de polvo/arena bien desarrollados</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="202"/>
@@ -1150,7 +1150,7 @@ Atrapada excepción
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="145"/>
         <source>Showers of</source>
-        <translation>Montones de</translation>
+        <translation>Chubascos de</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="214"/>
@@ -1510,7 +1510,7 @@ Atrapada excepción
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="1729"/>
         <source>SimConnect Airports</source>
-        <translation type="unfinished"></translation>
+        <translation>Aeropuertos de SimConnect</translation>
     </message>
     <message>
         <location filename="../src/fs/navdatabase.cpp" line="2301"/>
@@ -2197,7 +2197,7 @@ Atrapada excepción
         <location filename="../src/atools.cpp" line="1135"/>
         <source> and </source>
         <comment>Used to replace character &quot;&amp;&quot; in file names, etc.</comment>
-        <translation type="unfinished"></translation>
+        <translation> y </translation>
     </message>
     <message>
         <location filename="../src/atools.cpp" line="914"/>
@@ -2208,7 +2208,7 @@ Atrapada excepción
         <location filename="../src/atools.cpp" line="183"/>
         <source>☆</source>
         <comment>For empty rating</comment>
-        <translation type="unfinished"></translation>
+        <translation>☆</translation>
     </message>
     <message>
         <location filename="../src/atools.cpp" line="955"/>
@@ -2251,7 +2251,7 @@ Atrapada excepción
     <message>
         <location filename="../src/gui/application.cpp" line="535"/>
         <source>Version %5 (revision %6).</source>
-        <translation type="unfinished"></translation>
+        <translation>Versión %5 (revisión %6).</translation>
     </message>
 </context>
 <context>
@@ -2259,12 +2259,12 @@ Atrapada excepción
     <message>
         <location filename="../src/gui/qrcodedialog.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished">Diálogo</translation>
+        <translation>Diálogo</translation>
     </message>
     <message>
         <location filename="../src/gui/qrcodedialog.ui" line="42"/>
         <source>TextLabel</source>
-        <translation type="unfinished"></translation>
+        <translation>TextLabel</translation>
     </message>
 </context>
 <context>
@@ -2280,79 +2280,79 @@ Atrapada excepción
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="575"/>
         <source>Loading airport count</source>
-        <translation type="unfinished"></translation>
+        <translation>Cargando recuento de aeropuertos</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="582"/>
         <source>Loading airport facility numbers</source>
-        <translation type="unfinished"></translation>
+        <translation>Cargando números de instalaciones aeroportuarias</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="602"/>
         <source>Loading airport base information</source>
-        <translation type="unfinished"></translation>
+        <translation>Cargando información base de aeropuertos</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="622"/>
         <source>Loading airport COM</source>
-        <translation type="unfinished"></translation>
+        <translation>Cargando COM de aeropuertos</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="627"/>
         <source>Loading airport helipads</source>
-        <translation type="unfinished"></translation>
+        <translation>Cargando helipuertos de aeropuertos</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="633"/>
         <source>Loading airport runways</source>
-        <translation type="unfinished"></translation>
+        <translation>Cargando pistas de aeropuertos</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="639"/>
         <source>Loading airport start positions</source>
-        <translation type="unfinished"></translation>
+        <translation>Cargando posiciones iniciales de aeropuertos</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="645"/>
         <source>Loading airport procedures</source>
-        <translation type="unfinished"></translation>
+        <translation>Cargando procedimientos de aeropuertos</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="653"/>
         <source>Loading airport taxiways and parking</source>
-        <translation type="unfinished"></translation>
+        <translation>Cargando calles de rodaje y estacionamientos de aeropuertos</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="671"/>
         <source>Loading waypoints, VOR, ILS, NDB and airways</source>
-        <translation type="unfinished"></translation>
+        <translation>Cargando puntos de recorrido, VOR, ILS, NDB y aerovías</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="691"/>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="715"/>
         <source>Loading disconnected waypoints, VOR, ILS and NDB</source>
-        <translation type="unfinished"></translation>
+        <translation>Cargando puntos de recorrido, VOR, ILS y NDB desconectados</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="699"/>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="721"/>
         <source>Writing disconnected waypoints, VOR, ILS and NDB to database</source>
-        <translation type="unfinished"></translation>
+        <translation>Escribiendo puntos de recorrido, VOR, ILS y NDB desconectados en la base de datos</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="1059"/>
         <source>Navaid file: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Archivo de radioayudas: %1.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="1196"/>
         <source> </source>
-        <translation type="unfinished"></translation>
+        <translation> </translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectloader.cpp" line="1196"/>
         <source>.</source>
-        <translation type="unfinished">.</translation>
+        <translation>.</translation>
     </message>
 </context>
 <context>
@@ -2360,47 +2360,47 @@ Atrapada excepción
     <message>
         <location filename="../src/fs/sc/db/simconnectwriter.cpp" line="335"/>
         <source> </source>
-        <translation type="unfinished"></translation>
+        <translation> </translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectwriter.cpp" line="335"/>
         <source>.</source>
-        <translation type="unfinished">.</translation>
+        <translation>.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectwriter.cpp" line="486"/>
         <source>Writing airport facilities to database</source>
-        <translation type="unfinished"></translation>
+        <translation>Escribiendo instalaciones aeroportuarias en la base de datos</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectwriter.cpp" line="1260"/>
         <source>Caught exception writing airport %1. Error: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Excepción capturada al escribir el aeropuerto %1. Error: %2</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectwriter.cpp" line="1267"/>
         <source>Caught unknown exception writing airport %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Excepción desconocida capturada al escribir el aeropuerto %1.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectwriter.cpp" line="1275"/>
         <source>Too many errors writing airport data. Stopping.</source>
-        <translation type="unfinished"></translation>
+        <translation>Demasiados errores al escribir datos de aeropuertos. Deteniendo.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectwriter.cpp" line="1289"/>
         <source>Writing NDB to database</source>
-        <translation type="unfinished"></translation>
+        <translation>Escribiendo NDB en la base de datos</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectwriter.cpp" line="1341"/>
         <source>Writing VOR and ILS to database</source>
-        <translation type="unfinished"></translation>
+        <translation>Escribiendo VOR e ILS en la base de datos</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/db/simconnectwriter.cpp" line="1485"/>
         <source>Writing waypoints and airways to database</source>
-        <translation type="unfinished"></translation>
+        <translation>Escribiendo puntos de recorrido y aerovías en la base de datos</translation>
     </message>
 </context>
 <context>
@@ -2408,7 +2408,7 @@ Atrapada excepción
     <message>
         <location filename="../src/gui/simplewaitdialog.ui" line="14"/>
         <source>Dialog</source>
-        <translation type="unfinished">Diálogo</translation>
+        <translation>Diálogo</translation>
     </message>
 </context>
 <context>
@@ -2442,22 +2442,22 @@ Atrapada excepción
     <message>
         <location filename="../src/timezone/timezonemanager.cpp" line="41"/>
         <source>Error in timezone: %1 / %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Error en la zona horaria: %1 / %2.</translation>
     </message>
     <message>
         <location filename="../src/timezone/timezonemanager.cpp" line="106"/>
         <source>Cannot read %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>No se puede leer %1: %2</translation>
     </message>
     <message>
         <location filename="../src/timezone/timezonemanager.cpp" line="109"/>
         <source>Library from file %1 is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>La biblioteca del archivo %1 está vacía</translation>
     </message>
     <message>
         <location filename="../src/timezone/timezonemanager.cpp" line="114"/>
         <source>Cannot read %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>No se puede leer %1.</translation>
     </message>
 </context>
 <context>
@@ -2593,18 +2593,18 @@ Importación detenida.</translation>
     <message>
         <location filename="../src/util/xmlstreamreader.cpp" line="89"/>
         <source>Error reading &quot;%1&quot; on line %2 column %3: %4</source>
-        <translation type="unfinished">Error al leer &quot;%1&quot; en la línea %2, columna %3: %4</translation>
+        <translation>Error al leer &quot;%1&quot; en la línea %2, columna %3: %4</translation>
     </message>
     <message>
         <location filename="../src/util/xmlstreamreader.h" line="143"/>
         <location filename="../src/util/xmlstreamwriter.h" line="180"/>
         <source>Cannot open file %1. Reason: %2</source>
-        <translation type="unfinished">No se puede abrir el archivo %1. Motivo: %2</translation>
+        <translation>No se puede abrir el archivo %1. Motivo: %2</translation>
     </message>
     <message>
         <location filename="../src/util/xmlstreamwriter.cpp" line="191"/>
         <source>Error writing &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Error al escribir &quot;%1&quot;</translation>
     </message>
 </context>
 <context>
@@ -2848,17 +2848,17 @@ Asegúrese de que earth_fix.dat, earth_awy.dat y earth_nav.dat estén en una de 
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="144"/>
         <source>Server is listening on hostnames / IP addresses on port </source>
-        <translation type="unfinished"></translation>
+        <translation>El servidor está escuchando en los nombres de host / direcciones IP en el puerto </translation>
     </message>
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="146"/>
         <source>Server is listening on hostname / IP address on port </source>
-        <translation type="unfinished"></translation>
+        <translation>El servidor está escuchando en el nombre de host / dirección IP en el puerto </translation>
     </message>
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="169"/>
         <source>Use the mouse to select a hostname or an IP address.</source>
-        <translation type="unfinished"></translation>
+        <translation>Use el ratón para seleccionar un nombre de host o una dirección IP.</translation>
     </message>
     <message>
         <location filename="../src/fs/ns/navserver.cpp" line="177"/>
@@ -2985,7 +2985,7 @@ Asegúrese de que earth_fix.dat, earth_awy.dat y earth_nav.dat estén en una de 
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="339"/>
         <source>—</source>
-        <translation type="unfinished"></translation>
+        <translation>—</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperfhandler.cpp" line="459"/>
@@ -3140,7 +3140,10 @@ Asegúrese de que earth_fix.dat, earth_awy.dat y earth_nav.dat estén en una de 
 The simulator has probably crashed.
 
 Restart %1 to try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Demasiados errores al leer del simulador. Desconectado.
+Probablemente el simulador se ha bloqueado.
+
+Reinicie %1 para volver a intentarlo.</translation>
     </message>
     <message>
         <location filename="../src/fs/sc/datareaderthread.cpp" line="422"/>
@@ -3313,12 +3316,12 @@ Línea %2.</translation>
     <message>
         <location filename="../src/gui/application.cpp" line="223"/>
         <source>&lt;p&gt;&lt;b&gt;You pressed the Ctrl key during startup of %1 to enter the safe mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Cancel&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;b&gt;Ha pulsado la tecla Ctrl durante el inicio de %1 para entrar en el modo seguro.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Seleccione las opciones que desea omitir para un inicio seguro o seleccione &quot;Cancelar&quot; para continuar normalmente.&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/application.cpp" line="232"/>
         <source>&lt;p&gt;&lt;b&gt;%1 did not exit cleanly the last time.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;This was most likely caused by a crash.&lt;/p&gt;&lt;p&gt;A crash report was generated and saved with all related files in a Zip archive.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(click to show)&lt;/p&gt;&lt;p&gt;You might want to send this file to the author of %1 to investigate the crash.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Please make sure to use the latest version of %1 before reporting a crash and describe all steps to reproduce the problem.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Click here for contact information&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;Start in safe mode now which means to skip loading of all default files and other settings now which may have caused the previous crash?&lt;/b&gt;&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;&lt;b&gt;%1 no se cerró limpiamente la última vez.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Lo más probable es que se debiera a un fallo inesperado.&lt;/p&gt;&lt;p&gt;Se generó un informe de fallo y se guardó con todos los archivos relacionados en un archivo Zip.&lt;/p&gt;&lt;p&gt;%2&amp;nbsp;(pulse para mostrar)&lt;/p&gt;&lt;p&gt;Puede enviar este archivo al autor de %1 para investigar el fallo.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Asegúrese de usar la última versión de %1 antes de informar de un fallo y describa todos los pasos para reproducir el problema.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;%3&quot;&gt;&lt;b&gt;Haga clic aquí para ver la información de contacto&lt;/b&gt;&lt;/a&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p&gt;&lt;b&gt;¿Iniciar ahora en modo seguro, lo que significa omitir la carga de todos los archivos predeterminados y demás ajustes que pudieron causar el fallo anterior?&lt;/b&gt;&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/application.cpp" line="502"/>
@@ -3383,12 +3386,12 @@ Línea %2.</translation>
     <message>
         <location filename="../src/gui/comboboxhandler.cpp" line="66"/>
         <source>Delete &amp;current List Entry &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Eliminar elemento &amp;actual de la lista &quot;%1&quot;</translation>
     </message>
     <message>
         <location filename="../src/gui/comboboxhandler.cpp" line="71"/>
         <source>Delete &amp;all List Entries</source>
-        <translation type="unfinished"></translation>
+        <translation>Eliminar &amp;todos los elementos de la lista</translation>
     </message>
 </context>
 <context>
@@ -3487,22 +3490,22 @@ Línea %2.</translation>
     <message>
         <location filename="../src/gui/linktooltiphandler.cpp" line="49"/>
         <source>Open the link in a web browser</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir el enlace en un navegador web</translation>
     </message>
     <message>
         <location filename="../src/gui/linktooltiphandler.cpp" line="52"/>
         <source>Show the file in Windows Explorer</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostrar el archivo en el Explorador de Windows</translation>
     </message>
     <message>
         <location filename="../src/gui/linktooltiphandler.cpp" line="54"/>
         <source>Show the file in Apple Finder</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostrar el archivo en el Finder de Apple</translation>
     </message>
     <message>
         <location filename="../src/gui/linktooltiphandler.cpp" line="56"/>
         <source>Show the file in a file manager</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostrar el archivo en un gestor de archivos</translation>
     </message>
 </context>
 <context>
@@ -3510,12 +3513,12 @@ Línea %2.</translation>
     <message>
         <location filename="../src/gui/listwidgetindex.cpp" line="244"/>
         <source>No options found for &quot;%1&quot;.</source>
-        <translation type="unfinished"></translation>
+        <translation>No se encontraron opciones para &quot;%1&quot;.</translation>
     </message>
     <message>
         <location filename="../src/gui/listwidgetindex.cpp" line="255"/>
         <source>Search text &quot;%1&quot; too short.</source>
-        <translation type="unfinished"></translation>
+        <translation>El texto de búsqueda &quot;%1&quot; es demasiado corto.</translation>
     </message>
 </context>
 <context>

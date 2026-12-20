@@ -1132,6 +1132,7 @@ TRANSLATIONS = \
   translations/atools_fr.ts \
   translations/atools_it.ts \
   translations/atools_pt_BR.ts \
+  translations/atools_ru.ts \
   translations/atools_zh.ts
 
 # atools_es.ts
