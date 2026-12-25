@@ -53,5 +53,6 @@
         <file>resources/sql/fs/userdata/drop_user_schema.sql</file>
         <file>resources/xsd/lnmperf.xsd</file>
         <file>resources/xsd/lnmpln.xsd</file>
+        <file>resources/xsd/lnmmarker.xsd</file>
     </qresource>
 </RCC>
