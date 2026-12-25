@@ -545,19 +545,24 @@ void WidgetState::restore(QObject *widget) const
     {
       if(restoreDialogSize || restoreDialogPos)
       {
-        QString keySize = keyPrefix % QStringLiteral("_") % dialog->objectName() % QStringLiteral("_size");
-        QSize size = restoreDialogSize ? settings.valueVar(keySize, dialog->geometry().size()).toSize() : dialog->geometry().size();
+        QSize size; // Constructs a size with an invalid width and height (i.e., isValid() returns false).
+        const QString keySize = keyPrefix % QStringLiteral("_") % dialog->objectName() % QStringLiteral("_size");
+        if(restoreDialogSize && settings.contains(keySize))
+          size = settings.valueVar(keySize).toSize();
 
-        // Linux file managers use their own dialog positioning
-        QString keyPos = keyPrefix % QStringLiteral("_") % dialog->objectName() % QStringLiteral("_pos");
-        QPoint pos = restoreDialogPos ? settings.valueVar(keyPos, dialog->geometry().topLeft()).toPoint() : dialog->geometry().topLeft();
+        QPoint pos; // Constructs a null point, i.e. with coordinates (0, 0)
+        const QString keyPos = keyPrefix % QStringLiteral("_") % dialog->objectName() % QStringLiteral("_pos");
+        if(restoreDialogPos && settings.contains(keyPos))
+          pos = settings.valueVar(keyPos).toPoint();
 
-        if(!pos.isNull() && !size.isNull())
+        if(!pos.isNull() && size.isValid() && !size.isNull())
           dialog->setGeometry(QRect(pos, size));
         else if(!pos.isNull())
           dialog->move(pos);
-        else if(!size.isNull())
+        else if(size.isValid() && !size.isNull())
           dialog->resize(size);
+
+        // Indicates that the widget has an explicit position. This is set/cleared by move() and by setGeometry().
         dialog->setAttribute(Qt::WA_Moved);
       }
     }
