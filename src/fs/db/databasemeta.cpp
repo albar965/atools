@@ -92,7 +92,8 @@ void DatabaseMeta::init()
     }
 
     schema = util.hasTable("airport");
-    data = util.hasTableAndRows("airport");
+    airports = util.hasTableAndRows("airport");
+    waypoints = util.hasTableAndRows("waypoint");
     script = util.hasTableAndRows("script");
     boundary = util.hasTableAndRows("boundary");
 
@@ -279,7 +280,8 @@ QDebug operator<<(QDebug out, const DatabaseMeta& meta)
     << "Database Version " << meta.getDatabaseVersion() << Qt::endl
     << "Application Version " << DatabaseMeta::getApplicationVersion() << Qt::endl
     << "Valid Through " << meta.validThrough << Qt::endl
-    << "valid " << meta.valid << " sidStar " << meta.sidStar << " routeType " << meta.routeType << " data " << meta.data
+    << "valid " << meta.valid << " sidStar " << meta.sidStar << " routeType " << meta.routeType
+    << " airports " << meta.airports << " waypoints " << meta.waypoints
     << " schema " << meta.schema << " script " << meta.script << " boundary " << meta.boundary
     << " properties " << meta.properties;
   return out;

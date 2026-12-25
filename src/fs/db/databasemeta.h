@@ -167,11 +167,19 @@ public:
   }
 
   /*
-   * @return true if a schema was found and contains data (checked by looking for the most important airport table)
+   * @return true if a schema was found and contains airports
    */
-  bool hasData() const
+  bool hasAirports() const
   {
-    return data;
+    return airports;
+  }
+
+  /*
+   * @return true if a schema was found and contains waypoints
+   */
+  bool hasWaypoints() const
+  {
+    return waypoints;
   }
 
   /*
@@ -303,7 +311,8 @@ private:
   int majorVersionDb = 0, minorVersionDb = 0;
 
   QDateTime lastLoadTime;
-  bool valid = false, sidStar = false, routeType = false, data = false, schema = false, script = false, boundary = false;
+  bool valid = false, sidStar = false, routeType = false, airports = false, waypoints = false, schema = false, script = false,
+       boundary = false;
   QString airacCycle, validThrough, dataSource, compilerVersion;
   atools::util::Properties properties;
 };
