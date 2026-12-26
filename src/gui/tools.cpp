@@ -554,16 +554,32 @@ void labelForcedUpdate(QLabel *label)
 
 void centerWidgetOnScreen(QWidget *widget, const QSize& size)
 {
-  QSize widgetSize = size.isValid() ? size : widget->size();
+  const QSize widgetSize = size.isValid() ? size : widget->size();
   widget->resize(widgetSize);
 
-  QRect availableGeometry = QGuiApplication::primaryScreen()->availableGeometry();
-  widget->move(availableGeometry.x() + (availableGeometry.width() - widgetSize.width()) / 2,
-               availableGeometry.y() + (availableGeometry.height() - widgetSize.height()) / 2);
-
+  const QRect geometry = QGuiApplication::primaryScreen()->availableGeometry();
+  widget->move(geometry.x() + (geometry.width() - widgetSize.width()) / 2,
+               geometry.y() + (geometry.height() - widgetSize.height()) / 2);
+  widget->setAttribute(Qt::WA_Moved);
 }
 
-void ensureVisibility(QWidget *mainWindow)
+void centerWidgetOnParent(QWidget *widget)
+{
+  const QWidget *parent = static_cast<const QWidget *>(widget->parent());
+
+  if(parent != nullptr)
+  {
+    const QRect parentGeometry = parent->geometry();
+    const QSize widgetSize = widget->size();
+    widget->move(parentGeometry.x() + (parentGeometry.width() - widgetSize.width()) / 2,
+                 parentGeometry.y() + (parentGeometry.height() - widgetSize.height()) / 2);
+    widget->setAttribute(Qt::WA_Moved);
+  }
+  else
+    centerWidgetOnScreen(widget, QSize());
+}
+
+void ensureVisibility(QWidget *widget)
 {
   // Has to be visible for 40 pixels at least on one screen
   static const int BUFFER_PIXELS = 40;
@@ -572,13 +588,13 @@ void ensureVisibility(QWidget *mainWindow)
   const QList<QScreen *> screens = QGuiApplication::screens();
   for(const QScreen *screen : screens)
   {
-    QRect geometry = screen->availableGeometry();
-    QRect intersected = geometry.intersected(mainWindow->frameGeometry());
+    const QRect geometry = screen->availableGeometry();
+    const QRect intersected = geometry.intersected(widget->frameGeometry());
     if(intersected.width() > BUFFER_PIXELS && intersected.height() > BUFFER_PIXELS)
     {
       visible = true;
       qDebug() << Q_FUNC_INFO << "Visibility" << visible << "on" << screen->name() << geometry
-               << "window frame" << mainWindow->frameGeometry();
+               << "window frame" << widget->frameGeometry();
       break;
     }
   }
@@ -586,8 +602,8 @@ void ensureVisibility(QWidget *mainWindow)
   if(!visible)
   {
     qDebug() << Q_FUNC_INFO << "Getting window back on screen" << QGuiApplication::primaryScreen()->name()
-             << QGuiApplication::primaryScreen()->availableGeometry() << "window frame" << mainWindow->frameGeometry();
-    centerWidgetOnScreen(mainWindow, QSize());
+             << QGuiApplication::primaryScreen()->availableGeometry() << "window frame" << widget->frameGeometry();
+    centerWidgetOnScreen(widget, QSize());
   }
 }
 

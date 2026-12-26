@@ -189,8 +189,9 @@ void ChoiceDialog::restoreState()
   for(auto it = index.begin(); it != index.end(); ++it)
     widgets.append(*it);
 
-  atools::gui::WidgetState widgetState(settingsPrefix);
-  widgetState.restore(widgets);
+  atools::gui::WidgetState state(settingsPrefix);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore(widgets);
 
   // Enable or disable ok button
   updateButtonBoxState();
@@ -235,8 +236,9 @@ void ChoiceDialog::saveState() const
   for(auto it = index.begin(); it != index.end(); ++it)
     widgets.append(*it);
 
-  atools::gui::WidgetState widgetState(settingsPrefix);
-  widgetState.save(widgets);
+  atools::gui::WidgetState state(settingsPrefix);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(widgets);
 }
 
 void ChoiceDialog::updateButtonBoxState()

@@ -115,6 +115,9 @@ bool anyWidgetChanged(const QList<const QObject *>& widgets);
 /* Centers the widget on the primary screen (not its parent) */
 void centerWidgetOnScreen(QWidget *widget, const QSize& size);
 
+/* Centers the widget on its parent */
+void centerWidgetOnParent(QWidget *widget);
+
 bool hasAnyChildFocus(QWidget *widget);
 
 /* Moves widget to be visible on main screen */

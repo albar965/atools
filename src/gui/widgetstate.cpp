@@ -18,6 +18,7 @@
 #include "gui/widgetstate.h"
 
 #include "atools.h"
+#include "gui/tools.h"
 #include "settings/settings.h"
 
 #include <QDebug>
@@ -562,8 +563,14 @@ void WidgetState::restore(QObject *widget) const
         else if(size.isValid() && !size.isNull())
           dialog->resize(size);
 
-        // Indicates that the widget has an explicit position. This is set/cleared by move() and by setGeometry().
-        dialog->setAttribute(Qt::WA_Moved);
+        if(pos.isNull())
+          atools::gui::centerWidgetOnParent(dialog);
+
+        atools::gui::ensureVisibility(dialog);
+
+        if((size.isValid() && !size.isNull()) || !pos.isNull())
+          // Indicates that the widget has an explicit position. This is set/cleared by move() and by setGeometry().
+          dialog->setAttribute(Qt::WA_Moved);
       }
     }
     else if(QSplitter *splitter = dynamic_cast<QSplitter *>(widget))

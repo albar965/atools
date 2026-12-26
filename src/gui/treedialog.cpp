@@ -241,11 +241,12 @@ void TreeDialog::buttonBoxClicked(QAbstractButton *button)
 
 void TreeDialog::restoreState(bool restoreCheckState, bool restoreExpandState)
 {
-  atools::gui::WidgetState widgetState(settingsPrefix);
+  atools::gui::WidgetState state(settingsPrefix);
+  state.setDialogOptions(true /* position */, true /* size */);
 
   // Reset size to contents if not previously saved
-  bool reset = !widgetState.contains(ui->treeWidget);
-  widgetState.restore({this, ui->treeWidget});
+  bool reset = !state.contains(ui->treeWidget);
+  state.restore({this, ui->treeWidget});
 
   if(restoreCheckState)
   {
@@ -282,8 +283,9 @@ void TreeDialog::restoreState(bool restoreCheckState, bool restoreExpandState)
 
 void TreeDialog::saveStateDialog(bool saveExpandState)
 {
-  atools::gui::WidgetState widgetState(settingsPrefix);
-  widgetState.save(QList<const QObject *>({this, ui->treeWidget}));
+  atools::gui::WidgetState state(settingsPrefix);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(QList<const QObject *>({this, ui->treeWidget}));
 
   if(saveExpandState)
   {

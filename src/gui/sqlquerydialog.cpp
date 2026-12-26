@@ -151,12 +151,16 @@ void SqlQueryDialog::buttonBoxClicked(QAbstractButton *button)
 
 void SqlQueryDialog::restoreState()
 {
-  atools::gui::WidgetState(settingsPrefix).restore(this);
+  atools::gui::WidgetState state(settingsPrefix);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.restore(this);
 }
 
 void SqlQueryDialog::saveState() const
 {
-  atools::gui::WidgetState(settingsPrefix).save(this);
+  atools::gui::WidgetState state(settingsPrefix);
+  state.setDialogOptions(true /* position */, true /* size */);
+  state.save(this);
 }
 
 } // namespace gui
