@@ -17,6 +17,8 @@
 
 #include "linktooltiphandler.h"
 
+#include "gui/application.h"
+
 #include <QMouseEvent>
 #include <QLabel>
 #include <QTextBrowser>
@@ -91,7 +93,7 @@ void LinkTooltipHandler::addWidgets(const QList<QWidget *>& widgets)
 bool LinkTooltipHandler::eventFilter(QObject *object, QEvent *event)
 {
   // Use tooltip event
-  if(showToolTips && event->type() == QEvent::ToolTip)
+  if(!atools::gui::Application::isTooltipsDisabled() && showToolTips && event->type() == QEvent::ToolTip)
   {
     QHelpEvent *helpEvent = dynamic_cast<QHelpEvent *>(event);
     QTextBrowser *textBrowser = dynamic_cast<QTextBrowser *>(object);
@@ -108,7 +110,7 @@ bool LinkTooltipHandler::eventFilter(QObject *object, QEvent *event)
 
 void LinkTooltipHandler::linkHovered(const QString& link)
 {
-  if(showToolTips)
+  if(!atools::gui::Application::isTooltipsDisabled() && showToolTips)
   {
     const QUrl url(link);
     QString toolTip;
