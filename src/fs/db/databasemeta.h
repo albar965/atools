@@ -288,11 +288,11 @@ private:
    *    Tables "airport_medium", "airport_large", "route_node_radio", "route_edge_radio", "route_node_airway" and
    *    "route_edge_airway" removed for good.
    *    View creation now disabled.
-   *
+   * 30 Country codes and airway fixes.
    *
    * VERSION_NUMBER_TODO update database version
    */
-  static const int DB_VERSION_MINOR = 29;
+  static const int DB_VERSION_MINOR = 30;
 
   /* Additionally checking for last schema change using minor version to avoid user. Usually version of last version change. */
   static const int DB_VERSION_MINOR_OUTDATED = 24;
