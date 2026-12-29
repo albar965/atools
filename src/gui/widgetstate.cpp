@@ -327,6 +327,31 @@ void WidgetState::clearDialog(const QString& keyPrefix, const QString& dialogNam
   settings.remove(keyPrefix % QStringLiteral("_") % dialogName % QStringLiteral("_pos"));
 }
 
+void WidgetState::clearAllDialogPositions()
+{
+  // Get used types
+  const QMetaType sizeType = QMetaType::fromType<QSize>();
+  const QMetaType pointType = QMetaType::fromType<QPoint>();
+
+  // Get all matching keys with matching values and add them to the list ===============================
+  Settings& settings = Settings::instance();
+  QStringList allDialogKeys;
+  const QStringList allKeys = settings.getQSettings()->allKeys();
+  for(const QString& key : allKeys)
+  {
+    // Widget_LogdataDialog_pos=@Point(330 192)
+    // Widget_LogdataDialog_size=@Size(636 655)
+    const QMetaType type = settings.valueVar(key).metaType();
+    if((key.endsWith(QStringLiteral("Dialog_size")) && type == sizeType) ||
+       (key.endsWith(QStringLiteral("Dialog_pos")) && type == pointType))
+      allDialogKeys.append(key);
+  }
+
+  // Remove matches =====================================
+  for(const QString& key : allDialogKeys)
+    settings.remove(key);
+}
+
 void WidgetState::restore(QObject *widget) const
 {
   if(widget != nullptr)

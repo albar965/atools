@@ -90,6 +90,10 @@ public:
   void clear(QObject *widget) const;
   static void clearDialog(const QString& keyPrefix, const QString& dialogName);
 
+  /* Removes all dialog positions by key patterns "*Dialog_size" and "*Dialog_pos" in all sections
+   * having the right data types QPoint and QSize */
+  static void clearAllDialogPositions();
+
   /* true if settings file contains the widget */
   bool contains(const QObject *widget) const;
 
