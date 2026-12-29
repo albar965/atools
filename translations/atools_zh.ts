@@ -73,9 +73,13 @@
 <context>
     <name>AirspaceWriter</name>
     <message>
-        <location filename="../src/fs/userdata/airspacereaderbase.cpp" line="125"/>
         <source>In file &quot;%1&quot; on line %2: Index out of bounds: Index: %1, size: %2</source>
-        <translation>文件“%1”第 %2 行：索引超出范围：索引 %1，大小：%2</translation>
+        <translation type="vanished">文件“%1”第 %2 行：索引超出范围：索引 %1，大小：%2</translation>
+    </message>
+    <message>
+        <location filename="../src/fs/userdata/airspacereaderbase.cpp" line="125"/>
+        <source>In file &quot;%1&quot; on line %2: Index out of bounds: Index: %3, size: %4</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -462,8 +466,12 @@ File: &quot;%2&quot;
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1024"/>
+        <source>Invalid position in LNMPLN file &quot;%1&quot;. Ordinates out of range: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Invalid position in LNMPLN file &quot;%1&quot;. Ordinates out of range: %1</source>
-        <translation>LNMPLN 中的位置“%1”无效。坐标超出范围：%1</translation>
+        <translation type="vanished">LNMPLN 中的位置“%1”无效。坐标超出范围：%1</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1033"/>
@@ -733,27 +741,27 @@ Night time: %5</source>
 <context>
     <name>MetarCloud</name>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2039"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2048"/>
         <source>Clear</source>
         <translation>晴天</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2042"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2051"/>
         <source>Few</source>
         <translation>少云</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2045"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2054"/>
         <source>Scattered</source>
         <translation>疏云</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2048"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2057"/>
         <source>Broken</source>
         <translation>多云</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2051"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2060"/>
         <source>Overcast</source>
         <translation>阴天</translation>
     </message>
@@ -1151,12 +1159,12 @@ Night time: %5</source>
         <translation>摩擦：数值不可靠</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="652"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="661"/>
         <source>METAR &quot;%1&quot; has errors.</source>
         <translation>METAR &quot;%1&quot; 存在错误。</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="704"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="713"/>
         <source>METAR &quot;%1&quot; is incomplete.</source>
         <translation>METAR &quot;%1&quot; 不完整。</translation>
     </message>
@@ -1170,102 +1178,102 @@ Night time: %5</source>
         <translation type="vanished">METAR 数据不完整 </translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="810"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="819"/>
         <source>Auto</source>
         <translation>自动</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="813"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="822"/>
         <source>Corrected</source>
         <translation>已修正的</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="816"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="825"/>
         <source>Routine delayed observation</source>
         <translation>常规的延迟观察</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="847"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="856"/>
         <source>Light</source>
         <translation>轻度</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="850"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="859"/>
         <source>Moderate</source>
         <translation>中度</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="853"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="862"/>
         <source>Heavy</source>
         <translation>重度</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1350"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1359"/>
         <source>Light </source>
         <translation>轻度 </translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1352"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1361"/>
         <source>Heavy </source>
         <translation>重度 </translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1354"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1363"/>
         <source>in the vicinity </source>
         <translation>周边 </translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1356"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1365"/>
         <source>Moderate </source>
         <translation>中度 </translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1651"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1660"/>
         <source>Low Instrument Flight Rules</source>
         <translation>低于仪表飞行规则</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1654"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1663"/>
         <source>Instrument Flight Rules</source>
         <translation>仪表飞行规则</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1657"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1666"/>
         <source>Marginal Visual Flight Rules</source>
         <translation>临界目视飞行规则</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1660"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1669"/>
         <source>Visual Flight Rules</source>
         <translation>目视飞行规则</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1673"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1682"/>
         <source>LIFR</source>
         <translation>LIFR</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1676"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1685"/>
         <source>IFR</source>
         <translation>IFR</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1679"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1688"/>
         <source>MVFR</source>
         <translation>MVFR</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1682"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1691"/>
         <source>VFR</source>
         <translation>VFR</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1765"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1774"/>
         <source>cleared</source>
         <translation>已清空</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1801"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1810"/>
         <source>runway not in use</source>
         <translation>跑道不在使用中</translation>
     </message>
@@ -1273,17 +1281,17 @@ Night time: %5</source>
 <context>
     <name>MetarVisibility</name>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2107"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2116"/>
         <source>Vertical visibility</source>
         <translation>垂直能见度</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2113"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2122"/>
         <source>Less than</source>
         <translation>低于</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2116"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2125"/>
         <source>Greater than</source>
         <translation>高于</translation>
     </message>
@@ -3357,9 +3365,13 @@ Line %2.</source>
         <translation>&lt;b&gt;在文件“%1”第“%2”行捕获异常。&lt;/b&gt;%3%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;b&gt;点击OK以退出此程序。&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="452"/>
         <source>&lt;b&gt;Caught unknown exception in file %1 line %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Press OK to exit application.&lt;/h3&gt;</source>
-        <translation>&lt;b&gt;在文件“%1”第“%2”行捕获了一个未知异常。&lt;/b&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&lt;h3&gt;点击OK以退出此程序。&lt;/h3&gt;</translation>
+        <translation type="vanished">&lt;b&gt;在文件“%1”第“%2”行捕获了一个未知异常。&lt;/b&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&lt;h3&gt;点击OK以退出此程序。&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/application.cpp" line="452"/>
+        <source>&lt;b&gt;Caught unknown exception in file %1 line %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%3&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Press OK to exit application.&lt;/h3&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/gui/application.cpp" line="471"/>
@@ -3496,22 +3508,22 @@ Line %2.</source>
 <context>
     <name>atools::gui::LinkTooltipHandler</name>
     <message>
-        <location filename="../src/gui/linktooltiphandler.cpp" line="49"/>
+        <location filename="../src/gui/linktooltiphandler.cpp" line="51"/>
         <source>Open the link in a web browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/linktooltiphandler.cpp" line="52"/>
+        <location filename="../src/gui/linktooltiphandler.cpp" line="54"/>
         <source>Show the file in Windows Explorer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/linktooltiphandler.cpp" line="54"/>
+        <location filename="../src/gui/linktooltiphandler.cpp" line="56"/>
         <source>Show the file in Apple Finder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/gui/linktooltiphandler.cpp" line="56"/>
+        <location filename="../src/gui/linktooltiphandler.cpp" line="58"/>
         <source>Show the file in a file manager</source>
         <translation type="unfinished"></translation>
     </message>

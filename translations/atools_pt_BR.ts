@@ -69,9 +69,13 @@
 <context>
     <name>AirspaceWriter</name>
     <message>
-        <location filename="../src/fs/userdata/airspacereaderbase.cpp" line="125"/>
         <source>In file &quot;%1&quot; on line %2: Index out of bounds: Index: %1, size: %2</source>
-        <translation>No arquivo &quot;%1&quot; na linha %2: Índice fora dos limites: Índice: %1, tamanho: %2</translation>
+        <translation type="vanished">No arquivo &quot;%1&quot; na linha %2: Índice fora dos limites: Índice: %1, tamanho: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/fs/userdata/airspacereaderbase.cpp" line="125"/>
+        <source>In file &quot;%1&quot; on line %2: Index out of bounds: Index: %3, size: %4</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -515,8 +519,12 @@ Ocorreu um erro de SQL
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1024"/>
+        <source>Invalid position in LNMPLN file &quot;%1&quot;. Ordinates out of range: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Invalid position in LNMPLN file &quot;%1&quot;. Ordinates out of range: %1</source>
-        <translation>Posição inválida no arquivo LNMPLN &quot;%1&quot;. Coordenadas fora do intervalo: %1</translation>
+        <translation type="vanished">Posição inválida no arquivo LNMPLN &quot;%1&quot;. Coordenadas fora do intervalo: %1</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1033"/>
@@ -763,27 +771,27 @@ Tempo Noturno: %5</translation>
 <context>
     <name>MetarCloud</name>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2048"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2057"/>
         <source>Broken</source>
         <translation>Quebrada</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2039"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2048"/>
         <source>Clear</source>
         <translation>Limpo</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2042"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2051"/>
         <source>Few</source>
         <translation>Poucas</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2051"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2060"/>
         <source>Overcast</source>
         <translation>Nublado</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2045"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2054"/>
         <source>Scattered</source>
         <translation>Dispersas</translation>
     </message>
@@ -816,7 +824,7 @@ Tempo Noturno: %5</translation>
         <translation>Âmbar</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="810"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="819"/>
         <source>Auto</source>
         <translation>Automático</translation>
     </message>
@@ -831,7 +839,7 @@ Tempo Noturno: %5</translation>
         <translation>Azul</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="813"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="822"/>
         <source>Corrected</source>
         <translation>Corrigido</translation>
     </message>
@@ -881,12 +889,12 @@ Tempo Noturno: %5</translation>
         <translation>Neblina</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="853"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="862"/>
         <source>Heavy</source>
         <translation>Forte</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1352"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1361"/>
         <source>Heavy </source>
         <translation>Forte </translation>
     </message>
@@ -901,12 +909,12 @@ Tempo Noturno: %5</translation>
         <translation>Pelotas de gelo</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="847"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="856"/>
         <source>Light</source>
         <translation>Fraco</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1350"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1359"/>
         <source>Light </source>
         <translation>Fraco </translation>
     </message>
@@ -921,12 +929,12 @@ Tempo Noturno: %5</translation>
         <translation>Névoa</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="850"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="859"/>
         <source>Moderate</source>
         <translation>Moderado</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1356"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1365"/>
         <source>Moderate </source>
         <translation>Moderado </translation>
     </message>
@@ -956,7 +964,7 @@ Tempo Noturno: %5</translation>
         <translation>Vermelho</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="816"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="825"/>
         <source>Routine delayed observation</source>
         <translation>Observação de rotina atrasada</translation>
     </message>
@@ -1096,7 +1104,7 @@ Tempo Noturno: %5</translation>
         <translation>limpa e seca</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1765"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1774"/>
         <source>cleared</source>
         <translation>desobstruída</translation>
     </message>
@@ -1161,7 +1169,7 @@ Tempo Noturno: %5</translation>
         <translation>gelo</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1354"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1363"/>
         <source>in the vicinity </source>
         <translation>nas proximidades </translation>
     </message>
@@ -1199,57 +1207,57 @@ Tempo Noturno: %5</translation>
         <translation>ação de frenagem ruim a média</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="652"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="661"/>
         <source>METAR &quot;%1&quot; has errors.</source>
         <translation>O METAR &quot;%1&quot; contém erros.</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="704"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="713"/>
         <source>METAR &quot;%1&quot; is incomplete.</source>
         <translation>O METAR &quot;%1&quot; está incompleto.</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1651"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1660"/>
         <source>Low Instrument Flight Rules</source>
         <translation>Regras de voo por instrumentos em baixa altitude</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1654"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1663"/>
         <source>Instrument Flight Rules</source>
         <translation>Regras de Voo por Instrumentos</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1657"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1666"/>
         <source>Marginal Visual Flight Rules</source>
         <translation>Regras de voo visual marginais</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1660"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1669"/>
         <source>Visual Flight Rules</source>
         <translation>Regras de voo visual</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1673"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1682"/>
         <source>LIFR</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1676"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1685"/>
         <source>IFR</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1679"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1688"/>
         <source>MVFR</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1682"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1691"/>
         <source>VFR</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1801"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1810"/>
         <source>runway not in use</source>
         <translation>pista fora de uso</translation>
     </message>
@@ -1302,17 +1310,17 @@ Tempo Noturno: %5</translation>
 <context>
     <name>MetarVisibility</name>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2116"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2125"/>
         <source>Greater than</source>
         <translation>Maior que</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2113"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2122"/>
         <source>Less than</source>
         <translation>Menor que</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2107"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2116"/>
         <source>Vertical visibility</source>
         <translation>Visibilidade vertical</translation>
     </message>
@@ -3453,9 +3461,13 @@ Linha %2.</translation>
         <translation>&lt;b&gt;Exceção capturada no arquivo &quot;%1&quot; linha %2.&lt;/b&gt;%3%4&lt;hr/&gt;%5&lt;hr/&gt;%6&lt;br/&gt;&lt;b&gt;Pressione OK para sair do aplicativo.&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/gui/application.cpp" line="452"/>
         <source>&lt;b&gt;Caught unknown exception in file %1 line %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Press OK to exit application.&lt;/h3&gt;</source>
-        <translation>&lt;b&gt;Exceção desconhecida capturada no arquivo %1 linha %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Pressione OK para sair do aplicativo.&lt;/h3&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Exceção desconhecida capturada no arquivo %1 linha %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Pressione OK para sair do aplicativo.&lt;/h3&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/application.cpp" line="452"/>
+        <source>&lt;b&gt;Caught unknown exception in file %1 line %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%3&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Press OK to exit application.&lt;/h3&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/gui/application.cpp" line="471"/>
@@ -3610,22 +3622,22 @@ Linha %2.</translation>
 <context>
     <name>atools::gui::LinkTooltipHandler</name>
     <message>
-        <location filename="../src/gui/linktooltiphandler.cpp" line="49"/>
+        <location filename="../src/gui/linktooltiphandler.cpp" line="51"/>
         <source>Open the link in a web browser</source>
         <translation>Abrir o link em um navegador web</translation>
     </message>
     <message>
-        <location filename="../src/gui/linktooltiphandler.cpp" line="52"/>
+        <location filename="../src/gui/linktooltiphandler.cpp" line="54"/>
         <source>Show the file in Windows Explorer</source>
         <translation>Exibir o arquivo no Explorador de Arquivos do Windows</translation>
     </message>
     <message>
-        <location filename="../src/gui/linktooltiphandler.cpp" line="54"/>
+        <location filename="../src/gui/linktooltiphandler.cpp" line="56"/>
         <source>Show the file in Apple Finder</source>
         <translation>Exibir o arquivo no Finder da Apple</translation>
     </message>
     <message>
-        <location filename="../src/gui/linktooltiphandler.cpp" line="56"/>
+        <location filename="../src/gui/linktooltiphandler.cpp" line="58"/>
         <source>Show the file in a file manager</source>
         <translation>Exibir o arquivo em um gerenciador de arquivos</translation>
     </message>

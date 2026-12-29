@@ -29,7 +29,7 @@
         <location filename="../src/fs/perf/aircraftperf.cpp" line="194"/>
         <location filename="../src/fs/perf/aircraftperf.cpp" line="490"/>
         <source>Cannot open aircraft performance file &quot;%1&quot; for reading.</source>
-        <translation>Не удалось открыть файл характеристик ВС &quot;%1&quot; для чтения.</translation>
+        <translation>Не удалось открыть файл характеристик воздушного судна &quot;%1&quot; для чтения.</translation>
     </message>
     <message>
         <source>Cannot open aircraft performance file &quot;%1&quot; for writing.</source>
@@ -38,7 +38,7 @@
     <message>
         <location filename="../src/fs/perf/aircraftperf.cpp" line="207"/>
         <source>Cannot open aircraft performance file &quot;%1&quot; for reading. Invalid format.</source>
-        <translation>Не удалось открыть файл характеристик ВС &quot;%1&quot; для чтения. Неверный формат.</translation>
+        <translation>Не удалось открыть файл характеристик воздушного судна &quot;%1&quot; для чтения. Неверный формат.</translation>
     </message>
     <message>
         <location filename="../src/fs/perf/aircraftperf.cpp" line="235"/>
@@ -69,9 +69,13 @@
 <context>
     <name>AirspaceWriter</name>
     <message>
-        <location filename="../src/fs/userdata/airspacereaderbase.cpp" line="125"/>
         <source>In file &quot;%1&quot; on line %2: Index out of bounds: Index: %1, size: %2</source>
-        <translation>В файле &quot;%1&quot; в строке %2: индекс вне диапазона. Индекс: %1, размер: %2</translation>
+        <translation type="vanished">В файле &quot;%1&quot; в строке %2: индекс вне диапазона. Индекс: %1, размер: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/fs/userdata/airspacereaderbase.cpp" line="125"/>
+        <source>In file &quot;%1&quot; on line %2: Index out of bounds: Index: %3, size: %4</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -412,6 +416,11 @@ File: &quot;%2&quot;
         <translation>Неверный файл плана полёта &quot;%1&quot;.</translation>
     </message>
     <message>
+        <location filename="../src/fs/pln/flightplanio.cpp" line="1024"/>
+        <source>Invalid position in LNMPLN file &quot;%1&quot;. Ordinates out of range: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1115"/>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1633"/>
         <location filename="../src/fs/pln/flightplanio.cpp" line="4290"/>
@@ -449,9 +458,8 @@ File: &quot;%2&quot;
         <translation>Неверная позиция в файле LNMPLN &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/fs/pln/flightplanio.cpp" line="1024"/>
         <source>Invalid position in LNMPLN file &quot;%1&quot;. Ordinates out of range: %1</source>
-        <translation>Неверная позиция в файле LNMPLN &quot;%1&quot;. Координаты вне диапазона: %1</translation>
+        <translation type="vanished">Неверная позиция в файле LNMPLN &quot;%1&quot;. Координаты вне диапазона: %1</translation>
     </message>
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1033"/>
@@ -647,31 +655,31 @@ File: &quot;%2&quot;
 <context>
     <name>MetarCloud</name>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2039"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2048"/>
         <source>Clear</source>
         <translatorcomment>METAR-Begriffe werden in der Regel nicht übersetzt.</translatorcomment>
         <translation>Ясно</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2042"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2051"/>
         <source>Few</source>
         <translatorcomment>METAR-Begriffe werden in der Regel nicht übersetzt.</translatorcomment>
         <translation>Незначительная</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2045"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2054"/>
         <source>Scattered</source>
         <translatorcomment>METAR-Begriffe werden in der Regel nicht übersetzt.</translatorcomment>
         <translation>Рассеянная</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2048"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2057"/>
         <source>Broken</source>
         <translatorcomment>METAR-Begriffe werden in der Regel nicht übersetzt.</translatorcomment>
-        <translation>Значительная</translation>
+        <translation>Разорванная</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2051"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2060"/>
         <source>Overcast</source>
         <translatorcomment>METAR-Begriffe werden in der Regel nicht übersetzt.</translatorcomment>
         <translation>Сплошная</translation>
@@ -680,36 +688,36 @@ File: &quot;%2&quot;
 <context>
     <name>MetarParser</name>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="810"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="819"/>
         <source>Auto</source>
         <translation>Авто</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="813"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="822"/>
         <source>Corrected</source>
         <translation>Исправлено</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="816"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="825"/>
         <source>Routine delayed observation</source>
         <translatorcomment>Ich habe diesen Ausdruck nirgends finden können. Bist Du sicher, dass der genau so richtig ist? Da METAR ja  routinemäßig wiederholte bzw. erneuerte Daten sind, wäre für mich &quot;Delayed routine observation&quot;, also &quot;Verzögerte Routinebeobachtung&quot; vorstellbar. </translatorcomment>
         <translation>Плановое задержанное наблюдение</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="847"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="856"/>
         <source>Light</source>
-        <translation>Слабый</translation>
+        <translation>Слабая интенсивность</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="850"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="859"/>
         <source>Moderate</source>
-        <translation>Умеренный</translation>
+        <translation>Умеренная интенсивность</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="853"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="862"/>
         <source>Heavy</source>
         <translatorcomment>Die meinsten Wetterphänomene sind im Deutschen maskulin</translatorcomment>
-        <translation>Сильный</translation>
+        <translation>Сильная интенсивность</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="185"/>
@@ -721,185 +729,185 @@ File: &quot;%2&quot;
         <location filename="../src/fs/weather/metarparser.cpp" line="145"/>
         <source>Showers of</source>
         <translatorcomment>Das &quot;of&quot; ist hier schwer enzubinden, weil das was nach &quot;of&quot; kommt, im Deutschen vor dem &quot;Schauer&quot; steht, z.B.: &quot;shower of sleet&quot; = &quot;Graupelschauer&quot;</translatorcomment>
-        <translation>Ливневый</translation>
+        <translation>ливень,</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="146"/>
         <source>Thunderstorm with</source>
-        <translation>Гроза с</translation>
+        <translation>гроза,</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="147"/>
         <source>Patches of</source>
-        <translation>Местами</translation>
+        <translation>местами</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="148"/>
         <source>Blowing</source>
         <translatorcomment>&quot;Blowing&quot; im meteorologischen Kontext ist ein &quot;Gestöber&quot;, z.B. &quot;Blowing snow&quot; = &quot;Schneegestöber&quot;</translatorcomment>
-        <translation>Метель</translation>
+        <translation>низовая метель,</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="149"/>
         <source>Low drifting</source>
         <translatorcomment>Mit &quot;Low Drifting&quot; wird Schnee, Sand oder Staub, der in weniger als 2 m Höhe über Grund treibt, beschrieben. </translatorcomment>
-        <translation>Позёмок</translation>
+        <translation>низовой поземок,</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="150"/>
         <source>Freezing</source>
-        <translation>Переохлаждённый</translation>
+        <translation>замерзает</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="151"/>
         <source>Shallow</source>
-        <translation>Поземный</translation>
+        <translation>низкий</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="152"/>
         <source>Partial</source>
-        <translation>Частичный</translation>
+        <translation>частичный</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="157"/>
         <source>Drizzle</source>
-        <translation>Морось</translation>
+        <translation>морось</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="158"/>
         <source>Hail</source>
-        <translation>Град</translation>
+        <translation>град</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="159"/>
         <source>Small hail and/or snow pellets</source>
-        <translation>Мелкий град и/или снежная крупа</translation>
+        <translation>небольшой град и/или снежная крупа</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="160"/>
         <source>Ice crystals</source>
-        <translation>Ледяные иглы</translation>
+        <translation>ледяные кристаллы</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="161"/>
         <source>Ice pellets</source>
-        <translation>Ледяная крупа</translation>
+        <translation>ледяная крупа</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="162"/>
         <source>Rain</source>
-        <translation>Дождь</translation>
+        <translation>дождь</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="163"/>
         <source>Snow grains</source>
-        <translation>Снежные зёрна</translation>
+        <translation>снежные зёрна</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="164"/>
         <source>Snow</source>
-        <translation>Снег</translation>
+        <translation>снег</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="165"/>
         <source>Unknown precipitation</source>
-        <translation>Неизвестные осадки</translation>
+        <translation>неизвестный тип осадков</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="166"/>
         <source>Mist</source>
-        <translation>Дымка</translation>
+        <translation>дымка</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="167"/>
         <source>Widespread dust</source>
-        <translation>Обширная пыль</translation>
+        <translation>пыль (обложная)</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="168"/>
         <source>Fog</source>
-        <translation>Туман</translation>
+        <translation>туман</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="169"/>
         <source>Fog bank</source>
-        <translation>Полоса тумана</translation>
+        <translation>полоса тумана</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="170"/>
         <source>Smoke</source>
-        <translation>Дым</translation>
+        <translation>дым</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="171"/>
         <source>Haze</source>
-        <translation>Мгла</translation>
+        <translation>мгла</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="172"/>
         <source>Spray</source>
-        <translation>Водяная пыль</translation>
+        <translation>водяная пыль</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="173"/>
         <source>Sand</source>
-        <translation>Песок</translation>
+        <translation>песок</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="174"/>
         <source>Volcanic ash</source>
-        <translation>Вулканический пепел</translation>
+        <translation>вулканический пепел</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="175"/>
         <source>Duststorm</source>
-        <translation>Пыльная буря</translation>
+        <translation>пыльная буря</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="176"/>
         <source>Funnel cloud/tornado waterspout</source>
-        <translation>Воронкообразное облако/смерч</translation>
+        <translation>воронкообразное облако (торнадо или водяной смерч)</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="177"/>
         <source>Well-developed dust/sand whirls</source>
-        <translation>Развитые пыльные/песчаные вихри</translation>
+        <translation>пыльные/песчаные вихри</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="178"/>
         <source>Squalls</source>
-        <translation>Шквалы</translation>
+        <translation>шквал</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="179"/>
         <source>Sandstorm</source>
-        <translation>Песчаная буря</translation>
+        <translation>песчаная буря</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="180"/>
         <source>Unknown</source>
-        <translation>Неизвестно</translation>
+        <translation>неизвестное явление</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1350"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1359"/>
         <source>Light </source>
         <translatorcomment>Die meinsten Wetterphänomene sind im Deutschen maskulin</translatorcomment>
-        <translation>Слабый </translation>
+        <translation>Слабая интенсивность: </translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1352"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1361"/>
         <source>Heavy </source>
-        <translation>Сильный </translation>
+        <translation>Сильная интенсивность: </translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1354"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1363"/>
         <source>in the vicinity </source>
         <translation>в окрестностях </translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1356"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1365"/>
         <source>Moderate </source>
-        <translation>Умеренный </translation>
+        <translation> </translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="202"/>
@@ -994,7 +1002,7 @@ File: &quot;%2&quot;
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="220"/>
         <source>towering cumulus</source>
-        <translation>мощные кучевые</translation>
+        <translation>башеннообразные кучевые</translation>
     </message>
     <message>
         <location filename="../src/fs/weather/metarparser.cpp" line="225"/>
@@ -1097,52 +1105,52 @@ File: &quot;%2&quot;
         <translation>сцепление: ненадёжное измерение</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1651"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1660"/>
         <source>Low Instrument Flight Rules</source>
-        <translation>Низкие ППП</translation>
+        <translation>По приборам, очень плохая погода (LIFR)</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1654"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1663"/>
         <source>Instrument Flight Rules</source>
         <translation>Правила полётов по приборам</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1657"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1666"/>
         <source>Marginal Visual Flight Rules</source>
-        <translation>Пограничные ПВП</translation>
+        <translation>Визуально, погода на пределе (MVFR)</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1660"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1669"/>
         <source>Visual Flight Rules</source>
         <translation>Правила визуальных полётов</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1673"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1682"/>
         <source>LIFR</source>
         <translation>LIFR</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1676"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1685"/>
         <source>IFR</source>
-        <translation>ППП</translation>
+        <translation>По приборам (ППП)</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1679"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1688"/>
         <source>MVFR</source>
         <translation>MVFR</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1682"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1691"/>
         <source>VFR</source>
-        <translation>ПВП</translation>
+        <translation>Визуально (ПВП)</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1765"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1774"/>
         <source>cleared</source>
         <translation>очищена</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="1801"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="1810"/>
         <source>runway not in use</source>
         <translatorcomment>Sollte (ggf. auf Platzgründen) &quot;Runway&quot; vielleicht besser nicht übersetzt werden?</translatorcomment>
         <translation>ВПП не используется</translation>
@@ -1178,12 +1186,12 @@ File: &quot;%2&quot;
         <translation>Красный</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="652"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="661"/>
         <source>METAR &quot;%1&quot; has errors.</source>
         <translation>METAR &quot;%1&quot; содержит ошибки.</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="704"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="713"/>
         <source>METAR &quot;%1&quot; is incomplete.</source>
         <translation>METAR &quot;%1&quot; неполный.</translation>
     </message>
@@ -1191,17 +1199,17 @@ File: &quot;%2&quot;
 <context>
     <name>MetarVisibility</name>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2107"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2116"/>
         <source>Vertical visibility</source>
         <translation>Вертикальная видимость</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2113"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2122"/>
         <source>Less than</source>
         <translation>Менее</translation>
     </message>
     <message>
-        <location filename="../src/fs/weather/metarparser.cpp" line="2116"/>
+        <location filename="../src/fs/weather/metarparser.cpp" line="2125"/>
         <source>Greater than</source>
         <translation>Более</translation>
     </message>
@@ -1490,7 +1498,7 @@ File: &quot;%2&quot;
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="29"/>
         <source>ATC</source>
-        <translation>УВД</translation>
+        <translation>Диспетчер</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="31"/>
@@ -1534,7 +1542,7 @@ File: &quot;%2&quot;
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="66"/>
         <source>Approach</source>
-        <translation>Подход</translation>
+        <translation>Заход</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="343"/>
@@ -1549,7 +1557,7 @@ File: &quot;%2&quot;
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="69"/>
         <source>Area Control Center</source>
-        <translation>Районный центр УВД</translation>
+        <translation>Районный диспетчерский центр</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="182"/>
@@ -1705,12 +1713,12 @@ File: &quot;%2&quot;
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="312"/>
         <source>Senior ATC Instructor (SAI)</source>
-        <translation>Старший инструктор УВД (SAI)</translation>
+        <translation>Старший инструктор диспетчеров (SAI)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="315"/>
         <source>Chief ATC Instructor (CAI)</source>
-        <translation>Главный инструктор УВД (CAI)</translation>
+        <translation>Главный инструктор диспетчеров (CAI)</translation>
     </message>
     <message>
         <location filename="../src/fs/online/onlinetypes.cpp" line="328"/>
@@ -2956,9 +2964,8 @@ Line %2.</source>
 <context>
     <name>atools::gui::Application</name>
     <message>
-        <location filename="../src/gui/application.cpp" line="452"/>
         <source>&lt;b&gt;Caught unknown exception in file %1 line %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Press OK to exit application.&lt;/h3&gt;</source>
-        <translation>&lt;b&gt;Перехвачено неизвестное исключение в файле %1, строка %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Нажмите OK, чтобы закрыть приложение.&lt;/h3&gt;</translation>
+        <translation type="vanished">&lt;b&gt;Перехвачено неизвестное исключение в файле %1, строка %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%2&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Нажмите OK, чтобы закрыть приложение.&lt;/h3&gt;</translation>
     </message>
     <message>
         <location filename="../src/gui/application.cpp" line="477"/>
@@ -2994,6 +3001,11 @@ Line %2.</source>
         <location filename="../src/gui/application.cpp" line="223"/>
         <source>&lt;p&gt;&lt;b&gt;You pressed the Ctrl key during startup of %1 to enter the safe mode.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Select options to skip for a safe start or select &quot;Cancel&quot; to continue normally.&lt;/b&gt;&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Вы нажали клавишу Ctrl при запуске %1, чтобы войти в безопасный режим.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Выберите, что пропустить для безопасного запуска, или нажмите &quot;Отмена&quot; для обычного запуска.&lt;/b&gt;&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/application.cpp" line="452"/>
+        <source>&lt;b&gt;Caught unknown exception in file %1 line %2.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;%3&lt;hr/&gt;%4&lt;hr/&gt;%5&lt;br/&gt;&lt;h3&gt;Press OK to exit application.&lt;/h3&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/gui/application.cpp" line="528"/>
@@ -3112,22 +3124,22 @@ Line %2.</source>
 <context>
     <name>atools::gui::LinkTooltipHandler</name>
     <message>
-        <location filename="../src/gui/linktooltiphandler.cpp" line="49"/>
+        <location filename="../src/gui/linktooltiphandler.cpp" line="51"/>
         <source>Open the link in a web browser</source>
         <translation>Открыть ссылку в веб-браузере</translation>
     </message>
     <message>
-        <location filename="../src/gui/linktooltiphandler.cpp" line="52"/>
+        <location filename="../src/gui/linktooltiphandler.cpp" line="54"/>
         <source>Show the file in Windows Explorer</source>
         <translation>Показать файл в Проводнике Windows</translation>
     </message>
     <message>
-        <location filename="../src/gui/linktooltiphandler.cpp" line="54"/>
+        <location filename="../src/gui/linktooltiphandler.cpp" line="56"/>
         <source>Show the file in Apple Finder</source>
         <translation>Показать файл в Apple Finder</translation>
     </message>
     <message>
-        <location filename="../src/gui/linktooltiphandler.cpp" line="56"/>
+        <location filename="../src/gui/linktooltiphandler.cpp" line="58"/>
         <source>Show the file in a file manager</source>
         <translation>Показать файл в файловом менеджере</translation>
     </message>
@@ -3356,12 +3368,12 @@ Import stopped.</source>
     <message>
         <location filename="../src/sql/datamanagerbase.cpp" line="777"/>
         <source>&amp;Undo %1</source>
-        <translation>&amp;Отменить %1</translation>
+        <translation>&amp;Отменить: %1</translation>
     </message>
     <message>
         <location filename="../src/sql/datamanagerbase.cpp" line="783"/>
         <source>&amp;Redo %1</source>
-        <translation>&amp;Повторить %1</translation>
+        <translation>&amp;Повторить: %1</translation>
     </message>
     <message>
         <location filename="../src/sql/datamanagerbase.cpp" line="882"/>
