@@ -163,6 +163,21 @@ HRESULT SimConnectApi::Open(LPCSTR szName, HWND hWnd, DWORD UserEventWin32, HAND
     return SC_Open(&hSimConnect, szName, hWnd, UserEventWin32, hEventHandle, ConfigIndex);
 }
 
+HRESULT SimConnectApi::Open(HANDLE *phSimConnect, LPCSTR szName, HWND hWnd, DWORD UserEventWin32, HANDLE hEventHandle, DWORD ConfigIndex)
+{
+  if(SC_Open == nullptr)
+    return E_FAIL;
+  else
+    return SC_Open(phSimConnect, szName, hWnd, UserEventWin32, hEventHandle, ConfigIndex);
+}
+
+HRESULT SimConnectApi::Close(HANDLE hSimConnect)
+{
+  if(SC_Close == nullptr)
+    return E_FAIL;
+  else
+    return SC_Close(hSimConnect);
+}
 HRESULT SimConnectApi::Close()
 {
   if(hSimConnect != NULL)

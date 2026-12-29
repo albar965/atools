@@ -199,7 +199,6 @@ void LineString::distanceMeterToLineString(const Pos& pos, LineDistance& result,
   {
     result.status = INVALID;
     result.distance = std::numeric_limits<float>::max();
-    result.distance = std::numeric_limits<float>::max();
     if(index != nullptr)
       *index = std::numeric_limits<int>::max();
   }

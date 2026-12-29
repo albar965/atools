@@ -450,7 +450,7 @@ void Application::handleException(const char *file, int line)
   if(showExceptionDialog)
     atools::gui::Dialog::critical(nullptr,
                                   tr("<b>Caught unknown exception in file %1 line %2.</b><br/><br/>"
-                                     "%2"
+                                     "%3"
                                      "<hr/>%4"
                                        "<hr/>%5<br/>"
                                        "<h3>Press OK to exit application.</h3>"

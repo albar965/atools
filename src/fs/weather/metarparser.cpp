@@ -344,11 +344,14 @@ TYPE mergeField(const MetarParserList& metars, const QList<float>& distancesMete
       normFactor += lambda(atools::geo::meterToNm(distancesMeter.at(i)));
   }
 
-  // Inverse factor - avoid division by zero
-  normFactor = normFactor > 0.000001f ? 1. / normFactor : 10000000.;
+  // No valid value at all - return invalid instead of 0
+  if(!(normFactor > 0.))
+    return std::is_same_v<TYPE, int> ? TYPE(-1) : TYPE(INVALID_METAR_VALUE);
 
-  // Summarize all values ======================
-  TYPE sum = 0;
+  normFactor = 1. / normFactor;
+
+  // Sum up as double - int cuts off the fractions of cloud coverage
+  double sum = 0.;
   for(int i = 0; i < metars.size(); i++)
   {
     // Lambda for value
@@ -357,7 +360,7 @@ TYPE mergeField(const MetarParserList& metars, const QList<float>& distancesMete
     // Get value from metar list by callback
     TYPE type = fieldAccessor(metars.at(i));
     if(valid(type))
-      sum += TYPE(type * lamb);
+      sum += type * lamb;
   }
   return TYPE(sum * normFactor);
 }
@@ -431,9 +434,12 @@ atools::fs::weather::MetarParser MetarParser::merge(const atools::fs::weather::M
     // return INVALID_METAR_VALUE;
     // });
 
-    retval._wind_speed = atools::geo::windSpeedFromUV(windU, windV);
-    retval._wind_dir = atools::roundToInt(atools::geo::windDirectionFromUV(windU, windV));
-    retval._wind_dir = atools::geo::normalizeRange(retval._wind_dir, 0, 360);
+    if(valid(windU) && valid(windV))
+    {
+      retval._wind_speed = atools::geo::windSpeedFromUV(windU, windV);
+      retval._wind_dir = atools::roundToInt(atools::geo::windDirectionFromUV(windU, windV));
+      retval._wind_dir = atools::geo::normalizeRange(retval._wind_dir, 0, 360);
+    }
 
     // Interpolate gusts as scalar and not vector =============
     retval._gust_speed = mergeField<float>(metars, distancesMeter, [](const MetarParser& m) -> float {return m._gust_speed;});
@@ -456,9 +462,10 @@ atools::fs::weather::MetarParser MetarParser::merge(const atools::fs::weather::M
           }));
 
     // Visibility - only min and equals used ==================================================================
-    retval._min_visibility.visibilityMeter = atools::roundToInt(mergeField<float>(metars, distancesMeter, [](const MetarParser& m) -> float {
+    const float visibilityMeter = mergeField<float>(metars, distancesMeter, [](const MetarParser& m) -> float {
             return m._min_visibility.visibilityMeter;
-          }));
+          });
+    retval._min_visibility.visibilityMeter = valid(visibilityMeter) ? atools::roundToInt(visibilityMeter) : INVALID_METAR_VALUE;
     retval._min_visibility.direction = -1;
     retval._min_visibility.modifier = MetarVisibility::EQUALS;
     retval._min_visibility.tendency = MetarVisibility::NONE;
@@ -546,6 +553,8 @@ QString MetarParser::buildMetarString(const QStringList& remarks) const
   if(_wind_dir != -1 && _wind_speed > 0.f && _wind_speed < INVALID_METAR_VALUE)
     metarStr.append(QStringLiteral("%1%2KT").arg(_wind_dir, 3, 10, QChar('0')).
                     arg(atools::geo::meterPerSecToKnots(_wind_speed), 2, 'f', 0, QChar('0')));
+  else if(!(_wind_speed < INVALID_METAR_VALUE))
+    metarStr.append(QStringLiteral("/////KT")); // Unknown is not calm
   else
     metarStr.append(QStringLiteral("00000KT"));
 

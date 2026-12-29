@@ -376,7 +376,7 @@ void AirspaceReaderOpenAir::bindAltitude(const QStringList& line, bool isMax)
           // Ground level keyword
           QString t = match.captured(4);
           type = "MSL";
-          if(t == "AGL" || t == "GND" || t == "AAGL" || t == "ASFC" || t == "SFC" || t == "GND")
+          if(t == "AGL" || t == "GND" || t == "AAGL" || t == "ASFC" || t == "SFC")
             type = "AGL";
           // else if(type == "AMSL" || type == "MSL")
           // altType = "MSL";

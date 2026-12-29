@@ -788,12 +788,12 @@ void XpAirportReader::writeStartupLocation(const QStringList& line, const atools
       insertParkingQuery->bindValue(QStringLiteral(":type"), QStringLiteral("G"));
     else if(type == QStringLiteral("hangar"))
       insertParkingQuery->bindValue(QStringLiteral(":type"), QStringLiteral("H"));
-    else if(type == QStringLiteral("tie-down"))
+    else if(type == QStringLiteral("tie-down") || type == QStringLiteral("tie_down"))
       insertParkingQuery->bindValue(QStringLiteral(":type"), QStringLiteral("T"));
     // else if(type == QStringLiteral("misc"))
-
-    // Need at least an empty string bound
-    insertParkingQuery->bindValue(QStringLiteral(":type"), QString());
+    else
+      // Need at least an empty string bound
+      insertParkingQuery->bindNullStr(QStringLiteral(":type"));
   }
 
   // has_jetway integer not null,     -- 1 if the parking has a jetway attached

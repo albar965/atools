@@ -1175,13 +1175,13 @@ int SimConnectHandler::getSimConnectVersionMinor() const
 
 bool SimConnectHandler::checkSimConnect() const
 {
-  HRESULT hr = p->api->Open(QCoreApplication::applicationName().toLatin1().constData(), nullptr, 0, nullptr, 0);
+  // Use a separate handle since the shared one might be in use by an active connection in the reader thread
+  HANDLE handle = NULL;
+  HRESULT hr = p->api->Open(&handle, QCoreApplication::applicationName().toLatin1().constData(), nullptr, 0, nullptr, 0);
   if(hr == S_OK)
-    p->api->Close();
+    p->api->Close(handle);
 
-  if(hr != S_OK)
-    return false;
-  return true;
+  return hr == S_OK;
 }
 
 } // namespace sc

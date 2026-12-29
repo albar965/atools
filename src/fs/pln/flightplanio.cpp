@@ -1021,7 +1021,7 @@ atools::geo::Pos FlightplanIO::readPosLnm(atools::util::XmlStreamReader& xmlStre
       throw Exception(tr("Invalid position in LNMPLN file \"%1\".").arg(xmlStream.getFilename()));
 
     if(!pos.isValidRange())
-      throw Exception(tr("Invalid position in LNMPLN file \"%1\". Ordinates out of range: %1").
+      throw Exception(tr("Invalid position in LNMPLN file \"%1\". Ordinates out of range: %2").
                       arg(xmlStream.getFilename(), pos.toString()));
 
     // Set altitude if given
