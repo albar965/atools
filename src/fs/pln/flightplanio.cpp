@@ -219,8 +219,8 @@ FileFormat FlightplanIO::detectFormat(const QString& file)
     return FSC_PLN;
   else if((probe.at(0) == QStringLiteral("i") || probe.at(0) == QStringLiteral("a")) &&
           probe.at(1).startsWith(QStringLiteral("3 version")) &&
-          probe.at(2).at(0).isDigit() &&
-          probe.at(3).at(0).isDigit())
+          !probe.at(2).isEmpty() && probe.at(2).at(0).isDigit() &&
+          !probe.at(3).isEmpty() && probe.at(3).at(0).isDigit())
     // Old format
     // I
     // 3 version
@@ -4018,15 +4018,19 @@ QString FlightplanIO::coordStringFs9(const atools::geo::Pos& pos) const
   // N53* 37.82', E009* 59.29', +000053.00
   const static QString LONG_FORMAT("%1%2* %3', %4%5* %6', %7%8");
 
+  // Use hundredths of a minute to avoid rounding up to 60 minutes
+  const int latY = static_cast<int>(std::lround(std::abs(static_cast<double>(pos.getLatY())) * 6000.));
+  const int lonX = static_cast<int>(std::lround(std::abs(static_cast<double>(pos.getLonX())) * 6000.));
+
   return LONG_FORMAT.
          arg(pos.getLatY() > 0.f ? QStringLiteral("N") : QStringLiteral("S")).
-         arg(atools::absInt(pos.getLatYDeg()), 2, 10, QChar('0')).
-         arg(std::abs(pos.getLatYMin() + pos.getLatYSec() / 60.f), 2, 'f', 0, QChar('0')).
+         arg(latY / 6000, 2, 10, QChar('0')).
+         arg((latY % 6000) / 100., 5, 'f', 2, QChar('0')).
          arg(pos.getLonX() > 0.f ? QStringLiteral("E") : QStringLiteral("W")).
-         arg(atools::absInt(pos.getLonXDeg()), 3, 10, QChar('0')).
-         arg(std::abs(pos.getLonXMin() + pos.getLonXSec() / 60.f), 2, 'f', 0, QChar('0')).
+         arg(lonX / 6000, 3, 10, QChar('0')).
+         arg((lonX % 6000) / 100., 5, 'f', 2, QChar('0')).
          arg(pos.getAltitude() >= 0.f ? QStringLiteral("+") : QStringLiteral("-")).
-         arg(pos.getAltitude(), 6, 'f', 2, QChar('0'));
+         arg(std::abs(pos.getAltitude()), 9, 'f', 2, QChar('0'));
 }
 
 void FlightplanIO::saveBbsPln(const Flightplan& plan, const QString& filename) const
@@ -4186,8 +4190,8 @@ void FlightplanIO::saveGarminFpl(atools::fs::pln::Flightplan plan, const QString
           // Same identifier but different location - add as user waypoint
           wptDat[0] = QStringLiteral("UPT%1").arg(wpNum++, 2, 10, QChar('0'));
           wptDat[1] = QStringLiteral("USER WAYPOINT");
-          userWaypointNameIndex.insert(curIdx, ident);
-          addedUserWaypoints.insert(ident);
+          userWaypointNameIndex.insert(curIdx, wptDat.constFirst());
+          addedUserWaypoints.insert(wptDat.constFirst());
         }
       }
 
