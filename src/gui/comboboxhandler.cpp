@@ -18,6 +18,7 @@
 #include "gui/comboboxhandler.h"
 
 #include "atools.h"
+#include "gui/dialog.h"
 #include "settings/settings.h"
 
 #include <QComboBox>
@@ -82,7 +83,10 @@ void ComboBoxHandler::showContextMenu(const QPoint& point)
   if(action == deleteCurrentAction)
     comboBox->removeItem(comboBox->currentIndex());
   else if(action == deleteAllAction)
-    comboBox->clear();
+  {
+    if(atools::gui::Dialog(comboBox).question(tr("Delete all entries?")) == QMessageBox::Yes)
+      comboBox->clear();
+  }
 
   // Delete child actions too
   delete menu;
