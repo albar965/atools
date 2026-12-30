@@ -1953,10 +1953,14 @@ bool NavDatabase::isNavigraphNavdata(atools::fs::scenery::ManifestJson& manifest
 
 void NavDatabase::readSceneryConfigIncludePathsFsxP3dMsfs(atools::fs::scenery::SceneryCfg& cfg)
 {
+  if(options.getSimulatorType() == FsPaths::MSFS_2024)
+    return;
+
   int nextNum = nextAreaNum(cfg.getAreas());
 
   // All included paths in GUI
   int num = 1;
+
   QDir::Filters filters = QDir::Dirs | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot;
   const QStringList& dirs = options.getDirIncludesGui();
   for(int i = 0; i < dirs.size(); i++)
