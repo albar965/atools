@@ -47,7 +47,7 @@ void GpxData::clear()
   flightplan.clearAll();
   flightplanRect = trailRect = atools::geo::Rect();
   minTrailAltitude = std::numeric_limits<float>::max();
-  maxTrailAltitude = std::numeric_limits<float>::min();
+  maxTrailAltitude = std::numeric_limits<float>::lowest();
   numPoints = 0;
 }
 
