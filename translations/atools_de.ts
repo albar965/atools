@@ -448,7 +448,7 @@ Datei: &quot;%2&quot;
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1115"/>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1633"/>
-        <location filename="../src/fs/pln/flightplanio.cpp" line="4290"/>
+        <location filename="../src/fs/pln/flightplanio.cpp" line="4294"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2</source>
         <translation>Datei &quot;%1&quot; kann nicht geöffnet werden. Grund: %2</translation>
     </message>
@@ -1625,7 +1625,7 @@ Nachtzeit: %5</translation>
         <translation>Bereinige Wegpunkte</translation>
     </message>
     <message>
-        <location filename="../src/fs/navdatabase.cpp" line="2301"/>
+        <location filename="../src/fs/navdatabase.cpp" line="2305"/>
         <source>Counting files for %1 ...</source>
         <translation>Zähle Dateien für %1 ...</translation>
     </message>
@@ -1660,8 +1660,8 @@ Nachtzeit: %5</translation>
         <translation type="vanished">Erstelle große und mittlere Flugplatztabellen</translation>
     </message>
     <message>
-        <location filename="../src/fs/navdatabase.cpp" line="2005"/>
-        <location filename="../src/fs/navdatabase.cpp" line="2016"/>
+        <location filename="../src/fs/navdatabase.cpp" line="2009"/>
+        <location filename="../src/fs/navdatabase.cpp" line="2020"/>
         <source>Custom scenery path %1</source>
         <translation>Benutzerdefinierter Szeneriepfad %1</translation>
     </message>

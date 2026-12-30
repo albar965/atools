@@ -423,7 +423,7 @@ File: &quot;%2&quot;
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1115"/>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1633"/>
-        <location filename="../src/fs/pln/flightplanio.cpp" line="4290"/>
+        <location filename="../src/fs/pln/flightplanio.cpp" line="4294"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2</source>
         <translation>Не удалось открыть файл &quot;%1&quot;. Причина: %2</translation>
     </message>
@@ -1398,7 +1398,7 @@ File: &quot;%2&quot;
         <translation>Очистка путевых точек</translation>
     </message>
     <message>
-        <location filename="../src/fs/navdatabase.cpp" line="2301"/>
+        <location filename="../src/fs/navdatabase.cpp" line="2305"/>
         <source>Counting files for %1 ...</source>
         <translation>Подсчёт файлов для %1 ...</translation>
     </message>
@@ -1429,8 +1429,8 @@ File: &quot;%2&quot;
         <translation>Найдено зашифрованное дополнение &quot;%1&quot;. Оно может отображаться неправильно.</translation>
     </message>
     <message>
-        <location filename="../src/fs/navdatabase.cpp" line="2005"/>
-        <location filename="../src/fs/navdatabase.cpp" line="2016"/>
+        <location filename="../src/fs/navdatabase.cpp" line="2009"/>
+        <location filename="../src/fs/navdatabase.cpp" line="2020"/>
         <source>Custom scenery path %1</source>
         <translation>Путь пользовательских сцен %1</translation>
     </message>

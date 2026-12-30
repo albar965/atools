@@ -447,7 +447,7 @@ Ocorreu um erro de SQL
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1115"/>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1633"/>
-        <location filename="../src/fs/pln/flightplanio.cpp" line="4290"/>
+        <location filename="../src/fs/pln/flightplanio.cpp" line="4294"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2</source>
         <translation>Não foi possível abrir o arquivo &quot;%1&quot;. Motivo: %2</translation>
     </message>
@@ -1399,13 +1399,13 @@ Tempo Noturno: %5</translation>
         <translation>Comunidade</translation>
     </message>
     <message>
-        <location filename="../src/fs/navdatabase.cpp" line="2005"/>
-        <location filename="../src/fs/navdatabase.cpp" line="2016"/>
+        <location filename="../src/fs/navdatabase.cpp" line="2009"/>
+        <location filename="../src/fs/navdatabase.cpp" line="2020"/>
         <source>Custom scenery path %1</source>
         <translation>Caminho personalizado de cenário: %1</translation>
     </message>
     <message>
-        <location filename="../src/fs/navdatabase.cpp" line="2301"/>
+        <location filename="../src/fs/navdatabase.cpp" line="2305"/>
         <source>Counting files for %1 ...</source>
         <translation>Contando arquivos para %1 ...</translation>
     </message>

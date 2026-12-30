@@ -493,7 +493,7 @@ File: &quot;%2&quot;
     <message>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1115"/>
         <location filename="../src/fs/pln/flightplanio.cpp" line="1633"/>
-        <location filename="../src/fs/pln/flightplanio.cpp" line="4290"/>
+        <location filename="../src/fs/pln/flightplanio.cpp" line="4294"/>
         <source>Cannot open file &quot;%1&quot;. Reason: %2</source>
         <translation>无法打开文件“%1”。原因是：%2</translation>
     </message>
@@ -1598,13 +1598,13 @@ Eyderoe: 应该是sqlite指令vacuum</translatorcomment>
         <translation>社区</translation>
     </message>
     <message>
-        <location filename="../src/fs/navdatabase.cpp" line="2005"/>
-        <location filename="../src/fs/navdatabase.cpp" line="2016"/>
+        <location filename="../src/fs/navdatabase.cpp" line="2009"/>
+        <location filename="../src/fs/navdatabase.cpp" line="2020"/>
         <source>Custom scenery path %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/fs/navdatabase.cpp" line="2301"/>
+        <location filename="../src/fs/navdatabase.cpp" line="2305"/>
         <source>Counting files for %1 ...</source>
         <translation>正在为 %1 计数文件...</translation>
     </message>
