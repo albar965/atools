@@ -103,6 +103,19 @@ Rect::Rect(const Pos& center, float radiusMeter, bool fast)
     east = 180.f;
     west = -180.f;
   }
+  // else if(east > 180.f || west < -180.f)
+  // {
+  // if(east - west >= 180.f)
+  // {
+  //// Too large for reliable detection of anti-meridian crossing - use whole globe
+  // east = 180.f;
+  // west = -180.f;
+  // }
+  // else if(east > 180.f)
+  // east -= 360.f;
+  // else
+  // west += 360.f;
+  // }
 
   // Adjust bounds
   if(north > 90.f)
