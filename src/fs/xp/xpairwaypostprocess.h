@@ -62,14 +62,14 @@ public:
 private:
   /* Sort and write out all segments of an airway. This also includes multiple fragments of the same airway name.
    * The list segments is emptied during this process. */
-  void writeSegments(QList<AirwaySegment>& segments, sql::SqlQuery& insertTmpAirwayPoint, const QString& name, AirwayType type);
+  void writeSegments(QList<AirwaySegment>& segments, sql::SqlQuery& insertTmpAirwayPointQuery, const QString& name);
 
   /* Finds an airway segment starting or ending with airwayPoint in the list segments which can sorted by next or prev ids.*/
   bool findSegment(QList<AirwaySegment>& foundSegments, QSet<AirwaySegment>& finshedSegments, const QList<AirwaySegment>& segments,
                    AirwayPoint airwayPoint, AirwayPoint excludePoint, bool searchPrevious);
 
   /* Write a from/via/to (prev/mid/next) triplet into the database */
-  void writeSegment(atools::sql::SqlQuery& insertTmpAirwayPoint, const QString& name, AirwayType type,
+  void writeSegment(atools::sql::SqlQuery& insertTmpAirwayPoint, const QString& name,
                     const AirwaySegment& prevSeg, const AirwaySegment& nextSeg);
 
   /* Used for sorting and binary search in the ordered segment lists. Sorts by next/to */

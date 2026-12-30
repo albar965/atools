@@ -229,10 +229,10 @@ create table tmp_airway_point
 (
   airway_point_id integer primary key,
   name varchar(50) not null,        -- Airway name
-  type varchar(15),                 -- see enum atools::fs::bgl::nav::AirwayType
   mid_type varchar(15),             -- See enum atools::fs::bgl::nav::AirwayWaypointType
   mid_ident varchar(5),             -- ICAO ident of waypoint
   mid_region varchar(2),            -- ICAO two letter region code for waypoint
+  next_airway_type varchar(15),     -- see enum atools::fs::bgl::nav::AirwayType
   next_direction varchar(1),        -- N = none, B = backward, F = forward
   next_type varchar(15),            -- See enum atools::fs::bgl::nav::AirwayWaypointType
   next_ident varchar(5),            -- ICAO ident of waypoint
@@ -240,7 +240,8 @@ create table tmp_airway_point
   next_airport_ident,               -- Airport ICAO ident for airport if applicable
   next_minimum_altitude integer,    -- Minimum altitude for next segment in feet
   next_maximum_altitude integer,    -- Maximum altitude for next segment in feet
-  previous_direction varchar(1),    -- Same as next
+  previous_airway_type varchar(15), -- "
+  previous_direction varchar(1),    -- "
   previous_type varchar(15),        -- "
   previous_ident varchar(5),        -- "
   previous_region varchar(2),       -- "

@@ -50,9 +50,11 @@ using atools::geo::Rect;
 // airwayPointQuery "select name, type, mid_type, mid_ident, mid_region, ..."
 enum AirwayPointQueryColumns
 {
-  NAME, TYPE, MID_TYPE, MID_IDENT, MID_REGION,
-  NEXT_DIRECTION, NEXT_TYPE, NEXT_IDENT, NEXT_REGION, NEXT_MINIMUM_ALTITUDE, NEXT_MAXIMUM_ALTITUDE,
-  PREVIOUS_DIRECTION, PREVIOUS_TYPE, PREVIOUS_IDENT, PREVIOUS_REGION, PREVIOUS_MINIMUM_ALTITUDE, PREVIOUS_MAXIMUM_ALTITUDE
+  NAME, MID_TYPE, MID_IDENT, MID_REGION,
+  NEXT_AIRWAY_TYPE, NEXT_DIRECTION, NEXT_TYPE,
+  NEXT_IDENT, NEXT_REGION, NEXT_MINIMUM_ALTITUDE, NEXT_MAXIMUM_ALTITUDE,
+  PREVIOUS_AIRWAY_TYPE, PREVIOUS_DIRECTION, PREVIOUS_TYPE,
+  PREVIOUS_IDENT, PREVIOUS_REGION, PREVIOUS_MINIMUM_ALTITUDE, PREVIOUS_MAXIMUM_ALTITUDE
 };
 
 /* Airway segment with from/to position and IDs */
@@ -159,13 +161,12 @@ bool AirwayResolver::run(int numReportSteps)
   // Get all tmp_airway_point rows and join previous and next waypoints to the result by ident and region
   // Result is ordered by airway name
   SqlQuery airwayPointQuery(db);
-  airwayPointQuery.
-  exec(QStringLiteral("select name, type, mid_type, mid_ident, mid_region, "
-                      "next_direction, next_type, next_ident, next_region, "
-                      "next_minimum_altitude, next_maximum_altitude, "
-                      "previous_direction, previous_type, previous_ident, previous_region, "
-                      "previous_minimum_altitude, previous_maximum_altitude "
-                      "from tmp_airway_point order by name"));
+  airwayPointQuery.exec(QStringLiteral("select name, mid_type, mid_ident, mid_region, "
+                                       "next_airway_type, next_direction, next_type, next_ident, next_region, "
+                                       "next_minimum_altitude, next_maximum_altitude, "
+                                       "previous_airway_type, previous_direction, previous_type, previous_ident, previous_region, "
+                                       "previous_minimum_altitude, previous_maximum_altitude "
+                                       "from tmp_airway_point order by name"));
   float longestAirwaySegmentMeter = 0.f;
   while(airwayPointQuery.next())
   {
@@ -179,8 +180,6 @@ bool AirwayResolver::run(int numReportSteps)
                  << airwayPointQuery.valueStr(NEXT_IDENT);
       continue;
     }
-
-    const QString airwayType = airwayPointQuery.valueStr(TYPE);
 
     if((row++ % rowsPerStep) == 0)
     {
@@ -245,10 +244,11 @@ bool AirwayResolver::run(int numReportSteps)
       float midPrevDist = midWpPos.distanceMeterTo(prevWpPos);
       if(maxAirwaySegmentLengthNm <= 1.f || midPrevDist < atools::geo::nmToMeter(maxAirwaySegmentLengthNm))
       {
+        QString prevAirwayType = airwayPointQuery.valueStr(PREVIOUS_AIRWAY_TYPE);
         int prevMinAlt = airwayPointQuery.valueInt(PREVIOUS_MINIMUM_ALTITUDE);
         int prevMaxAlt = airwayPointQuery.valueInt(PREVIOUS_MAXIMUM_ALTITUDE);
         char prevDir = atools::strToChar(airwayPointQuery.valueStr(PREVIOUS_DIRECTION));
-        airway.insert(AirwaySegment(prevWpId, midWpId, prevDir, prevMinAlt, prevMaxAlt, airwayType, prevWpPos, midWpPos));
+        airway.insert(AirwaySegment(prevWpId, midWpId, prevDir, prevMinAlt, prevMaxAlt, prevAirwayType, prevWpPos, midWpPos));
       }
 
       longestAirwaySegmentMeter = std::max(longestAirwaySegmentMeter, midPrevDist);
@@ -260,10 +260,11 @@ bool AirwayResolver::run(int numReportSteps)
       float midNextDist = midWpPos.distanceMeterTo(nextWpPos);
       if(maxAirwaySegmentLengthNm <= 1.f || midNextDist < atools::geo::nmToMeter(maxAirwaySegmentLengthNm))
       {
+        QString nextAirwayType = airwayPointQuery.valueStr(NEXT_AIRWAY_TYPE);
         int nextMinAlt = airwayPointQuery.valueInt(NEXT_MINIMUM_ALTITUDE);
         int nextMaxAlt = airwayPointQuery.valueInt(NEXT_MAXIMUM_ALTITUDE);
         char nextDir = atools::strToChar(airwayPointQuery.valueStr(NEXT_DIRECTION));
-        airway.insert(AirwaySegment(midWpId, nextWpId, nextDir, nextMinAlt, nextMaxAlt, airwayType, midWpPos, nextWpPos));
+        airway.insert(AirwaySegment(midWpId, nextWpId, nextDir, nextMinAlt, nextMaxAlt, nextAirwayType, midWpPos, nextWpPos));
       }
 
       longestAirwaySegmentMeter = std::max(longestAirwaySegmentMeter, midNextDist);

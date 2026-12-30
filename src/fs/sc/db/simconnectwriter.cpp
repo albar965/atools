@@ -1528,11 +1528,11 @@ bool SimConnectWriter::writeWaypointsAndAirwaysToDatabase(const QList<atools::fs
     // Save routes to temporary table which are resolved later to keys ================================
     for(const RouteFacility& route : waypoint.getRouteFacilities())
     {
+      // MSFS has no concept of airways with changing type
       bgl::nav::AirwayType airwayType = static_cast<bgl::nav::AirwayType>(route.type);
 
       tmpAirwayPointStmt->bindValue(QStringLiteral(":airway_point_id"), ++tmpAirwayPointId);
       tmpAirwayPointStmt->bindValue(QStringLiteral(":name"), route.name);
-      tmpAirwayPointStmt->bindValue(QStringLiteral(":type"), enumToStr(bgl::AirwaySegment::airwayTypeToStr, airwayType));
       tmpAirwayPointStmt->bindValue(QStringLiteral(":mid_type"), enumToStr(bgl::AirwayWaypoint::airwayWaypointTypeToStr,
                                                                            bgl::Waypoint::airwayWaypointTypeFromWaypointType(type)));
       tmpAirwayPointStmt->bindValue(QStringLiteral(":mid_ident"), waypointFacility.icao);
@@ -1541,6 +1541,7 @@ bool SimConnectWriter::writeWaypointsAndAirwaysToDatabase(const QList<atools::fs
       // Next waypoint ============================================================
       if(strlen(route.nextIcao) > 0)
       {
+        tmpAirwayPointStmt->bindValue(QStringLiteral(":next_airway_type"), airwayType);
         tmpAirwayPointStmt->bindValue(QStringLiteral(":next_direction"), QStringLiteral("N"));
         tmpAirwayPointStmt->bindValue(QStringLiteral(":next_type"), waypointTypeToRouteDb(static_cast<char>(route.nextType)));
         tmpAirwayPointStmt->bindValue(QStringLiteral(":next_ident"), route.nextIcao);
@@ -1549,6 +1550,7 @@ bool SimConnectWriter::writeWaypointsAndAirwaysToDatabase(const QList<atools::fs
       }
       else
       {
+        tmpAirwayPointStmt->bindNullStr(":next_airway_type");
         tmpAirwayPointStmt->bindNullStr(":next_direction");
         tmpAirwayPointStmt->bindNullStr(":next_type");
         tmpAirwayPointStmt->bindNullStr(":next_ident");
@@ -1559,6 +1561,7 @@ bool SimConnectWriter::writeWaypointsAndAirwaysToDatabase(const QList<atools::fs
       // Previous waypoint ============================================================
       if(strlen(route.prevIcao) > 0)
       {
+        tmpAirwayPointStmt->bindValue(QStringLiteral(":previous_airway_type"), airwayType);
         tmpAirwayPointStmt->bindValue(QStringLiteral(":previous_direction"), QStringLiteral("N"));
         tmpAirwayPointStmt->bindValue(QStringLiteral(":previous_type"), waypointTypeToRouteDb(static_cast<char>(route.prevType)));
         tmpAirwayPointStmt->bindValue(QStringLiteral(":previous_ident"), route.prevIcao);
@@ -1567,6 +1570,7 @@ bool SimConnectWriter::writeWaypointsAndAirwaysToDatabase(const QList<atools::fs
       }
       else
       {
+        tmpAirwayPointStmt->bindNullStr(":previous_airway_type");
         tmpAirwayPointStmt->bindNullStr(":previous_direction");
         tmpAirwayPointStmt->bindNullStr(":previous_type");
         tmpAirwayPointStmt->bindNullStr(":previous_ident");

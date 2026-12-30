@@ -288,7 +288,7 @@ private:
    *    Tables "airport_medium", "airport_large", "route_node_radio", "route_edge_radio", "route_node_airway" and
    *    "route_edge_airway" removed for good.
    *    View creation now disabled.
-   * 30 Country codes and airway fixes.
+   * 30 Country codes added and airways for X-Plane fixed.
    *
    * VERSION_NUMBER_TODO update database version
    */

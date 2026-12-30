@@ -44,10 +44,9 @@ void AirwaySegmentWriter::writeObject(const AirwaySegment *type)
     return;
   }
 
+  const QString airwayType = AirwaySegment::airwayTypeToStr(type->getAirwayType());
   bind(QStringLiteral(":airway_point_id"), getNextId());
   bind(QStringLiteral(":name"), type->getAirwayName());
-  bind(QStringLiteral(":type"), AirwaySegment::airwayTypeToStr(type->getAirwayType()));
-
   bind(QStringLiteral(":mid_ident"), midWaypoint.getIdent());
   bind(QStringLiteral(":mid_region"), midWaypoint.getRegion());
   bind(QStringLiteral(":mid_type"), bgl::util::enumToStr(bgl::AirwayWaypoint::airwayWaypointTypeToStr, midWaypoint.getType()));
@@ -57,8 +56,8 @@ void AirwaySegmentWriter::writeObject(const AirwaySegment *type)
     using namespace atools::geo;
     using namespace atools;
 
-    bind(QStringLiteral(":next_type"),
-         bgl::util::enumToStr(bgl::AirwayWaypoint::airwayWaypointTypeToStr, nextWaypoint.getType()));
+    bind(QStringLiteral(":next_airway_type"), airwayType);
+    bind(QStringLiteral(":next_type"), bgl::util::enumToStr(bgl::AirwayWaypoint::airwayWaypointTypeToStr, nextWaypoint.getType()));
     bind(QStringLiteral(":next_ident"), nextWaypoint.getIdent());
     bind(QStringLiteral(":next_region"), nextWaypoint.getRegion());
     bind(QStringLiteral(":next_airport_ident"), nextWaypoint.getAirportIdent());
@@ -66,6 +65,7 @@ void AirwaySegmentWriter::writeObject(const AirwaySegment *type)
   }
   else
   {
+    bindNullString(QStringLiteral(":next_airway_type"));
     bindNullString(QStringLiteral(":next_type"));
     bindNullString(QStringLiteral(":next_ident"));
     bindNullString(QStringLiteral(":next_region"));
@@ -77,8 +77,8 @@ void AirwaySegmentWriter::writeObject(const AirwaySegment *type)
   {
     using namespace atools::geo;
 
-    bind(QStringLiteral(":previous_type"),
-         bgl::util::enumToStr(bgl::AirwayWaypoint::airwayWaypointTypeToStr, previousWaypoint.getType()));
+    bind(QStringLiteral(":previous_airway_type"), airwayType);
+    bind(QStringLiteral(":previous_type"), bgl::util::enumToStr(bgl::AirwayWaypoint::airwayWaypointTypeToStr, previousWaypoint.getType()));
     bind(QStringLiteral(":previous_ident"), previousWaypoint.getIdent());
     bind(QStringLiteral(":previous_region"), previousWaypoint.getRegion());
     bind(QStringLiteral(":previous_airport_ident"), previousWaypoint.getAirportIdent());
@@ -86,6 +86,7 @@ void AirwaySegmentWriter::writeObject(const AirwaySegment *type)
   }
   else
   {
+    bindNullString(QStringLiteral(":previous_airway_type"));
     bindNullString(QStringLiteral(":previous_type"));
     bindNullString(QStringLiteral(":previous_ident"));
     bindNullString(QStringLiteral(":previous_region"));

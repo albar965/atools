@@ -78,6 +78,7 @@ struct AirwaySegment
   AirwayPoint prev, next;
   int minAlt = 0, maxAlt = 0;
   SegmentDir dir = DIR_NONE;
+  AirwayType airwayType = NONE;
 
   /* reverse prev/next, direction and return a copy */
   AirwaySegment reversed() const
@@ -187,35 +188,32 @@ bool XpAirwayPostProcess::postProcessEarthAirway()
                                                                 {"airway_point_id", "next_airport_ident", "previous_airport_ident"}));
 
   QString currentAirway;
-  AirwayType currentAirwayType = NONE;
   QList<AirwaySegment> segments;
 
   // Read duplets from temp table
   while(airwayTempQuery.next())
   {
-    QString airway = airwayTempQuery.valueStr(QStringLiteral("name"));
-    AirwayType airwayType = static_cast<AirwayType>(airwayTempQuery.valueInt(QStringLiteral("type")));
+    const QString airway = airwayTempQuery.valueStr(QStringLiteral("name"));
 
     if(currentAirway.isEmpty())
     {
       // First iteration
       currentAirway = airway;
-      currentAirwayType = airwayType;
     }
 
     // Test if airway has changed ======================================
     if(currentAirway != airway && !segments.isEmpty())
     {
       // Airway name or type has changed - order and write all its segments
-      writeSegments(segments, insertTmpAirwayPoint, currentAirway, currentAirwayType);
+      writeSegments(segments, insertTmpAirwayPoint, currentAirway);
 
       segments.clear();
       currentAirway = airway;
-      currentAirwayType = airwayType;
     }
 
     // Add a segment from the database
     AirwaySegment segment;
+    segment.airwayType = static_cast<AirwayType>(airwayTempQuery.valueInt(QStringLiteral("type")));
     segment.minAlt = airwayTempQuery.valueInt(QStringLiteral("minimum_altitude"));
     segment.maxAlt = airwayTempQuery.valueInt(QStringLiteral("maximum_altitude"));
     segment.next.ident = airwayTempQuery.valueStr(QStringLiteral("next_ident"));
@@ -231,13 +229,12 @@ bool XpAirwayPostProcess::postProcessEarthAirway()
 
   // Write the last airway
   if(!segments.isEmpty())
-    writeSegments(segments, insertTmpAirwayPoint, currentAirway, currentAirwayType);
+    writeSegments(segments, insertTmpAirwayPoint, currentAirway);
 
   return false;
 }
 
-void XpAirwayPostProcess::writeSegments(QList<AirwaySegment>& segments, SqlQuery& insertTmpAirwayPoint, const QString& name,
-                                        AirwayType type)
+void XpAirwayPostProcess::writeSegments(QList<AirwaySegment>& segments, SqlQuery& insertTmpAirwayPointQuery, const QString& name)
 {
   // W66: NUKTI/ZW > GOVSA/ZL > JNQ/ZL > GOBIN/ZL > ATBUG/ZL > DKO/ZB
   // if(name != "W66")
@@ -326,9 +323,9 @@ void XpAirwayPostProcess::writeSegments(QList<AirwaySegment>& segments, SqlQuery
     for(int i = 0; i < sortedSegments.size(); i++)
     {
       // use value method to get default constructed objects if index is invalid
-      AirwaySegment prev12 = sortedSegments.value(i - 1); // 1 -> 2
-      AirwaySegment mid23 = sortedSegments.value(i); // 2 -> 3
-      AirwaySegment next34 = sortedSegments.value(i + 1); // 3 -> 4
+      AirwaySegment prev12Seg = sortedSegments.value(i - 1); // 1 -> 2
+      AirwaySegment mid23Seg = sortedSegments.value(i); // 2 -> 3
+      AirwaySegment next34Seg = sortedSegments.value(i + 1); // 3 -> 4
 
       // Write in order 1 -> 2 -> 3
 #ifdef DEBUG_INFORMATION_LOAD_XP_AIRWAYS
@@ -342,13 +339,13 @@ void XpAirwayPostProcess::writeSegments(QList<AirwaySegment>& segments, SqlQuery
       qDebug() << Q_FUNC_INFO << name << mid23 << next34;
 #endif
 
-      writeSegment(insertTmpAirwayPoint, name, type, mid23, next34);
+      writeSegment(insertTmpAirwayPointQuery, name, mid23Seg, next34Seg);
     }
   }
 }
 
-void XpAirwayPostProcess::writeSegment(SqlQuery& insertTmpAirwayPoint, const QString& name, AirwayType type,
-                                       const AirwaySegment& prevSeg, const AirwaySegment& nextSeg)
+void XpAirwayPostProcess::writeSegment(SqlQuery& insertTmpAirwayPoint, const QString& name, const AirwaySegment& prevSeg,
+                                       const AirwaySegment& nextSeg)
 {
   insertTmpAirwayPoint.clearBoundValues();
 
@@ -359,13 +356,13 @@ void XpAirwayPostProcess::writeSegment(SqlQuery& insertTmpAirwayPoint, const QSt
     qWarning() << Q_FUNC_INFO << "Airway" << name << "Empty prev and next ident";
 
   insertTmpAirwayPoint.bindValue(QStringLiteral(":name"), name);
-  insertTmpAirwayPoint.bindValue(QStringLiteral(":type"), convertAirwayType(type));
   insertTmpAirwayPoint.bindValue(QStringLiteral(":mid_type"), convertType(prevSeg.next.type));
   insertTmpAirwayPoint.bindValue(QStringLiteral(":mid_ident"), prevSeg.next.ident);
   insertTmpAirwayPoint.bindValue(QStringLiteral(":mid_region"), prevSeg.next.region);
 
   if(!prevSeg.prev.ident.isEmpty())
   {
+    insertTmpAirwayPoint.bindValue(QStringLiteral(":previous_airway_type"), convertAirwayType(prevSeg.airwayType));
     insertTmpAirwayPoint.bindValue(QStringLiteral(":previous_type"), convertType(prevSeg.prev.type));
     insertTmpAirwayPoint.bindValue(QStringLiteral(":previous_ident"), prevSeg.prev.ident);
     insertTmpAirwayPoint.bindValue(QStringLiteral(":previous_region"), prevSeg.prev.region);
@@ -376,6 +373,7 @@ void XpAirwayPostProcess::writeSegment(SqlQuery& insertTmpAirwayPoint, const QSt
 
   if(!nextSeg.next.ident.isEmpty())
   {
+    insertTmpAirwayPoint.bindValue(QStringLiteral(":next_airway_type"), convertAirwayType(nextSeg.airwayType));
     insertTmpAirwayPoint.bindValue(QStringLiteral(":next_type"), convertType(nextSeg.next.type));
     insertTmpAirwayPoint.bindValue(QStringLiteral(":next_ident"), nextSeg.next.ident);
     insertTmpAirwayPoint.bindValue(QStringLiteral(":next_region"), nextSeg.next.region);

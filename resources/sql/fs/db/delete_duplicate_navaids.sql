@@ -79,8 +79,8 @@ delete from tmp_airway_point
 where airway_point_id not in (
   select max(airway_point_id)
   from tmp_airway_point
-  group by name, type, mid_type, mid_ident, mid_region,
-      next_type, next_ident, next_region, previous_type, previous_ident, previous_region
+  group by name, mid_type, mid_ident, mid_region,
+      next_airway_type, next_type, next_ident, next_region, previous_airway_type, previous_type, previous_ident, previous_region
 );
 
 
