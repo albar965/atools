@@ -50,8 +50,8 @@ static const QStringList CONTAINS_MIL({
         "BASE AEREA", // it-IT.locPak:
         // "BASE AEREAS", // it-IT.locPak:
         "BAZA LOTNICZA", // pl-PL.locPak:
-        "FORÇA AÉREA"
-        "MILITAR"
+        "FORÇA AÉREA",
+        "MILITAR",
         "MILITAIRE",
         "MILITÆRE",
         "BASE AÉRIENNE",
@@ -129,7 +129,7 @@ const static QSet<QString> FORCE_UPPER_NAV_STRING_WORDS({
         "MATZ", "MOA", "RMZ", "TIZ", "TMA", "TMZ", "TRA", "TRSA", "TWEB", "ARSA", "FBZ", "PJE", "UAF",
         "AAS", "CARS", "FIS", "AFIS", "ATF", "VDF", "PCL", "RCO", "RCAG",
         "NOTAM", "CERAP", "ARTCC",
-        "TCA", "MCTR", "VFR", "IFR", "DFS", "TNA", "CAE", "LANTA", "TSRA" "OCA",
+        "TCA", "MCTR", "VFR", "IFR", "DFS", "TNA", "CAE", "LANTA", "TSRA", "OCA",
         "TMAD", "CON", "ATS", "MTMA",
         "TRSA", "SFB", "AAF", "DC", "CGAS", "RT", "ASPC", "UAC", "LTA",
         "I", "II", "III", "IV", "V", "VI", "NM"});
@@ -687,12 +687,12 @@ QString createSpeedAndAltitude(float speedKts, float altFeet, bool metricSpeed, 
   if(metricAlt)
   {
     // Meter ===========================
-    if(altFeet < atools::geo::feetToMeter(18000.f))
+    if(altFeet < 18000.f) // Same limit as for feet below
       // M: Altitude in tens of meter in four digits.
       str.append(QStringLiteral("M%2").arg(atools::geo::feetToMeter(altFeet) / 10.f, 4, 'f', 0, QChar('0')));
     else
-      // S: Metric flight level in three digits of tens of meters.
-      str.append(QStringLiteral("S%2").arg(atools::geo::feetToMeter(altFeet) / 10.f, 3, 'f', 0, QChar('0')));
+      // S: Metric flight level in four digits of tens of meters.
+      str.append(QStringLiteral("S%2").arg(atools::geo::feetToMeter(altFeet) / 10.f, 4, 'f', 0, QChar('0')));
   }
   else
   {
@@ -777,6 +777,9 @@ inline QString runwayNameJoin(int number, const QString& designator)
 /* Gives all variants of the runway (+1 and -1) plus the original one as the first in the list */
 const QStringList runwayNameVariants(QString name)
 {
+  // Original name including prefix and suffix is always first
+  QStringList retval({name});
+
   QString prefix;
   if(name.startsWith(QStringLiteral("RW")))
   {
@@ -791,10 +794,11 @@ const QStringList runwayNameVariants(QString name)
     name.chop(1);
   }
 
-  QStringList retval({name});
   QString designator;
-  int number;
-  runwayNameSplitNum(name, &number, &designator);
+  int number = 0;
+  if(!runwayNameSplitNum(name, &number, &designator))
+    // Not a number - no variants
+    return retval;
 
   // Try next higher runway number
   retval.append(prefix % runwayNameJoin(number < 36 ? number + 1 : 1, designator) % suffix);
@@ -1035,8 +1039,8 @@ void sidStarMultiRunways(const QStringList& runwayNames, const QString& arincNam
   }
   else if(hasSidStarParallelRunways(arincName))
   {
-    // Check which runways are assigned from values like "RW12B"
-    QString runwayName = arincName.mid(2, 2);
+    // Check which runways are assigned from values like "RW12B" or "12B"
+    QString runwayName = arincName.startsWith(QStringLiteral("RW")) ? arincName.mid(2, 2) : arincName.left(2);
     if(runwayContains(runwayNames, runwayName % QStringLiteral("L"), false /* fuzzy */))
     {
       if(sidStarDispNames != nullptr)

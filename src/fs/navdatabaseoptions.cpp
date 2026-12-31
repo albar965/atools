@@ -96,7 +96,7 @@ bool NavDatabaseOptions::isIncludedGui(const QFileInfo& filepath) const
 
 bool NavDatabaseOptions::isAddonGui(const QFileInfo& filepath) const
 {
-  return includedGui(filepath, dirAddonExcludesGui, fileAddonExcludesGui);
+  return includedGui(filepath, fileAddonExcludesGui, dirAddonExcludesGui);
 }
 
 bool NavDatabaseOptions::includedGui(const QFileInfo& path, const QList<QRegularExpression>& fileExclude,
@@ -284,7 +284,7 @@ void NavDatabaseOptions::loadFromSettings(QSettings& settings)
   {
     // Addd keys without prefix or keys with matching prefix
     if(!key.contains('.') || key.section('.', 0, 0) == simStr)
-      basicValidationTables.insert(key.section('.', 1, 1), settings.value(key).toInt());
+      basicValidationTables.insert(key.contains('.') ? key.section('.', 1, 1) : key, settings.value(key).toInt());
   }
 
   settings.endGroup();

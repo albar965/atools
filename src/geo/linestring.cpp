@@ -41,9 +41,8 @@ LineString::LineString(const std::initializer_list<float>& coordinatePairs)
 
 LineString::LineString(const Pos& origin, float radiusMeter, int numSegments)
 {
-  int increment = 360 / numSegments;
-  for(int j = 0; j < 360; j += increment)
-    append(origin.endpoint(radiusMeter, j));
+  for(int j = 0; j < numSegments; j++)
+    append(origin.endpoint(radiusMeter, 360.f * j / numSegments));
 }
 
 LineString::LineString(const Pos& origin, const Pos& start, const Pos& end, bool clockwise, int numSegments)

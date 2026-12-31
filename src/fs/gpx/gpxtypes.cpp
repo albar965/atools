@@ -33,7 +33,7 @@ const geo::Rect GpxData::getTrailRect(int numPoints) const
     {
       rect.extend(points.at(j).getPos());
 
-      if(++numPts > numPoints)
+      if(++numPts >= numPoints)
         return rect;
     }
   }

@@ -160,6 +160,9 @@ void AbstractIniReader::read(const QString& iniFilename)
 
       handleComment();
 
+      // Remove spaces before comment
+      currentLine = currentLine.trimmed();
+
       if(currentLine.isEmpty())
         continue;
 

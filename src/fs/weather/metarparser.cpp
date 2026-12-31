@@ -1058,7 +1058,7 @@ bool MetarParser::scanWind()
     return false;
 
   int i;
-  if(!strncmp(_m, "//", 2))
+  if(!strncmp(m, "//", 2))
     m += 2, i = -1;
   else if(!scanNumber(&m, &i, 2, 3))
     return false;

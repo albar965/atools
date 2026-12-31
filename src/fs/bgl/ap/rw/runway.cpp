@@ -258,14 +258,14 @@ Runway::~Runway()
 }
 
 // Read runway length after record fields id and size
-int Runway::readRunwayExtLength(bool msfs)
+float Runway::readRunwayExtLength(bool msfs)
 {
   bs->readShort(); // surface (same as runway)
 
   if(msfs)
     bs->skip(16); // Material UUID in MSFS - use same as runway
 
-  int len = static_cast<int>(bs->readFloat());
+  float len = bs->readFloat();
 
   bs->readFloat(); // width (same as runway)
   return len;

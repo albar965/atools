@@ -321,13 +321,13 @@ double atDouble(const QStringList& columns, int index, bool error);
 template<typename TYPE>
 inline TYPE *atPtrOrNull(QList<TYPE>& list, int index)
 {
-  return inRange(list, index) ? nullptr : &list[index];
+  return inRange(list, index) ? &list[index] : nullptr;
 }
 
 template<typename TYPE>
 inline const TYPE *constAtPtrOrNull(const QList<TYPE>& list, int index)
 {
-  return inRange(list, index) ? nullptr : list.at(index);
+  return inRange(list, index) ? &list.at(index) : nullptr;
 }
 
 template<typename TYPE>

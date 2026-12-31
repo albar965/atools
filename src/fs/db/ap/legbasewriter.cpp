@@ -68,7 +68,7 @@ void LegBaseWriter::writeObject(const ApproachLeg *type)
   }
   else
   {
-    bind(QStringLiteral(":distance"), roundToInt(atools::geo::meterToNm(type->getDistOrTime())));
+    bind(QStringLiteral(":distance"), atools::geo::meterToNm(type->getDistOrTime()));
     bindNullFloat(QStringLiteral(":time"));
   }
 

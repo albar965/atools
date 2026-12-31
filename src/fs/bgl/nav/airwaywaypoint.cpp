@@ -60,7 +60,7 @@ AirwayWaypoint::AirwayWaypoint(const NavDatabaseOptions *options, atools::io::Bi
 
     unsigned int nextIdFlags = stream->readUInt();
     region = converter::intToIcao(nextIdFlags & 0x7ff, true);
-    airportIdent = converter::intToIcao((nextIdFlags >> 11) & 0xfffff, true);
+    airportIdent = converter::intToIcao((nextIdFlags >> 11) & 0x1fffff, true);
 
     minimumAltitude = stream->readFloat();
   }

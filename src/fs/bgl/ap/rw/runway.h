@@ -227,7 +227,7 @@ public:
 private:
   friend QDebug operator<<(QDebug out, const atools::fs::bgl::Runway& record);
 
-  int readRunwayExtLength(bool msfs);
+  float readRunwayExtLength(bool msfs);
 
   atools::fs::bgl::Surface surface;
 

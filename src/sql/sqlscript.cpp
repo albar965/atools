@@ -136,7 +136,7 @@ void SqlScript::parseSqlScript(QTextStream& script, QList<ScriptCmd>& statements
 
     line = script.readLine();
 
-    if(currentStatement.size() > 1)
+    if(currentStatement.size() > 1 && !isSingleString && !isDoubleString)
       // Already appending to a statement -
       // so substitute the line end with a space
       currentStatement += " ";
@@ -235,6 +235,10 @@ void SqlScript::parseSqlScript(QTextStream& script, QList<ScriptCmd>& statements
       currentStatement.append('\n');
     currentLine++;
   }
+
+  // Last statement without ";"
+  if(!currentStatement.trimmed().isEmpty())
+    statements.append(ScriptCmd({currentStatement, currentLine}));
 }
 
 } // namespace sql

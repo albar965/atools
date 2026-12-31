@@ -169,7 +169,7 @@ Boundary::Boundary(const NavDatabaseOptions *options, BinaryStream *stream)
 
   minPosition = BglPosition(stream, true, 1000.f);
   maxPosition = BglPosition(stream, true, 1000.f);
-  atools::io::Encoding encoding = options->getSimulatorType() == atools::fs::FsPaths::MSFS || id != rec::BOUNDARY_MSFS2024 ?
+  atools::io::Encoding encoding = options->getSimulatorType() == atools::fs::FsPaths::MSFS || id == rec::BOUNDARY_MSFS2024 ?
                                   atools::io::UTF8 : atools::io::LATIN1;
 
   if(id == rec::BOUNDARY_MSFS2024)
@@ -195,7 +195,7 @@ Boundary::Boundary(const NavDatabaseOptions *options, BinaryStream *stream)
         break;
 
       case rec::BOUNDARY_NAME:
-        name = stream->readString(r.getSize() - Record::SIZE, atools::io::LATIN1);
+        name = stream->readString(r.getSize() - Record::SIZE, encoding);
         break;
 
       case rec::BOUNDARY_LINES:

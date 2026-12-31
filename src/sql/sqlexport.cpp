@@ -38,14 +38,9 @@ QString SqlExport::getResultSetHeader(const QStringList& strings) const
   QString retval;
   for(int i = 0; i < strings.count(); i++)
   {
-    QString type = strings.at(i);
     if(i > 0)
-    {
       retval += separator;
-      retval += buildString(type);
-    }
-    else
-      retval += type;
+    retval += buildString(strings.at(i));
   }
   retval += printEndl();
   return retval;

@@ -105,7 +105,7 @@ void SceneryCfg::onKeyValue(const QString& section, const QString& sectionSuffix
   if(section == "general")
   {
     if(key == "title")
-      title = key;
+      title = value;
     else if(key == "description")
       description = value;
     else if(key == "clean_on_exit")

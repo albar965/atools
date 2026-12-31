@@ -84,6 +84,17 @@ void IlsWriter::writeObject(const Ils *type)
     bind(QStringLiteral(":end2_lonx"), p2.getLonX());
     bind(QStringLiteral(":end2_laty"), p2.getLatY());
   }
+  else
+  {
+    // Remove values from previous ILS
+    bindNullFloat(QStringLiteral(":end1_lonx"));
+    bindNullFloat(QStringLiteral(":end1_laty"));
+    bindNullFloat(QStringLiteral(":end_mid_lonx"));
+    bindNullFloat(QStringLiteral(":end_mid_laty"));
+    bindNullFloat(QStringLiteral(":end2_lonx"));
+    bindNullFloat(QStringLiteral(":end2_laty"));
+    bindNullString(QStringLiteral(":loc_runway_name"));
+  }
 
   bind(QStringLiteral(":lonx"), pos.getLonX());
   bind(QStringLiteral(":laty"), pos.getLatY());
@@ -162,9 +173,8 @@ void IlsWriter::writeObject(const Ils *type)
 
     bind(QStringLiteral(":loc_heading"), headingTrue);
     bind(QStringLiteral(":loc_width"), loc->getWidth());
-  }
-  else
     isComplete = true;
+  }
 
   if(getOptions().isIncomplete() || isComplete)
     executeStatement();

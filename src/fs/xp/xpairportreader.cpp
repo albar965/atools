@@ -832,7 +832,7 @@ void XpAirportReader::writeStartupLocationMetadata(const QStringList& line,
 
   if(line.size() > sm::AIRLINE)
     // Not in 850
-    insertParkingQuery->bindValue(":airline_codes", line.value(sm::AIRLINE).toUpper());
+    insertParkingQuery->bindValue(":airline_codes", line.mid(sm::AIRLINE).join(",").toUpper()); // Remaining columns are codes
 
   QString sizeType("S");
   float radiusFeet = 10.f;
@@ -876,8 +876,11 @@ void XpAirportReader::writeStartupLocationMetadata(const QStringList& line,
   if(!isFuel)
   {
     QString type = insertParkingQuery->boundValue(":type", true /* ignore invalid */).toString();
-    if(type == "G" || type == "RGA")
+    if(type == "G")
       insertParkingQuery->bindValue(":type", type + sizeType);
+    else if(type == "RGA")
+      // Largest is "L" for ramps and "H" for gates
+      insertParkingQuery->bindValue(":type", type + (sizeType == "H" ? QStringLiteral("L") : sizeType));
   }
 
   // TYPES
@@ -911,25 +914,23 @@ void XpAirportReader::finishStartupLocation()
     {
       numParkingGate++;
 
-      if(largestParkingGate.isEmpty() || compareGate(largestParkingGate, type) > 0)
+      if(largestParkingGate.isEmpty() || compareGate(largestParkingGate, type) < 0)
         largestParkingGate = type;
     }
 
     if(type.startsWith("RGA"))
     {
       numParkingGaRamp++;
-      if(largestParkingRamp.isEmpty() || compareRamp(largestParkingRamp, type) > 0)
+      if(largestParkingRamp.isEmpty() || compareRamp(largestParkingRamp, type) < 0)
         largestParkingRamp = type;
     }
 
     if(type.startsWith("RC"))
       numParkingCargo++;
 
-    if(type.startsWith("RMC"))
-    {
+    if(type.startsWith("RM"))
+      // X-Plane has only one military type
       numParkingMilCombat++;
-      numParkingMilCargo++;
-    }
 
     insertAirportQuery->bindValue(":largest_parking_ramp", largestParkingRamp);
     insertAirportQuery->bindValue(":largest_parking_gate", largestParkingGate);
@@ -1205,7 +1206,7 @@ void XpAirportReader::writeHelipad(const QStringList& line, const atools::fs::xp
   insertHelipadQuery->bindValue(QStringLiteral(":helipad_id"), ++curHelipadId);
   insertHelipadQuery->bindValue(QStringLiteral(":airport_id"), curAirportId);
   insertHelipadQuery->bindValue(QStringLiteral(":start_id"), curStartId);
-  insertHelipadQuery->bindValue(QStringLiteral(":surface"), surfaceToDb(static_cast<Surface>(at(line, rw::SURFACE).toInt()), &context));
+  insertHelipadQuery->bindValue(QStringLiteral(":surface"), surfaceToDb(static_cast<Surface>(at(line, hp::SURFACE).toInt()), &context));
 
   insertHelipadQuery->bindValue(QStringLiteral(":length"), meterToFeet(at(line, hp::LENGTH).toFloat()));
   insertHelipadQuery->bindValue(QStringLiteral(":width"), meterToFeet(at(line, hp::WIDTH).toFloat()));
@@ -1310,7 +1311,7 @@ void XpAirportReader::bindRunway(const QStringList& line, AirportRowCode rowCode
     insertRunwayQuery->bindNullFloat(QStringLiteral(":smoothness"));
 
   // Add shoulder surface (X-Plane only)
-  int shoulder = at(line, rw::SHOULDER_SURFACE).toInt();
+  int shoulder = rowCode == LAND_RUNWAY ? at(line, rw::SHOULDER_SURFACE).toInt() : 0; // Not available for water runways
   if(shoulder == 1)
     insertRunwayQuery->bindValue(QStringLiteral(":shoulder"), surfaceToDb(ASPHALT, &context));
   else if(shoulder == 2)

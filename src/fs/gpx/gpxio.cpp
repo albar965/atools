@@ -68,6 +68,10 @@ void GpxIO::readPosGpx(atools::geo::PosD& pos, QString& name, atools::util::XmlS
     pos.setLonX(lon);
     pos.setLatY(lat);
 
+    // Clear optional values from last point
+    pos.setAltitude(0.);
+    name.clear();
+
     if(!pos.isValid())
     {
       qWarning() << Q_FUNC_INFO << "Invalid position in GPX. Ordinates out of range" << pos.asPos().toString();

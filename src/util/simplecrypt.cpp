@@ -113,7 +113,7 @@ QByteArray SimpleCrypt::encryptToByteArray(QByteArray plaintext)
   {
     flags |= CryptoFlagChecksum;
     QDataStream s(&integrityProtection, QIODevice::WriteOnly);
-    s << qChecksum(ba.constData());
+    s << qChecksum(QByteArrayView(ba)); // Use whole array and not only until the first zero byte
   }
   else if(m_protectionMode == ProtectionHash)
   {
@@ -243,8 +243,9 @@ QByteArray SimpleCrypt::decryptToByteArray(QByteArray cypher)
       s >> storedChecksum;
     }
     ba = ba.mid(2);
-    quint16 checksum = qChecksum(ba.constData());
-    integrityOk = (checksum == storedChecksum);
+
+    // Second one accepts data which was encrypted using older versions
+    integrityOk = qChecksum(QByteArrayView(ba)) == storedChecksum || qChecksum(ba.constData()) == storedChecksum;
   }
   else if(flags.testFlag(CryptoFlagHash))
   {

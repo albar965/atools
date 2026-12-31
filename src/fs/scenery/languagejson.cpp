@@ -98,8 +98,10 @@ void LanguageJson::readFromDirToDb(sql::SqlDatabase& db, const QString& dirname,
   {
     readFromFile(file.filePath(), keyPrefixes);
     writeToDb(db);
+
+    // Avoid writing texts again for the next language
+    clear();
   }
-  clear();
 }
 
 /*

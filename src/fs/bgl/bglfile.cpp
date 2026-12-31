@@ -125,7 +125,7 @@ void BglFile::readBoundaryRecords(BinaryStream *bs)
 
       // Get the lowest offset from the special subsection offset list
       unsigned int minOffset = std::numeric_limits<unsigned int>::max();
-      while(bs->tellg() < section.getStartOffset() + section.getTotalSubsectionSize())
+      while(bs->tellg() < section.getFirstSubsectionOffset() + section.getTotalSubsectionSize())
       {
         unsigned int offset1 = bs->readUInt();
         bs->readUInt();
@@ -142,8 +142,11 @@ void BglFile::readBoundaryRecords(BinaryStream *bs)
       }
 
       // Read from the first offset to the end of the file
-      bs->seekg(minOffset);
-      handleBoundaries(bs);
+      if(minOffset < std::numeric_limits<unsigned int>::max())
+      {
+        bs->seekg(minOffset);
+        handleBoundaries(bs);
+      }
     }
   }
 }

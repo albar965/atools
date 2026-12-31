@@ -263,7 +263,7 @@ static quint32 permissionsToMode(QFile::Permissions perms)
   if(perms & (QFile::WriteOwner | QFile::WriteUser))
     mode |= UnixFileAttributes::WriteUser;
   if(perms & (QFile::ExeOwner | QFile::ExeUser))
-    mode |= UnixFileAttributes::WriteUser;
+    mode |= UnixFileAttributes::ExeUser;
   if(perms & QFile::ReadGroup)
     mode |= UnixFileAttributes::ReadGroup;
   if(perms & QFile::WriteGroup)
@@ -1022,7 +1022,10 @@ QByteArray ZipReader::fileData(const QString& fileName) const
   int i;
   for(i = 0; i < d->fileHeaders.size(); i++)
   {
-    if(QString::fromLocal8Bit(d->fileHeaders.at(i).file_name) == fileName)
+    // Decode as in fillFileInfo()
+    const FileHeader& fileHeader = d->fileHeaders.at(i);
+    const bool inUtf8 = (readUShort(fileHeader.h.general_purpose_bits) & Utf8Names) != 0;
+    if((inUtf8 ? QString::fromUtf8(fileHeader.file_name) : QString::fromLocal8Bit(fileHeader.file_name)) == fileName)
       break;
   }
   if(i == d->fileHeaders.size())

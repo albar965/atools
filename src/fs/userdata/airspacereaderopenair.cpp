@@ -38,7 +38,7 @@ namespace fs {
 namespace userdata {
 
 // Extract values from AH and AL values
-static QRegularExpression MATCH_ALT("^(FL)?\\s*([0-9]+)\\s*(FL|FT|M[ $])?\\s*(AMSL|MSL|AGL|GND|AAGL|ASFC)?");
+static QRegularExpression MATCH_ALT("^(FL)?\\s*([0-9]+)\\s*(FL|FT|M(?=\\s|$))?\\s*(AMSL|MSL|AGL|GND|AAGL|ASFC)?");
 
 AirspaceReaderOpenAir::AirspaceReaderOpenAir(atools::sql::SqlDatabase *sqlDb)
   : AirspaceReaderBase(sqlDb)
@@ -62,7 +62,7 @@ bool AirspaceReaderOpenAir::readFile(const QString& filenameParam)
   {
     QTextStream stream(&file);
 
-    int lineNum = 0;
+    int lineNum = 1;
     while(!stream.atEnd())
     {
       QString line = stream.readLine().trimmed();
@@ -74,7 +74,11 @@ bool AirspaceReaderOpenAir::readFile(const QString& filenameParam)
         if(idx != -1)
           line = line.left(line.indexOf("*"));
       }
-      readLine(line.simplified().split(" "), fileId, filename, lineNum);
+
+      // Empty lines and comments do not finish an airspace
+      line = line.simplified();
+      if(!line.isEmpty())
+        readLine(line.split(" "), fileId, filename, lineNum);
       lineNum++;
     }
     finish();
@@ -391,7 +395,9 @@ void AirspaceReaderOpenAir::bindAltitude(const QStringList& line, bool isMax)
 
 void AirspaceReaderOpenAir::finish()
 {
-  writeBoundary();
+  // Write last one if not already done
+  if(writingCoordinates)
+    writeBoundary();
 }
 
 void AirspaceReaderOpenAir::reset()

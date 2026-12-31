@@ -47,12 +47,13 @@ where
 w1.ndb_id < w2.ndb_id and
 (abs(w1.lonx - w2.lonx) + abs(w1.laty - w2.laty)) < 0.1);
 
--- Delete duplicate VORs
+-- Delete duplicate VORs but keep pairs of VOR and TACAN which are merged to VORTAC later
 delete from vor where vor_id in (
 select distinct w1.vor_id
 from vor w1
 join vor w2 on w1.ident = w2.ident and w1.region = w2.region
 where
+(w1.type = 'TC') = (w2.type = 'TC') and
 w1.vor_id < w2.vor_id and
 (abs(w1.lonx - w2.lonx) + abs(w1.laty - w2.laty)) < 0.1);
 
