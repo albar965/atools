@@ -148,6 +148,21 @@ QString Flightplan::getDescr() const
          arg(departureIdent, destinationIdent, QCoreApplication::applicationName(), QCoreApplication::applicationVersion());
 }
 
+/* Replace all variables in pattern without removing invalid characters */
+static QString filenameFromPattern(QString pattern, const QString& type, const QString& departureName, const QString& departureIdent,
+                                   const QString& destName, const QString& destIdent, const QString& aircraftType,
+                                   const QString& suffix, int altitudeLocal)
+{
+  return pattern.
+         replace(pattern::PLANTYPE, type.trimmed()).
+         replace(pattern::DEPARTNAME, departureName.simplified().mid(0, 30)).
+         replace(pattern::DEPARTIDENT, departureIdent.simplified()).
+         replace(pattern::DESTNAME, destName.simplified().mid(0, 30)).
+         replace(pattern::DESTIDENT, destIdent.simplified()).
+         replace(pattern::AIRCRAFTTYPE, aircraftType.simplified()).
+         replace(pattern::CRUISEALT, altitudeLocal > 0 ? QString::number(altitudeLocal) : QString()) + suffix;
+}
+
 QString Flightplan::getFilenamePatternExample(const QString& pattern, const QString& suffix, bool html, QString *errorMessage)
 {
   if(!pattern.isEmpty())
@@ -167,10 +182,8 @@ QString Flightplan::getFilenamePatternExample(const QString& pattern, const QStr
     }
 
     // Build an example filename
-    QString example = atools::fs::pln::Flightplan::getFilenamePattern(pattern, QStringLiteral("IFR"),
-                                                                      QStringLiteral("Frankfurt am Main"), QStringLiteral("EDDF"),
-                                                                      QStringLiteral("Fiumicino"), QStringLiteral("LIRF"),
-                                                                      QStringLiteral("BE58"), QString(), 30000);
+    QString example = filenameFromPattern(pattern, QStringLiteral("IFR"), QStringLiteral("Frankfurt am Main"), QStringLiteral("EDDF"),
+                                          QStringLiteral("Fiumicino"), QStringLiteral("LIRF"), QStringLiteral("BE58"), QString(), 30000);
 
     // Clean name from invalid characters
     QString cleanExample = atools::cleanFilename(example, atools::MAX_FILENAME_CHARS);
@@ -261,23 +274,15 @@ QString Flightplan::getFilenamePattern(const QString& pattern, const QString& su
 
   // Convert feet to metric altitude if needed
   int cruiseLocal = atools::roundToInt(metric ? atools::geo::feetToMeter(cruiseAltitudeFt) : cruiseAltitudeFt);
-  return getFilenamePattern(pattern, type, departName, departIdent, destName, destIdent, suffix, aircraftType, cruiseLocal);
+  return getFilenamePattern(pattern, type, departName, departIdent, destName, destIdent, aircraftType, suffix, cruiseLocal);
 }
 
 QString Flightplan::getFilenamePattern(QString pattern, const QString& type, const QString& departureName,
                                        const QString& departureIdent, const QString& destName, const QString& destIdent,
                                        const QString& aircraftType, const QString& suffix, int altitudeLocal)
 {
-  QString name = pattern.
-                 replace(pattern::PLANTYPE, type.trimmed()).
-                 replace(pattern::DEPARTNAME, departureName.simplified().mid(0, 30)).
-                 replace(pattern::DEPARTIDENT, departureIdent.simplified()).
-                 replace(pattern::DESTNAME, destName.simplified().mid(0, 30)).
-                 replace(pattern::DESTIDENT, destIdent.simplified()).
-                 replace(pattern::AIRCRAFTTYPE, aircraftType.simplified()).
-                 replace(pattern::CRUISEALT, altitudeLocal > 0 ? QString::number(altitudeLocal) : QString()) + suffix;
-
-  return atools::cleanFilename(name, 1000);
+  return atools::cleanFilename(filenameFromPattern(pattern, type, departureName, departureIdent, destName, destIdent, aircraftType, suffix,
+                                                   altitudeLocal), 1000);
 }
 
 void Flightplan::adjustDepartureAndDestination(bool force)

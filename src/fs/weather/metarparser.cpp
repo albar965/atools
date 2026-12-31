@@ -551,8 +551,15 @@ QString MetarParser::buildMetarString(const QStringList& remarks) const
 
   // Wind ====================================
   if(_wind_dir != -1 && _wind_speed > 0.f && _wind_speed < INVALID_METAR_VALUE)
-    metarStr.append(QStringLiteral("%1%2KT").arg(_wind_dir, 3, 10, QChar('0')).
-                    arg(atools::geo::meterPerSecToKnots(_wind_speed), 2, 'f', 0, QChar('0')));
+  {
+    // Add gusts only if stronger than the wind
+    QString gust;
+    if(_gust_speed < INVALID_METAR_VALUE && _gust_speed > _wind_speed)
+      gust = QStringLiteral("G%1").arg(atools::geo::meterPerSecToKnots(_gust_speed), 2, 'f', 0, QChar('0'));
+
+    metarStr.append(QStringLiteral("%1%2%3KT").arg(_wind_dir, 3, 10, QChar('0')).
+                    arg(atools::geo::meterPerSecToKnots(_wind_speed), 2, 'f', 0, QChar('0')).arg(gust));
+  }
   else if(!(_wind_speed < INVALID_METAR_VALUE))
     metarStr.append(QStringLiteral("/////KT")); // Unknown is not calm
   else
@@ -1381,7 +1388,7 @@ bool MetarParser::scanWeather()
     weather += a->text.toStdString() + " ";
     if(a->id == "RA")
       _rain = w.intensity;
-    else if(a->id == "HA")
+    else if(a->id == "GR")
       _hail = w.intensity;
     else if(a->id == "SN")
       _snow = w.intensity;

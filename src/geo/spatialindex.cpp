@@ -19,6 +19,8 @@
 #include "geo/nanoflann.h"
 #include "geo/pos.h"
 
+#include <cmath>
+
 using namespace std;
 using namespace nanoflann;
 using atools::geo::Pos;
@@ -94,7 +96,7 @@ struct DataSource
 
   int pointsSize = 0;
   Point3D *points = nullptr; // Must be initialized before the index
-  KDTreeSingleIndexAdaptor<L1_Adaptor<float, DataSource>, DataSource, DIMENSIONS, int> index;
+  KDTreeSingleIndexAdaptor<L2_Simple_Adaptor<float, DataSource>, DataSource, DIMENSIONS, int> index;
 };
 
 /* Methods *************************************************************************************/
@@ -134,7 +136,7 @@ class RadiusResults
 {
 public:
   RadiusResults(QList<IndexEntry>& resultParam, float radiusMaxParam, const RadiusCallbackType& radiusCallback)
-    : radiusMax(radiusMaxParam), result(resultParam), callback(radiusCallback)
+    : radiusMaxSquared(radiusMaxParam * radiusMaxParam), result(resultParam), callback(radiusCallback)
   {
   }
 
@@ -149,14 +151,18 @@ public:
   }
 
   /**
-   * Called during search to add an element matching the criteria.
+   * Called during search to add an element matching the criteria. Distance is squared.
    * @return true if the search should be continued, false if the results are
    * sufficient
    */
-  bool addPoint(float dist, int index)
+  bool addPoint(float distSquared, int index)
   {
-    if(dist < radiusMax && (!callback || callback(dist, index)))
-      result.push_back({index, dist});
+    if(distSquared < radiusMaxSquared)
+    {
+      const float dist = std::sqrt(distSquared);
+      if(!callback || callback(dist, index))
+        result.push_back({index, dist});
+    }
 
     // keep adding points
     return true;
@@ -164,11 +170,11 @@ public:
 
   float worstDist() const
   {
-    return radiusMax;
+    return radiusMaxSquared;
   }
 
 private:
-  float radiusMax;
+  float radiusMaxSquared;
   QList<IndexEntry>& result;
   RadiusCallbackType callback;
 };

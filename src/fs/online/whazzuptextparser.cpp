@@ -274,9 +274,11 @@ bool WhazzupTextParser::readInternalJson(const QString& file, const QDateTime& l
   readPilotsJson(pilotsArr);
 
   // Controllers/atcs and observers =================================
-  QJsonArray controllersArr = format == VATSIM_JSON3 ? obj.value(QStringLiteral("controllers")).toArray() :
-                              obj.value(QStringLiteral("clients")).toObject().value(QStringLiteral("atcs")).toArray();
-  if(!controllersArr.isEmpty())
+  const QJsonValue controllersVal = clients.value(format == VATSIM_JSON3 ? QStringLiteral("controllers") : QStringLiteral("atcs"));
+  QJsonArray controllersArr = controllersVal.toArray();
+
+  // List can be empty if nobody is online
+  if(controllersVal.isArray())
     db->exec(QStringLiteral("delete from atc"));
   readControllersJson(controllersArr, false /* observer */);
 
@@ -520,7 +522,7 @@ void WhazzupTextParser::readControllersJson(const QJsonArray& controllersArr, bo
       // "timestamp": "2021-06-20T21:08:59.133Z"
       // }
       // },
-      columns[c::CID] = atcObj.value(QStringLiteral("id")).toVariant().toString();
+      columns[c::CID] = atcObj.value(QStringLiteral("userId")).toVariant().toString();
       columns[c::REALNAME] = atcObj.value(QStringLiteral("name")).toVariant().toString();
       columns[c::SERVER] = atcObj.value(QStringLiteral("serverId")).toVariant().toString();
       columns[i::SOFTWARE_NAME] = atcObj.value(QStringLiteral("softwareTypeId")).toVariant().toString();
@@ -843,17 +845,17 @@ void WhazzupTextParser::assignFlightplan(QStringList& columns, const QJsonObject
     {
       // All values are given in seconds
       // Split time into hours and minutes as in delimited format
-      int departureTime = flightplanObj.value(QStringLiteral("departureTime")).toVariant().toInt();
-      int depTimeH = departureTime / 3600;
-      int depTimeM = (departureTime / 60) - (depTimeH * 60);
-      columns[c::PLANNED_DEPTIME] =
-        QStringLiteral("%1%2").arg(depTimeH, 2, 10, QChar('0')).arg(depTimeM, 2, 10, QChar('0'));
+      // Leave empty if there is no flight plan or no time
+      const auto timeFromSeconds = [&flightplanObj](const QString& name) -> QString {
+                                     const QJsonValue value = flightplanObj.value(name);
+                                     if(value.isUndefined() || value.isNull())
+                                       return QString();
 
-      int actualDepartureTime = flightplanObj.value(QStringLiteral("actualDepartureTime")).toVariant().toInt();
-      int actDepTimeH = actualDepartureTime / 3600;
-      int actDepTimeM = (actualDepartureTime / 60) - (actDepTimeH * 60);
-      columns[c::PLANNED_ACTDEPTIME] =
-        QStringLiteral("%1%2").arg(actDepTimeH, 2, 10, QChar('0')).arg(actDepTimeM, 2, 10, QChar('0'));
+                                     int minutes = value.toVariant().toInt() / 60;
+                                     return QStringLiteral("%1%2").arg(minutes / 60, 2, 10, QChar('0')).arg(minutes % 60, 2, 10, QChar('0'));
+                                   };
+      columns[c::PLANNED_DEPTIME] = timeFromSeconds(QStringLiteral("departureTime"));
+      columns[c::PLANNED_ACTDEPTIME] = timeFromSeconds(QStringLiteral("actualDepartureTime"));
 
       int eet = flightplanObj.value(QStringLiteral("eet")).toVariant().toInt();
       int eetH = eet / 3600;
@@ -959,7 +961,7 @@ bool WhazzupTextParser::readInternalDelimited(QTextStream& stream, const QDateTi
       else if(curSection == QStringLiteral("SERVERS"))
         parseServersSection(line.split(':'));
       else if(curSection == QStringLiteral("VOICE") || curSection == QStringLiteral("VOICE_SERVERS") ||
-              curSection == QStringLiteral("VOICE SERVERS") || curSection == QStringLiteral("AIRPORTS"))
+              curSection == QStringLiteral("VOICE SERVERS"))
         parseVoiceSection(line.split(':'));
     }
   }
@@ -1224,15 +1226,18 @@ void WhazzupTextParser::parseSection(const QStringList& line, bool isAtc, bool p
     double enrouteMin = hoursEnroute * 60 + minsEnroute;
     if(enrouteMin > 0.)
     {
+      // Arrival can be on the next day
+      const auto addEnroute = [enrouteMin](const QTime& time) -> QTime {
+                                return time.addSecs(static_cast<int>(enrouteMin * 60.));
+                              };
+
       QTime depTime = atools::timeFromHourMinStr(departureTime);
       QTime actDepTime = atools::timeFromHourMinStr(actualDepartureTime);
 
       if(actDepTime.isValid())
-        eta = QTime::fromMSecsSinceStartOfDay(
-          static_cast<int>(actDepTime.msecsSinceStartOfDay() + enrouteMin * 60. * 1000.));
+        eta = addEnroute(actDepTime);
       else if(depTime.isValid())
-        eta = QTime::fromMSecsSinceStartOfDay(
-          static_cast<int>(depTime.msecsSinceStartOfDay() + enrouteMin * 60. * 1000.));
+        eta = addEnroute(depTime);
 
       if(eta.isValid())
         insertQuery->bindValue(QStringLiteral(":flightplan_estimated_arrival_time"), eta.toString(QStringLiteral("HHmm")));
@@ -1341,6 +1346,15 @@ void WhazzupTextParser::parseSection(const QStringList& line, bool isAtc, bool p
 
   // Look up recent database id by key or get a new one
   int id = semiPermanentId(isAtc ? atcIdMap : clientIdMap, isAtc ? curAtcId : curClientId, hashKey.join(QStringLiteral("|")));
+
+  if(!isAtc)
+  {
+    if(!prefile)
+      onlineClientIds.insert(id);
+    else if(onlineClientIds.contains(id))
+      // Do not replace flying aircraft with the prefiled flight plan of the same pilot
+      return;
+  }
 
   // qDebug() << hashKey << id;
   insertQuery->bindValue(isAtc ? QStringLiteral(":atc_id") : QStringLiteral(":client_id"), id);
@@ -1466,6 +1480,7 @@ void WhazzupTextParser::reset()
   version = reload = 0;
   format = atools::fs::online::UNKNOWN;
   updateTimestamp = QDateTime();
+  onlineClientIds.clear();
 }
 
 QString WhazzupTextParser::convertAtisText(QString atis)

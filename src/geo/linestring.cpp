@@ -179,6 +179,14 @@ void LineString::distanceMeterToLineString(const Pos& pos, LineDistance& result,
 
     result.distanceFrom2 = lengthMeter() - result.distanceFrom1;
 
+    // Nearest is a point between two lines where the distance has no sign - use side of the extended line
+    if((closestResult.status == BEFORE_START && closestIndex > 0) || (closestResult.status == AFTER_END && closestIndex < size() - 2))
+    {
+      const Pos& pos1 = at(closestIndex);
+      if(std::sin(toRadians(pos1.angleDegTo(pos) - pos1.angleDegTo(at(closestIndex + 1)))) < 0.f)
+        result.distance = -std::abs(result.distance);
+    }
+
     if(closestIndex == 0)
     {
       if(result.status != BEFORE_START)

@@ -166,7 +166,7 @@ int RouteNetwork::searchNearest(Result& result, const Node& origin,
   {
     bool callback(float dist, int index) const
     {
-      Q_UNUSED(dist) // Squared manhattan distance is unusable here
+      Q_UNUSED(dist)
 
       bool ok = true;
 
