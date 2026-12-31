@@ -34,6 +34,12 @@ void HttpRequest::readRequest(QTcpSocket *socket)
         #ifdef SUPERVERBOSE
     qDebug("HttpRequest: collecting more parts until line break");
         #endif
+    if(currentSize >= maxSize)
+    {
+      // readLine() returns nothing if only one byte is left which results in an endless loop
+      qWarning("HttpRequest: line is too large");
+      status = abort_size;
+    }
     return;
   }
   QByteArray newData = lineBuffer.trimmed();
@@ -72,6 +78,12 @@ void HttpRequest::readHeader(QTcpSocket *socket)
         #ifdef SUPERVERBOSE
     qDebug("HttpRequest: collecting more parts until line break");
         #endif
+    if(currentSize >= maxSize)
+    {
+      // readLine() returns nothing if only one byte is left which results in an endless loop
+      qWarning("HttpRequest: line is too large");
+      status = abort_size;
+    }
     return;
   }
   QByteArray newData = lineBuffer.trimmed();
