@@ -31,7 +31,7 @@ template<typename T>
 class SpatialIndex;
 
 /* A callback that can be used as a secondary filter stage for the radius search
- * after filtering by direct distance to origin. */
+ * after filtering by manhattan distance to origin. */
 typedef std::function<bool (float, int)> RadiusCallbackType;
 
 /* Private parts *************************************************************************************/
@@ -72,7 +72,9 @@ class SpatialIndexPrivate
  *
  * Changing the underlying list needs a call of updateIndex() afterwards.
  *
- * Note that the direct distance through the globe is used which is slightly shorter than the great circle distance.
+ * Note that the direct distance through the globe is used to find the nearest objects.
+ * This is slightly shorter than the great circle distance.
+ * The radius search uses the sum of the distances along the three axes (manhattan distance).
  *
  * T needs a method const atools::geo::Pos& getPosition() const .
  */
@@ -114,7 +116,7 @@ public:
   }
 
   /* Get all nearest objects or indexes from the vector fulfilling criteria.
-   *  radiusMeter: Maximum direct distance from position.
+   *  radiusMeter: Maximum distance from position. Measured using manhattan distance and therefore not accurate.
    */
   void getRadius(QList<T>& objects, const atools::geo::Pos& pos, float radiusMeter, const RadiusCallbackType& callback) const;
 

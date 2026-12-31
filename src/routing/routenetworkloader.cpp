@@ -180,15 +180,11 @@ void RouteNetworkLoader::load(atools::routing::RouteNetwork *networkParam)
   network->nodeIndex.updateIndex();
 
   // Calculate distance for all edges of all nodes and set node connection flags ================
-  QList<atools::routing::NodeConnections> nodeConnections(network->nodeIndex.size(), CONNECTION_NONE);
   for(Node& node : network->nodeIndex)
   {
     atools::routing::NodeConnections connections = CONNECTION_NONE;
     for(Edge& edge : node.edges)
     {
-      // Fill connection flags based on edge
-      atools::routing::NodeConnections edgeConnection = CONNECTION_NONE;
-
       // Fill connection flags based on outgoing edges
       switch(edge.type)
       {
@@ -197,28 +193,20 @@ void RouteNetworkLoader::load(atools::routing::RouteNetwork *networkParam)
 
         case atools::routing::EDGE_VICTOR:
           connections |= CONNECTION_VICTOR;
-          edgeConnection = CONNECTION_VICTOR;
           break;
 
         case atools::routing::EDGE_JET:
           connections |= CONNECTION_JET;
-          edgeConnection = CONNECTION_JET;
           break;
 
         case atools::routing::EDGE_BOTH:
           connections |= CONNECTION_AIRWAY_BOTH;
-          edgeConnection = CONNECTION_AIRWAY_BOTH;
           break;
 
         case atools::routing::EDGE_TRACK:
           connections |= CONNECTION_TRACK;
-          edgeConnection = CONNECTION_TRACK;
           break;
       }
-
-      // Outgoing for this node and incoming for the other one which might be the end of a one way airway
-      connections |= edgeConnection;
-      nodeConnections[edge.toIndex] |= edgeConnection;
 
       // Calculate great circle distance for all edges ====================
       edge.lengthMeter = atools::roundToInt(network->nodeIndex.atPoint3D(node.index).
@@ -226,7 +214,6 @@ void RouteNetworkLoader::load(atools::routing::RouteNetwork *networkParam)
     }
 
     node.setConnections(connections);
-    nodeConnections[node.index] |= connections;
   }
 
   // Assign CONNECTION_TRACK_START_END to all nodes which are track end or start points

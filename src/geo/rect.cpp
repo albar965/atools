@@ -104,19 +104,6 @@ Rect::Rect(const Pos& center, float radiusMeter, bool fast)
     east = 180.f;
     west = -180.f;
   }
-  // else if(east > 180.f || west < -180.f)
-  // {
-  // if(east - west >= 180.f)
-  // {
-  //// Too large for reliable detection of anti-meridian crossing - use whole globe
-  // east = 180.f;
-  // west = -180.f;
-  // }
-  // else if(east > 180.f)
-  // east -= 360.f;
-  // else
-  // west += 360.f;
-  // }
 
   // Adjust bounds
   if(north > 90.f)
@@ -382,7 +369,20 @@ const QList<Rect> Rect::splitAtAntiMeridian() const
 {
   if(isValid())
   {
-    if(crossesAntiMeridian())
+    const float west = getWest(), east = getEast();
+
+    // Longitude can exceed the limits if created from center and radius which does not normalize coordinates
+    if((east > 180.f && west <= 180.f) || (west < -180.f && east >= -180.f))
+    {
+      if(east - west >= 360.f)
+        // Covers all longitudes
+        return QList<Rect>({Rect(-180.f, getNorth(), 180.f, getSouth())});
+      else if(east > 180.f)
+        return QList<Rect>({Rect(west, getNorth(), 180.f, getSouth()), Rect(-180.f, getNorth(), east - 360.f, getSouth())});
+      else
+        return QList<Rect>({Rect(west + 360.f, getNorth(), 180.f, getSouth()), Rect(-180.f, getNorth(), east, getSouth())});
+    }
+    else if(crossesAntiMeridian())
       return QList<Rect>({Rect(getWest(), getNorth(), 180.f, getSouth()), Rect(-180.f, getNorth(), getEast(), getSouth())});
     else
       return QList<Rect>({*this});
