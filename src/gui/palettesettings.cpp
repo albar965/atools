@@ -52,7 +52,10 @@ const static QMap<QString, QPalette::ColorRole> ROLE_NAME_MAP({
       {"ToolTipBase", QPalette::ToolTipBase},
       {"ToolTipText", QPalette::ToolTipText},
       {"PlaceholderText", QPalette::PlaceholderText},
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
       {"Accent", QPalette::Accent}
+#endif
     });
 
 void PaletteSettings::syncPalette(QPalette& palette)
