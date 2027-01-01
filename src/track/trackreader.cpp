@@ -396,11 +396,21 @@ void TrackReader::extractNatTracks(const QStringList& lines)
       {
         QDateTime f = QDateTime(QDate(year, monthFromStr(match.captured(1)), match.captured(2).toInt()),
                                 QTime(match.captured(3).toInt(), match.captured(4).toInt()), QTimeZone::UTC);
+        QDateTime t = QDateTime(QDate(year, monthFromStr(match.captured(5)), match.captured(6).toInt()),
+                                QTime(match.captured(7).toInt(), match.captured(8).toInt()), QTimeZone::UTC);
+
+        if(f.isValid() && t.isValid() && t < f)
+        {
+          // Message has no year - validity period includes New Year
+          if(QDateTime::currentDateTimeUtc().date().month() <= 6)
+            f = f.addYears(-1);
+          else
+            t = t.addYears(1);
+        }
+
         if(f.isValid())
           from = f;
 
-        QDateTime t = QDateTime(QDate(year, monthFromStr(match.captured(5)), match.captured(6).toInt()),
-                                QTime(match.captured(7).toInt(), match.captured(8).toInt()), QTimeZone::UTC);
         if(t.isValid())
           to = t;
       }

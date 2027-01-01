@@ -1566,7 +1566,7 @@ void DfdCompiler::writeAirportMsa()
     // MSA with VOR as center point ========================================
     "select a.airport_id, a.ident as airport_ident, v.vor_id as nav_id, v.ident as nav_ident, v.region as region, "
     "  m.multiple_code as multiple_code, 'V' as nav_type, v.type as vor_type, v.dme_only as vor_dme_only, "
-    "  case when v.dme_altitude is null then 1 else 0 end as vor_has_dme, v.mag_var, "
+    "  case when v.dme_altitude is null then 0 else 1 end as vor_has_dme, v.mag_var, "
     "  m.radius_limit as radius, m.msa_center_longitude as lonx, m.msa_center_latitude as laty, " + sectorColsStr +
     "from tbl_airport_msa m join vor v on v.ident = m.msa_center and v.region = m.icao_code and "
     "  abs(v.laty - m.msa_center_latitude) < 0.00001 and abs(v.lonx - m.msa_center_longitude) < 0.00001 "
@@ -1633,7 +1633,7 @@ void DfdCompiler::writeAirportMsa()
         insertQuery.bindValue(":nav_type", navType);
         if(navType == "V")
         {
-          insertQuery.bindValue(":vor_type", query.valueInt("vor_type"));
+          insertQuery.bindValue(":vor_type", query.valueStr("vor_type"));
           insertQuery.bindValue(":vor_dme_only", query.valueInt("vor_dme_only"));
           insertQuery.bindValue(":vor_has_dme", query.valueInt("vor_has_dme"));
         }

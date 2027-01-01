@@ -58,7 +58,7 @@ void Properties::read(QTextStream& stream)
     if(line.isEmpty())
       continue;
 
-    insert(line.section('=', 0, 0).trimmed(), line.section('=', 1, 1).trimmed());
+    insert(line.section('=', 0, 0).trimmed(), line.section('=', 1).trimmed());
   }
 }
 

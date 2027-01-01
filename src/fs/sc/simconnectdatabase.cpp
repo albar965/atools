@@ -25,6 +25,22 @@ namespace atools {
 namespace fs {
 namespace sc {
 
+namespace {
+
+/* Limit size without cutting a multi byte UTF-8 character */
+QByteArray truncateUtf8(const QByteArray& bytes, int maxSize)
+{
+  if(bytes.size() <= maxSize)
+    return bytes;
+
+  int size = maxSize;
+  while(size > 0 && (bytes.at(size) & 0xc0) == 0x80)
+    size--;
+  return bytes.left(size);
+}
+
+}
+
 SimConnectDataBase::SimConnectDataBase()
 {
 }
@@ -61,8 +77,7 @@ void SimConnectDataBase::writeString(QDataStream& out, const QString& str)
   // Write string as an size prefixed character array max length 256 UTF-8
   QByteArray strBytes;
   strBytes.append(str.toUtf8());
-  if(strBytes.size() > 255)
-    strBytes = strBytes.left(255);
+  strBytes = truncateUtf8(strBytes, 255);
 
   // Size does not include the trailing 0
   out << static_cast<quint8>(strBytes.size());
@@ -96,8 +111,7 @@ void SimConnectDataBase::writeLongString(QDataStream& out, const QString& str)
   // Write string as an size prefixed character array max length 65535 UTF-8
   QByteArray strBytes;
   strBytes.append(str.toUtf8());
-  if(strBytes.size() > 65535)
-    strBytes = strBytes.left(65535);
+  strBytes = truncateUtf8(strBytes, 65535);
 
   // Size does not include the trailing 0
   out << static_cast<quint16>(strBytes.size());

@@ -63,7 +63,7 @@ void ApronWriter::writeObject(const std::pair<const bgl::Apron *, const bgl::Apr
   if(getOptions().isIncludedNavDbObject(type::APRON2) && type->second != nullptr)
   {
     positions.clear();
-    for(const bgl::BglPosition& pos : type->first->getVertices())
+    for(const bgl::BglPosition& pos : type->second->getVertices())
       positions.append(pos.getPos());
 
     geo.setGeometry(positions);

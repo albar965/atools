@@ -72,7 +72,9 @@ class SpatialIndexPrivate
  *
  * Changing the underlying list needs a call of updateIndex() afterwards.
  *
- * Note that squared distance is used internally for lookup and resulting distances are therefore not accurate.
+ * Note that the direct distance through the globe is used to find the nearest objects.
+ * This is slightly shorter than the great circle distance.
+ * The radius search uses the sum of the distances along the three axes (manhattan distance).
  *
  * T needs a method const atools::geo::Pos& getPosition() const .
  */
@@ -114,7 +116,7 @@ public:
   }
 
   /* Get all nearest objects or indexes from the vector fulfilling criteria.
-   *  radiusMeter: Maximum distance from position. Measured using squared distance and therefore not accurate.
+   *  radiusMeter: Maximum distance from position. Measured using manhattan distance and therefore not accurate.
    */
   void getRadius(QList<T>& objects, const atools::geo::Pos& pos, float radiusMeter, const RadiusCallbackType& callback) const;
 

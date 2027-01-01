@@ -365,8 +365,11 @@ bool XpDataCompiler::compileAirspaces()
 
 bool XpDataCompiler::compileLocalizers()
 {
-  QString path = buildPathNoCase({options.getBasepath(), "Custom Scenery", "Global Airports",
-                                  "Earth nav data", "earth_nav.dat"});
+  // X-Plane 11/Custom Scenery/Global Airports/Earth nav data/earth_nav.dat
+  // X-Plane 12/Global Scenery/Global Airports/Earth nav data/earth_nav.dat
+  QString path = buildPathNoCase({options.getBasepath(),
+                                  options.getSimulatorType() == atools::fs::FsPaths::XPLANE_12 ? "Global Scenery" : "Custom Scenery",
+                                  "Global Airports", "Earth nav data", "earth_nav.dat"});
 
   if(checkFile(Q_FUNC_INFO, path))
   {

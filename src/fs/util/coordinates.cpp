@@ -81,29 +81,51 @@ const static QRegularExpression LONG_FORMAT_REGEXP_PAIR_LON("^([EW])([0-9]{3})([
 atools::geo::Pos degMinSecFormatFromCapture(const QStringList& captured);
 atools::geo::Pos degMinFormatFromCapture(const QStringList& captured);
 
+namespace {
+
+/* Rounds to the smallest unit first to avoid 60 minutes or seconds.
+ * unitsPerMinute is 1 for minutes, 10 for tenth of a minute and 60 for seconds. */
+struct DegMin
+{
+  DegMin(float ordinate, int unitsPerMinute)
+  {
+    qint64 units = qRound64(std::abs(static_cast<double>(ordinate)) * 60. * unitsPerMinute);
+    deg = static_cast<int>(units / (60 * unitsPerMinute));
+    rest = static_cast<int>(units % (60 * unitsPerMinute));
+  }
+
+  int deg, rest;
+};
+
+}
+
 QString toGfpFormat(const atools::geo::Pos& pos)
 {
+  const DegMin lat(pos.getLatY(), 10), lon(pos.getLonX(), 10);
+
   if(pos.isValid())
     return COORDS_FLIGHTPLAN_FORMAT_GFP.
            arg(pos.getLatY() > 0.f ? QStringLiteral("N") : QStringLiteral("S")).
-           arg(atools::absInt(pos.getLatYDeg()), 2, 10, QChar('0')).
-           arg(std::abs(pos.getLatYMin() + pos.getLatYSec() / 60.f) * 10.f, 3, 'f', 0, QChar('0')).
+           arg(lat.deg, 2, 10, QChar('0')).
+           arg(lat.rest, 3, 10, QChar('0')).
            arg(pos.getLonX() > 0.f ? QStringLiteral("E") : QStringLiteral("W")).
-           arg(atools::absInt(pos.getLonXDeg()), 3, 10, QChar('0')).
-           arg(std::abs(pos.getLonXMin() + pos.getLonXSec() / 60.f) * 10.f, 3, 'f', 0, QChar('0'));
+           arg(lon.deg, 3, 10, QChar('0')).
+           arg(lon.rest, 3, 10, QChar('0'));
   else
     return QString();
 }
 
 QString toDegMinFormat(const atools::geo::Pos& pos)
 {
+  const DegMin lat(pos.getLatY(), 1), lon(pos.getLonX(), 1);
+
   if(pos.isValid())
     return COORDS_FLIGHTPLAN_FORMAT_DEG_MIN.
-           arg(atools::absInt(pos.getLatYDeg()), 2, 10, QChar('0')).
-           arg(std::abs(pos.getLatYMin() + pos.getLatYSec() / 60.f), 2, 'f', 0, QChar('0')).
+           arg(lat.deg, 2, 10, QChar('0')).
+           arg(lat.rest, 2, 10, QChar('0')).
            arg(pos.getLatY() > 0.f ? QStringLiteral("N") : QStringLiteral("S")).
-           arg(atools::absInt(pos.getLonXDeg()), 3, 10, QChar('0')).
-           arg(std::abs(pos.getLonXMin() + pos.getLonXSec() / 60.f), 2, 'f', 0, QChar('0')).
+           arg(lon.deg, 3, 10, QChar('0')).
+           arg(lon.rest, 2, 10, QChar('0')).
            arg(pos.getLonX() > 0.f ? QStringLiteral("E") : QStringLiteral("W"));
   else
     return QString();
@@ -111,15 +133,17 @@ QString toDegMinFormat(const atools::geo::Pos& pos)
 
 QString toDegMinSecFormat(const atools::geo::Pos& pos)
 {
+  const DegMin lat(pos.getLatY(), 60), lon(pos.getLonX(), 60);
+
   if(pos.isValid())
     return COORDS_FLIGHTPLAN_FORMAT_DEG_MIN_SEC.
-           arg(atools::absInt(pos.getLatYDeg()), 2, 10, QChar('0')).
-           arg(atools::absInt(pos.getLatYMin()), 2, 10, QChar('0')).
-           arg(std::abs(pos.getLatYSec()), 2, 'f', 0, QChar('0')).
+           arg(lat.deg, 2, 10, QChar('0')).
+           arg(lat.rest / 60, 2, 10, QChar('0')).
+           arg(lat.rest % 60, 2, 10, QChar('0')).
            arg(pos.getLatY() > 0.f ? QStringLiteral("N") : QStringLiteral("S")).
-           arg(atools::absInt(pos.getLonXDeg()), 3, 10, QChar('0')).
-           arg(atools::absInt(pos.getLonXMin()), 2, 10, QChar('0')).
-           arg(std::abs(pos.getLonXSec()), 2, 'f', 0, QChar('0')).
+           arg(lon.deg, 3, 10, QChar('0')).
+           arg(lon.rest / 60, 2, 10, QChar('0')).
+           arg(lon.rest % 60, 2, 10, QChar('0')).
            arg(pos.getLonX() > 0.f ? QStringLiteral("E") : QStringLiteral("W"));
   else
     return QString();
@@ -380,7 +404,7 @@ geo::Pos fromOpenAirFormat(const QString& coordStr)
     return degMinSecFormatFromCapture(match.capturedTexts());
   else
   {
-    match = MATCH_COORD_OPENAIR_MIN.match(coordStr);
+    match = MATCH_COORD_OPENAIR_MIN.match(coordStr.toUpper());
     if(match.hasMatch())
       return degMinFormatFromCapture(match.capturedTexts());
   }

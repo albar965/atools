@@ -191,6 +191,9 @@ void DataManagerBase::insertOneRecord(SqlRecord record, int id)
   if(id == -1)
     // Use generated id if not given
     id = getNextId();
+  else if(record.contains(idColumnName))
+    // Given id replaces the one in the record
+    record.setValue(idColumnName, id);
 
   // Insert id in record if id column is 0 or missing
   updateIdColumn(record, id);

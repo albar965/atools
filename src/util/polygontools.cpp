@@ -21,6 +21,7 @@
 #include "geo/calculations.h"
 
 #include <QPolygonF>
+#include <algorithm>
 #include <limits>
 
 namespace atools {
@@ -65,7 +66,7 @@ int findCornerPoint(const QPolygonF& polygon, int size)
     if(y > minY)
       continue;
 
-    if(atools::almostEqual(y, minY) && point.y() >= minXAtMinY)
+    if(atools::almostEqual(y, minY) && point.x() >= minXAtMinY)
       continue;
 
     // Minimum so far
@@ -160,7 +161,9 @@ PolygonLineDistances PolygonLineDistance::getLongPolygonLines(const QPolygonF& p
 
   // Collect lines fully visible
   distLines = createPolyLines(lines, screenRect, size, false /* checkIntersect */);
-  if(distLines.isEmpty())
+  if(std::none_of(distLines.constBegin(), distLines.constEnd(), [](const PolygonLineDistance& dist) -> bool {
+        return dist.isValid();
+      }))
     // Nothing found - collect lines touching screen rectangle
     distLines = createPolyLines(lines, screenRect, size, true /* checkIntersect */);
 

@@ -113,7 +113,8 @@ Com::Com(const NavDatabaseOptions *options, BinaryStream *stream)
   atools::io::Encoding encoding = options->getSimulatorType() ==
                                   atools::fs::FsPaths::MSFS ? atools::io::UTF8 : atools::io::LATIN1;
 
-  name = atools::removeNonAlphaNum(stream->readString(0x30, encoding));
+  // Do not read beyond the end of the record - record header, type and frequency use 12 bytes
+  name = atools::removeNonAlphaNum(stream->readString(std::max(0, std::min(0x30, getSize() - 12)), encoding));
 
 }
 

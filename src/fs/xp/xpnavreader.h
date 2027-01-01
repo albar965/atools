@@ -20,6 +20,8 @@
 
 #include "fs/xp/xpreader.h"
 
+#include <QHash>
+
 namespace atools {
 
 namespace geo {
@@ -82,6 +84,9 @@ private:
   int curVorId = 0, curNdbId = 0, curMarkerId = 0, curIlsId = 0;
 
   QString ilsName;
+
+  /* Name for each ILS id. Needed to get the category when reading glideslopes */
+  QHash<int, QString> ilsNames;
 
   atools::sql::SqlQuery *insertVorQuery = nullptr, *insertNdbQuery = nullptr,
                         *insertMarkerQuery = nullptr, *insertIlsQuery = nullptr,

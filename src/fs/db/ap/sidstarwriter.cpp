@@ -33,6 +33,15 @@ using atools::fs::bgl::SidStar;
 using atools::fs::bgl::ApproachLeg;
 using atools::fs::bgl::Transition;
 
+namespace {
+/* true if both legs refer to the same fix */
+bool hasSameFix(const ApproachLeg& leg1, const ApproachLeg& leg2)
+{
+  return !leg1.getFixIdent().isEmpty() && leg1.getFixIdent() == leg2.getFixIdent() && leg1.getFixRegion() == leg2.getFixRegion();
+}
+
+}
+
 void SidStarWriter::writeObject(const SidStar *type)
 {
   if(getOptions().isVerbose())
@@ -69,7 +78,7 @@ void SidStarWriter::writeObject(const SidStar *type)
   {
     const ApproachLeg leg = type->getCommonRouteLegs().constFirst();
     bind(QStringLiteral(":fix_type"), bgl::util::enumToStr(bgl::ap::approachFixTypeToStr, leg.getFixType()));
-    bind(QStringLiteral(":fix_region"), leg.getFixIdent());
+    bind(QStringLiteral(":fix_region"), leg.getFixRegion());
     bind(QStringLiteral(":fix_airport_ident"), leg.getFixAirportIdent());
   }
   // The remaining columns are NULL.
@@ -126,9 +135,9 @@ void SidStarWriter::writeDeparture(const SidStar *type, const QList<ApproachLeg>
   if(runwayTransLegs)
   {
     getDataWriter().getSidStarApproachLegWriter()->write(*runwayTransLegs);
-    // ASSUMPTION: The last leg of the runway transition legs and the first leg of the
-    // common route legs have the SAME fix.
-    if(!commonRouteLegs.isEmpty())
+    // Remove first leg of the common route legs if it has the same fix as the last leg of the runway transition legs
+    if(!commonRouteLegs.isEmpty() && !runwayTransLegs->isEmpty() &&
+       hasSameFix(runwayTransLegs->constLast(), commonRouteLegs.constFirst()))
       commonRouteLegs.removeFirst();
   }
   getDataWriter().getSidStarApproachLegWriter()->write(commonRouteLegs);
@@ -149,9 +158,9 @@ void SidStarWriter::writeArrival(const atools::fs::bgl::SidStar *type, const QLi
   if(runwayTransLegs)
   {
     QList<ApproachLeg> runwayLegs(*runwayTransLegs);
-    if(!type->getCommonRouteLegs().isEmpty())
-      // ASSUMPTION: The last leg of the common route legs and the first leg of the
-      // runway transition legs have the SAME fix.
+    // Remove first leg of the runway transition legs if it has the same fix as the last leg of the common route legs
+    if(!type->getCommonRouteLegs().isEmpty() && !runwayLegs.isEmpty() &&
+       hasSameFix(type->getCommonRouteLegs().constLast(), runwayLegs.constFirst()))
       runwayLegs.removeFirst();
     getDataWriter().getSidStarApproachLegWriter()->write(runwayLegs);
   }

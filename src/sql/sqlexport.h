@@ -156,7 +156,7 @@ int SqlExport::printResultSet(SqlRecordList& records, OUT& out)
       first = false;
       out << getResultSetHeader(rec);
     }
-    if(i > maxValues && maxValues != -1)
+    if(i >= maxValues && maxValues != -1)
       break;
 
     out << getResultSetRow(rec);
@@ -180,7 +180,7 @@ int SqlExport::printResultSet(atools::sql::SqlQuery& query, OUT& out)
       first = false;
       out << getResultSetHeader(query.record());
     }
-    if(i > maxValues && maxValues != -1)
+    if(i >= maxValues && maxValues != -1)
       break;
 
     out << getResultSetRow(query.record());

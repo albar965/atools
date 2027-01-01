@@ -201,9 +201,9 @@ QString Metar::cleanMetar(const QString& metar)
         else if(type == QStringLiteral("R"))
           precipitation += QStringLiteral("RA");
         else if(type == QStringLiteral("F"))
-          precipitation += QStringLiteral("RAFZ");
+          precipitation += QStringLiteral("FZRA");
         else if(type == QStringLiteral("H"))
-          precipitation += QStringLiteral("FR");
+          precipitation += QStringLiteral("GR");
         else if(type == QStringLiteral("S"))
           precipitation += QStringLiteral("SN");
         break;

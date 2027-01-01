@@ -59,7 +59,7 @@ public:
   /*
    * @return Length of blast pad in meter. This is not a part of the runway length.
    */
-  int getBlastPad() const
+  float getBlastPad() const
   {
     return blastPad;
   }
@@ -73,7 +73,7 @@ public:
    * @return Length of a displaced threshold meter. This is a part of the runway length and
    * reduces effective landing distance.
    */
-  int getOffsetThreshold() const
+  float getOffsetThreshold() const
   {
     return offsetThreshold;
   }
@@ -81,7 +81,7 @@ public:
   /*
    * @return Length of overrun area in in meter. This is not a part of the runway length.
    */
-  int getOverrun() const
+  float getOverrun() const
   {
     return overrun;
   }
@@ -160,7 +160,7 @@ private:
   QString designatorStr(int designator) const;
 
   int number, designator;
-  int offsetThreshold, blastPad, overrun;
+  float offsetThreshold, blastPad, overrun;
   QString ilsIdent;
 
   atools::fs::bgl::RunwayVasi leftVasi, rightVasi;

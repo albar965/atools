@@ -151,7 +151,8 @@ static const std::initializer_list<rt::SidRouteType> SID_COMMON =
 // All route types that are STAR transitions
 static const std::initializer_list<rt::StarRouteType> STAR_TRANS =
 {
-  rt::STAR_ENROUTE_TRANSITION, rt::RNAV_STAR_ENROUTE_TRANSITION, rt::PROFILE_DESCENT_ENROUTE_TRANSITION
+  rt::STAR_ENROUTE_TRANSITION, rt::RNAV_STAR_ENROUTE_TRANSITION, rt::PROFILE_DESCENT_ENROUTE_TRANSITION,
+  rt::FMS_STAR_ENROUTE_TRANSITION
 };
 
 // All route types that are common STAR routes
@@ -413,7 +414,8 @@ void ProcedureWriter::finishProcedure(const ProcedureInput& line)
       // Collect flags from legs
       for(const SqlRecord& legRec : std::as_const(appr.legRecords))
       {
-        if(legRec.valueFloat(QStringLiteral(":vertical_angle"), 0.f) < 0.1f)
+        // Angle is negative and null if not available
+        if(!legRec.isNull(QStringLiteral(":vertical_angle")) && legRec.valueFloat(QStringLiteral(":vertical_angle"), 0.f) < -0.1f)
           appr.record.setValue(":has_vertical_angle", 1);
         if(legRec.valueFloat(":rnp", 0.f) > 0.f)
           appr.record.setValue(":has_rnp", 1);
@@ -639,7 +641,7 @@ void ProcedureWriter::writeApproach(const ProcedureInput& line)
   // Might be reset later when writing the FAP leg
   rec.setValue(QStringLiteral(":fix_type"), navInfo.type);
 
-  if(curRouteType == rc::APPROACH)
+  if(curRowCode == rc::APPROACH)
     rec.setValue(QStringLiteral(":fix_ident"), line.fixIdent);
   else // SID and STAR
     rec.setValue(QStringLiteral(":fix_ident"), line.sidStarAppIdent.trimmed());
@@ -1393,7 +1395,7 @@ void ProcedureWriter::initQueries()
   insertTransitionLegQuery->prepare(util.buildInsertStatement(QStringLiteral("transition_leg")));
 
   updateAirportQuery = new SqlQuery(db);
-  updateAirportQuery->prepare(QStringLiteral("update airport set num_approach = :num where airport_id = :id"));
+  updateAirportQuery->prepare(QStringLiteral("update airport set num_approach = ifnull(num_approach, 0) + :num where airport_id = :id"));
 
   findWaypointExactQuery = new SqlQuery(db);
   findWaypointExactQuery->prepare("select type, region from waypoint where ident = :ident and region like :region and "

@@ -221,20 +221,24 @@ void DataWriter::writeSceneryArea(const SceneryArea& area)
     // Write the scenery area metadata
     sceneryAreaWriter->writeOne(area);
 
+    const auto updateProgressNumbers = [this]() -> void {
+                                         progressHandler->setNumFiles(numFiles);
+
+                                         // Do not reset airport counter which was read before from MSFS 2024 SimConnect
+                                         progressHandler->setNumAirports(airportIdents.size());
+                                         progressHandler->setNumNamelists(numNamelists);
+                                         progressHandler->setNumVors(numVors);
+                                         progressHandler->setNumIls(numIls);
+                                         progressHandler->setNumNdbs(numNdbs);
+                                         progressHandler->setNumMarker(numMarker);
+                                         progressHandler->setNumBoundaries(numBoundaries);
+                                         progressHandler->setNumWaypoints(numWaypoints);
+                                         progressHandler->setNumObjectsWritten(numObjectsWritten);
+                                       };
+
     for(int i = 0; i < filepaths.size(); i++)
     {
-      progressHandler->setNumFiles(numFiles);
-
-      // Do not reset airport counter which was read before from MSFS 2024 SimConnect
-      progressHandler->setNumAirports(airportIdents.size());
-      progressHandler->setNumNamelists(numNamelists);
-      progressHandler->setNumVors(numVors);
-      progressHandler->setNumIls(numIls);
-      progressHandler->setNumNdbs(numNdbs);
-      progressHandler->setNumMarker(numMarker);
-      progressHandler->setNumBoundaries(numBoundaries);
-      progressHandler->setNumWaypoints(numWaypoints);
-      progressHandler->setNumObjectsWritten(numObjectsWritten);
+      updateProgressNumbers();
 
       QString currentBglFilePath = filepaths.at(i);
 
@@ -348,6 +352,10 @@ void DataWriter::writeSceneryArea(const SceneryArea& area)
           sceneryErrors->appendFileError(SceneryFileError(currentBglFilePath, QString()));
       }
     }
+
+    // Include numbers from the last file
+    updateProgressNumbers();
+
     db.commit();
   }
 }

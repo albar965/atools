@@ -494,7 +494,8 @@ inline int normalizeRange<int>(int value, int start, int end)
   int offsetValue = value - start; // Make value relative to 0
 
   // Reset back to start of original range by adding start
-  return (offsetValue - ((offsetValue / width) * width)) + start;
+  int remainder = offsetValue % width;
+  return (remainder < 0 ? remainder + width : remainder) + start;
 }
 
 /* Normalize course to 0 < course < 360 */
@@ -561,7 +562,9 @@ TYPE normalizeLonXDeg(TYPE lonX)
 template<typename TYPE>
 TYPE normalizeLatYDeg(TYPE latY)
 {
-  return static_cast<TYPE>(atools::geo::normalizeRange(static_cast<double>(latY), -90., 90.));
+  // Keep poles
+  return latY >= static_cast<TYPE>(-90) && latY <= static_cast<TYPE>(90) ? latY :
+         static_cast<TYPE>(atools::geo::normalizeRange(static_cast<double>(latY), -90., 90.));
 }
 
 /* Convert angle in degrees (0 = north, counting CW) to Qt for QLineF::setAngle */
@@ -597,7 +600,7 @@ constexpr TYPE machToTasFromAlt(TYPE altFeet, TYPE machNumber)
 template<typename TYPE>
 constexpr TYPE machToTasFromSat(TYPE sat, TYPE machNumber)
 {
-  return static_cast<TYPE>(39. * static_cast<double>(machNumber) * std::sqrt(sat) + 273.15);
+  return static_cast<TYPE>(39. * static_cast<double>(machNumber) * std::sqrt(static_cast<double>(sat) + 273.15));
 }
 
 /* TAS to mach number https://en.wikipedia.org/wiki/True_airspeed */

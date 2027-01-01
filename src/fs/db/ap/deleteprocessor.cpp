@@ -228,8 +228,8 @@ void DeleteProcessor::preProcessDelete()
 void DeleteProcessor::postProcessDelete()
 {
   static const QStringList FUEL_COLUMNS({"fuel_flags", "has_avgas", "has_jetfuel"});
-  static const QStringList COM_COLUMNS({"tower_frequency", "atis_frequency", "awos_frequency", "asos_frequency", "unicom_frequency",
-                                        "num_com"});
+  static const QStringList COM_COLUMNS({"tower_frequency", "atis_frequency", "awos_frequency", "asos_frequency",
+                                        "unicom_frequency"});
   static const QStringList RUNWAY_COLUMNS({"is_closed", "num_runway_hard", "num_runway_soft", "num_runway_water",
                                            "num_runway_light", "num_runway_end_closed", "num_runway_end_vasi", "num_runway_end_als",
                                            "longest_runway_length", "longest_runway_width", "longest_runway_heading",
@@ -245,6 +245,9 @@ void DeleteProcessor::postProcessDelete()
 
   // Collects all columns that will be copied from the previous airport to this new one
   QStringList copyAirportColumns;
+
+  // Update statements for columns which depend on facilities of both airports
+  QStringList updateAirportColumns;
 
   // Copy all names over from the previous airport if this one has empty names =================
   if(!prevName.isEmpty() && curName.isEmpty())
@@ -298,7 +301,7 @@ void DeleteProcessor::postProcessDelete()
     if(hasPrevious && !isFlagSet(deleteFlags, bgl::del::APPROACHES))
       // Relink the approaches to the new airport and update the count on the airport
       // transferApproaches(); not needed this is covered by sql update script
-      copyAirportColumns.append(QStringLiteral("num_approach"));
+      updateAirportColumns.append(QStringLiteral("num_approach = (select count(1) from approach where airport_id = :curApId)"));
   }
 
   // Work on facilities that will be either removed or attached to the new airport depending on flags
@@ -316,8 +319,12 @@ void DeleteProcessor::postProcessDelete()
     removeOrUpdate(deleteComStmt, updateComStmt, bgl::del::COMS);
 
     if(!isFlagSet(deleteFlags, bgl::del::COMS) && hasPrevious)
-      // Copy all frequencies to the new airport
-      copyAirportColumns.append(COM_COLUMNS);
+    {
+      // Copy all frequencies to the new airport but keep the ones of the new airport
+      for(const QString& col : COM_COLUMNS)
+        updateAirportColumns.append(QStringLiteral("%1 = coalesce(%1, (select p.%1 from airport p where p.airport_id = :prevApId))").arg(col));
+      updateAirportColumns.append(QStringLiteral("num_com = (select count(1) from com where airport_id = :curApId)"));
+    }
   }
 
   if(prevHasHelipad)
@@ -402,6 +409,17 @@ void DeleteProcessor::postProcessDelete()
   copyAirportColumns.removeAll(QString());
   copyAirportValues(copyAirportColumns);
 
+  // Update frequencies and number of facilities after transferring them to the current airport
+  for(const QString& col : std::as_const(updateAirportColumns))
+  {
+    SqlQuery updateStmt(db);
+    updateStmt.prepare(QStringLiteral("update airport set ") % col % QStringLiteral(" where airport_id = :curApId"));
+    updateStmt.bindValue(QStringLiteral(":curApId"), curAirportId);
+    if(col.contains(QStringLiteral(":prevApId")))
+      updateStmt.bindValue(QStringLiteral(":prevApId"), prevAirportId);
+    updateStmt.exec();
+  }
+
   // Airport has moved more than 500 meter from previous or has moved to a far position - update bounding rectangle for current airport
   if(hasPrevious && (curAirport->getPos().distanceMeterTo(prevPos) > 500.f || movedFar))
     updateBoundingRect();
@@ -462,8 +480,15 @@ void DeleteProcessor::removePrevRunways()
   // Delete runway first due to foreign key from rw -> rw end
   bindAndExecute(deleteRunwayStmt, QStringLiteral("runways deleted"));
 
+  // Start positions might be kept or transferred to the new airport
+  SqlQuery unlinkStartStmt(db);
+  unlinkStartStmt.prepare(QStringLiteral("update start set runway_end_id = null where runway_end_id = :endId"));
+
   for(int it : std::as_const(runwayEndIds))
   {
+    unlinkStartStmt.bindValue(QStringLiteral(":endId"), it);
+    unlinkStartStmt.exec();
+
     // Remove runway
     deleteRunwayEndStmt->bindValue(QStringLiteral(":endId"), it);
     executeStatement(deleteRunwayEndStmt, QStringLiteral("runway ends deleted"));

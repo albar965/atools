@@ -79,10 +79,8 @@ void RouteNetwork::getNeighbours(Result& result, const Node& origin, const Edge 
         if(!matchEdge(edge))
           continue;
 
-        const Node& node = nodeIndex.at(edge.toIndex);
-        // Check if node type matches like airway type
-        if(!matchNode(node))
-          continue;
+        // Do not check the node at the end of the edge since matchEdge() already tested the airway or track type.
+        // The last node of a one-way airway or track has no outgoing edges and therefore no connection flags.
 
         // Avoid track transitions at the wrong points
         if(originNotTrackEnd &&
@@ -166,7 +164,7 @@ int RouteNetwork::searchNearest(Result& result, const Node& origin,
   {
     bool callback(float dist, int index) const
     {
-      Q_UNUSED(dist) // Squared manhattan distance is unusable here
+      Q_UNUSED(dist) // Manhattan distance is unusable here
 
       bool ok = true;
 

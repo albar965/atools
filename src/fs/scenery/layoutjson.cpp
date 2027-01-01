@@ -98,6 +98,7 @@ void LayoutJson::clear()
 {
   bglPaths.clear();
   materialPaths.clear();
+  aircraftCfgPaths.clear();
   fsArchiveFound = false;
   valid = false;
 }

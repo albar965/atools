@@ -94,7 +94,7 @@ const QStringList probeFile(const QString& file, int numLinesRead)
     }
 
     // Fill missing entries with empty strings to ease checking.
-    for(int i = lines.size(); i < 6; i++)
+    for(int i = lines.size(); i < numLinesRead; i++)
       lines.append(QString());
     testFile.close();
   }
@@ -1105,10 +1105,10 @@ QString removeNonAlphaNum(const QString& str)
   QString trimmed;
   for(QChar c : str)
   {
-    if(c.isLetterOrNumber() || c.isPunct())
+    if(c.isLetterOrNumber() || c.isPunct() || c == ' ')
       trimmed.append(c);
   }
-  return trimmed;
+  return trimmed.simplified();
 }
 
 QString normalizeStr(QString str)
@@ -1202,7 +1202,8 @@ void buildDateUtcAndLocal(QDateTime& localDateTime, QDateTime& utcDateTime, int 
   }
   else
     // Use inaccurate method if database is not opened
-    atools::correctDateLocal(localDateTime, utcDateTime, localDateDays, localTimeSec, utcTimeSec, lonX);
+    // Function needs day of year starting with one
+    atools::correctDateLocal(localDateTime, utcDateTime, localDateDays + 1, localTimeSec, utcTimeSec, lonX);
 }
 
 void correctDateLocal(QDateTime& localDateTime, QDateTime& utcDateTime, int dayOfYearLocal, float secondsOfDayLocal,

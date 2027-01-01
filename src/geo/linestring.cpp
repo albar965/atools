@@ -41,9 +41,8 @@ LineString::LineString(const std::initializer_list<float>& coordinatePairs)
 
 LineString::LineString(const Pos& origin, float radiusMeter, int numSegments)
 {
-  int increment = 360 / numSegments;
-  for(int j = 0; j < 360; j += increment)
-    append(origin.endpoint(radiusMeter, j));
+  for(int j = 0; j < numSegments; j++)
+    append(origin.endpoint(radiusMeter, 360.f * j / numSegments));
 }
 
 LineString::LineString(const Pos& origin, const Pos& start, const Pos& end, bool clockwise, int numSegments)
@@ -178,6 +177,14 @@ void LineString::distanceMeterToLineString(const Pos& pos, LineDistance& result,
       result.distanceFrom1 += at(i).distanceMeterTo(at(i + 1));
 
     result.distanceFrom2 = lengthMeter() - result.distanceFrom1;
+
+    // Nearest is a point between two lines where the distance has no sign - use side of the extended line
+    if((closestResult.status == BEFORE_START && closestIndex > 0) || (closestResult.status == AFTER_END && closestIndex < size() - 2))
+    {
+      const Pos& pos1 = at(closestIndex);
+      if(std::sin(toRadians(pos1.angleDegTo(pos) - pos1.angleDegTo(at(closestIndex + 1)))) < 0.f)
+        result.distance = -std::abs(result.distance);
+    }
 
     if(closestIndex == 0)
     {

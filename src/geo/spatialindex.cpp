@@ -19,6 +19,8 @@
 #include "geo/nanoflann.h"
 #include "geo/pos.h"
 
+#include <cmath>
+
 using namespace std;
 using namespace nanoflann;
 using atools::geo::Pos;
@@ -94,7 +96,7 @@ struct DataSource
 
   int pointsSize = 0;
   Point3D *points = nullptr; // Must be initialized before the index
-  KDTreeSingleIndexAdaptor<L1_Adaptor<float, DataSource>, DataSource, DIMENSIONS, int> index;
+  KDTreeSingleIndexAdaptor<L2_Simple_Adaptor<float, DataSource>, DataSource, DIMENSIONS, int> index;
 };
 
 /* Methods *************************************************************************************/
@@ -129,12 +131,15 @@ struct IndexEntry
   float distance;
 };
 
-/* Callback for radius searches. Does min and max distance comparison. All distances in meter. */
+/* Callback for radius searches. The index search uses the direct distance to preselect points.
+ * Points are then filtered by the sum of the distances along the three axes which is never smaller than the direct distance.
+ * All thresholds for route calculation are tuned to this measure. All distances in meter. */
 class RadiusResults
 {
 public:
-  RadiusResults(QList<IndexEntry>& resultParam, float radiusMaxParam, const RadiusCallbackType& radiusCallback)
-    : radiusMax(radiusMaxParam), result(resultParam), callback(radiusCallback)
+  RadiusResults(QList<IndexEntry>& resultParam, const Point3D& originParam, const Point3D *pointsParam, float radiusMaxParam,
+                const RadiusCallbackType& radiusCallback)
+    : origin(originParam), points(pointsParam), radiusMax(radiusMaxParam), result(resultParam), callback(radiusCallback)
   {
   }
 
@@ -149,12 +154,18 @@ public:
   }
 
   /**
-   * Called during search to add an element matching the criteria.
+   * Called during search to add an element matching the criteria. Distance is squared direct distance.
    * @return true if the search should be continued, false if the results are
    * sufficient
    */
-  bool addPoint(float dist, int index)
+  bool addPoint(float distSquared, int index)
   {
+    Q_UNUSED(distSquared)
+
+    const Point3D& point = points[index];
+    const float dist = std::abs(point.getX() - origin.getX()) + std::abs(point.getY() - origin.getY()) +
+                       std::abs(point.getZ() - origin.getZ());
+
     if(dist < radiusMax && (!callback || callback(dist, index)))
       result.push_back({index, dist});
 
@@ -164,10 +175,13 @@ public:
 
   float worstDist() const
   {
-    return radiusMax;
+    // Index uses squared distance
+    return radiusMax * radiusMax;
   }
 
 private:
+  Point3D origin;
+  const Point3D *points;
   float radiusMax;
   QList<IndexEntry>& result;
   RadiusCallbackType callback;
@@ -182,7 +196,7 @@ void SpatialIndexPrivate::pointsInRadius(QList<int>& indexes, const Pos& origin,
 
   QList<IndexEntry> indicesDists;
   indicesDists.reserve(100000);
-  RadiusResults resultCallback(indicesDists, radiusMaxMeter, callback);
+  RadiusResults resultCallback(indicesDists, originPt, p->points, radiusMaxMeter, callback);
 
   nanoflann::SearchParams params;
   params.sorted = false;

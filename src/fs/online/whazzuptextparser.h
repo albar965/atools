@@ -22,6 +22,7 @@
 #include "fs/online/onlinetypes.h"
 
 #include <QDateTime>
+#include <QSet>
 #include <QString>
 
 class QTextStream;
@@ -161,6 +162,9 @@ private:
   // Keep a map of callsign to row id in the database to reuse the ids for the same centers and clients
   // This is to avoid id changes on every reload
   QHash<QString, int> clientIdMap, atcIdMap;
+
+  /* Ids of all clients in the current file which are online, i.e. not prefiled */
+  QSet<int> onlineClientIds;
   AtcSizeMap atcSizeMap;
 
   // Report errors on warning channel

@@ -333,6 +333,7 @@ void XpNavReader::writeIlsSbasGbas(const QStringList& line, NavRowCode rowCode, 
   insertIlsQuery->bindValue(QStringLiteral(":ils_id"), curIlsId);
 
   ilsName = line.mid(NAME).join(QStringLiteral(" ")).simplified().toUpper();
+  ilsNames.insert(curIlsId, ilsName);
   float heading = at(line, HDG).toFloat();
   float width = 0.f;
 
@@ -424,7 +425,7 @@ void XpNavReader::updateIlsGlideslope(const QStringList& line)
   updateIlsGsTypeQuery->bindValue(QStringLiteral(":gs_altitude"), at(line, ALT).toInt());
   updateIlsGsTypeQuery->bindValue(QStringLiteral(":gs_lonx"), at(line, LONX).toFloat());
   updateIlsGsTypeQuery->bindValue(QStringLiteral(":gs_laty"), at(line, LATY).toFloat());
-  updateIlsGsTypeQuery->bindValue(QStringLiteral(":type"), ilsType(ilsName, true /* glideslope */)); // Update cat since gs is now available
+  updateIlsGsTypeQuery->bindValue(QStringLiteral(":type"), ilsType(ilsNames.value(ilsId), true /* glideslope */)); // Update cat since gs is now available
   updateIlsGsTypeQuery->exec();
   updateIlsGsTypeQuery->clearBoundValues();
 }
@@ -522,7 +523,7 @@ void XpNavReader::read(const QStringList& line, const XpReaderContext& context)
         if(line.constLast() == QStringLiteral("DME-ILS"))
           updateIlsDme(line);
         else
-          writeVor(line, true, context.curFileId);
+          writeVor(line, context.curFileId, true /* DME only */);
       }
       break;
   }
@@ -536,6 +537,7 @@ void XpNavReader::finish(const XpReaderContext& context)
 void XpNavReader::reset()
 {
   airportIndex->clearSkippedIls();
+  ilsNames.clear();
 }
 
 void XpNavReader::initQueries()

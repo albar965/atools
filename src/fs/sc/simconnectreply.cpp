@@ -82,7 +82,7 @@ bool SimConnectReply::read(QIODevice *ioDevice)
 
   quint32 ts;
   in >> ts;
-  packetTs = QDateTime::fromMSecsSinceEpoch(ts, QTimeZone::UTC);
+  packetTs = QDateTime::fromSecsSinceEpoch(ts, QTimeZone::UTC);
 
   in >> cmd;
   command = Commands(cmd);

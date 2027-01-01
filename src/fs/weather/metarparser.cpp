@@ -551,8 +551,15 @@ QString MetarParser::buildMetarString(const QStringList& remarks) const
 
   // Wind ====================================
   if(_wind_dir != -1 && _wind_speed > 0.f && _wind_speed < INVALID_METAR_VALUE)
-    metarStr.append(QStringLiteral("%1%2KT").arg(_wind_dir, 3, 10, QChar('0')).
-                    arg(atools::geo::meterPerSecToKnots(_wind_speed), 2, 'f', 0, QChar('0')));
+  {
+    // Add gusts only if stronger than the wind
+    QString gust;
+    if(_gust_speed < INVALID_METAR_VALUE && _gust_speed > _wind_speed)
+      gust = QStringLiteral("G%1").arg(atools::geo::meterPerSecToKnots(_gust_speed), 2, 'f', 0, QChar('0'));
+
+    metarStr.append(QStringLiteral("%1%2%3KT").arg(_wind_dir, 3, 10, QChar('0')).
+                    arg(atools::geo::meterPerSecToKnots(_wind_speed), 2, 'f', 0, QChar('0')).arg(gust));
+  }
   else if(!(_wind_speed < INVALID_METAR_VALUE))
     metarStr.append(QStringLiteral("/////KT")); // Unknown is not calm
   else
@@ -720,9 +727,10 @@ void MetarParser::parse()
     parsed = true;
   }
 
+  // Copy before deleting since _m points into _data
+  unusedData = _m;
   delete[] _data;
   _data = nullptr;
-  unusedData = _m;
   _m = nullptr;
 }
 
@@ -1051,7 +1059,7 @@ bool MetarParser::scanWind()
     return false;
 
   int i;
-  if(!strncmp(_m, "//", 2))
+  if(!strncmp(m, "//", 2))
     m += 2, i = -1;
   else if(!scanNumber(&m, &i, 2, 3))
     return false;
@@ -1381,7 +1389,7 @@ bool MetarParser::scanWeather()
     weather += a->text.toStdString() + " ";
     if(a->id == "RA")
       _rain = w.intensity;
-    else if(a->id == "HA")
+    else if(a->id == "GR")
       _hail = w.intensity;
     else if(a->id == "SN")
       _snow = w.intensity;
@@ -1476,7 +1484,6 @@ bool MetarParser::scanSkyCondition()
      !strncmp(m, "SKC", i = 3) || // sky clear
      !strncmp(m, "NCD", i = 3) || // nil cloud detected
      !strncmp(m, "NSC", i = 3) || // no significant clouds
-     !strncmp(m, "NOSIG", i = 5) || // no significant clouds
      !strncmp(m, "CAVOK 9999", i = 10) || // ceiling and visibility OK 9999 sometimes given too
      !strncmp(m, "CAVOK", i = 5)) // ceiling and visibility OK (implies 9999)
   {

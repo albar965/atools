@@ -40,6 +40,7 @@ void AddOnCfg::onStartDocument(const QString& filename)
 {
   Q_UNUSED(filename)
   entries.clear();
+  entriesDiscovery.clear();
 }
 
 void AddOnCfg::onEndDocument(const QString& filename)

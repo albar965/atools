@@ -37,10 +37,10 @@ void atools::util::MovingAverage::addSample(float value)
     total += value - oldest;
     oldest = value;
 
-    if(currentSample > numSamples * 2)
-      // Avoid overflow
-      currentSample = numSamples;
     currentSample++;
+    if(currentSample >= numSamples * 2)
+      // Avoid overflow but keep index of the oldest
+      currentSample = numSamples;
   }
 }
 

@@ -84,7 +84,7 @@ void XmlStreamReader::checkError()
   {
     // Try to get filename for report
     QFileDevice *df = dynamic_cast<QFileDevice *>(reader->device());
-    QString name = df != nullptr ? df->fileName() : QString();
+    QString name = df != nullptr ? df->fileName() : filename;
 
     QString msg = tr("Error reading \"%1\" on line %2 column %3: %4").
                   arg(name).arg(reader->lineNumber()).arg(reader->columnNumber()).arg(reader->errorString());
@@ -245,7 +245,7 @@ bool XmlStreamReader::readAttributeBool(const QString& name, bool defaultValue)
 {
   if(reader->attributes().hasAttribute(name))
   {
-    QString str = reader->attributes().value(name).toString().simplified();
+    QString str = reader->attributes().value(name).toString().simplified().toLower();
     if(str == QStringLiteral("yes") || str == QStringLiteral("true") || str == QStringLiteral("y") || str == QStringLiteral("t") ||
        str == QStringLiteral("1"))
       return true;

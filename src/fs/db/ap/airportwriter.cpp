@@ -341,7 +341,7 @@ void AirportWriter::writeObject(const Airport *type)
     if(!type->getTowerPosition().getPos().isNull() && type->getTowerPosition().getPos().isValidRange() &&
        !type->getTowerPosition().getPos().isPole())
     {
-      bind(QStringLiteral(":tower_altitude"), roundToInt(meterToFeet(type->getPos().getAltitude())));
+      bind(QStringLiteral(":tower_altitude"), roundToInt(meterToFeet(type->getTowerPosition().getAltitude())));
       bind(QStringLiteral(":tower_lonx"), type->getTowerPosition().getLonX());
       bind(QStringLiteral(":tower_laty"), type->getTowerPosition().getLatY());
     }

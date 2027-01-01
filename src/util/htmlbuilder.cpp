@@ -124,7 +124,7 @@ QString HtmlBuilder::joinHr(QStringList strings)
 
 QString HtmlBuilder::joinP(QStringList strings)
 {
-  return atools::strJoin(QStringLiteral("<p>"), strings, QStringLiteral("<p/><p>"), QStringLiteral("<p/><p>"), QStringLiteral("</p>"));
+  return atools::strJoin(QStringLiteral("<p>"), strings, QStringLiteral("</p><p>"), QStringLiteral("</p><p>"), QStringLiteral("</p>"));
 }
 
 HtmlBuilder& HtmlBuilder::clear()
@@ -337,8 +337,6 @@ HtmlBuilder& HtmlBuilder::row2Var(const QString& name, const QVariant& value, ht
         valueStr = value.toString();
     }
     row2(name, valueStr, flags, color, background);
-    tableRowsCur++;
-    numLines++;
   }
   return *this;
 }
@@ -376,7 +374,7 @@ HtmlBuilder& HtmlBuilder::row2Warning(const QString& name, const QString& value,
 
 HtmlBuilder& HtmlBuilder::row2Error(const QString& name, const QString& value, html::Flags flags, QColor background)
 {
-  return row2(name, errorMessage(value), flags | html::NO_ENTITIES, background);
+  return row2(name, errorMessage(value), flags | html::NO_ENTITIES, QColor(), background);
 }
 
 HtmlBuilder& HtmlBuilder::row2(const QString& name, const QString& value, html::Flags flags, QColor color, QColor background)

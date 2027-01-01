@@ -490,6 +490,7 @@ int LogdataManager::importXplane(const QString& filepath,
 
         insertQuery.exec();
         undoHandler.inserted();
+        numImported++;
 
         insertQuery.clearBoundValues();
       } // if(line.size() >= 10)
