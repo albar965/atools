@@ -89,7 +89,7 @@
         <translation type="vanished">Poblando tabla de rutas VOR/NDB</translation>
     </message>
     <message>
-        <location filename="../src/fs/db/airwayresolver.cpp" line="194"/>
+        <location filename="../src/fs/db/airwayresolver.cpp" line="193"/>
         <source>Creating airways: %1...</source>
         <translation>Creando rutas aéreas: %1...</translation>
     </message>
@@ -3396,14 +3396,19 @@ Línea %2.</translation>
 <context>
     <name>atools::gui::ComboBoxHandler</name>
     <message>
-        <location filename="../src/gui/comboboxhandler.cpp" line="66"/>
+        <location filename="../src/gui/comboboxhandler.cpp" line="67"/>
         <source>Delete &amp;current List Entry &quot;%1&quot;</source>
         <translation>Eliminar elemento &amp;actual de la lista &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/gui/comboboxhandler.cpp" line="71"/>
+        <location filename="../src/gui/comboboxhandler.cpp" line="72"/>
         <source>Delete &amp;all List Entries</source>
         <translation>Eliminar &amp;todos los elementos de la lista</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/comboboxhandler.cpp" line="87"/>
+        <source>Delete all entries?</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
