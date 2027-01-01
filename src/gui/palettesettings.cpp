@@ -24,16 +24,13 @@
 namespace atools {
 namespace gui {
 
-static QMap<QString, QPalette::ColorGroup> GROUP_NAME_MAP(
-    {
+const static QMap<QString, QPalette::ColorGroup> GROUP_NAME_MAP({
       {"Active", QPalette::Active},
       {"Disabled", QPalette::Disabled},
       {"Inactive", QPalette::Inactive}
-    }
-  );
+    });
 
-static QMap<QString, QPalette::ColorRole> ROLE_NAME_MAP(
-    {
+const static QMap<QString, QPalette::ColorRole> ROLE_NAME_MAP({
       {"WindowText", QPalette::WindowText},
       {"Button", QPalette::Button},
       {"Light", QPalette::Light},
@@ -53,72 +50,70 @@ static QMap<QString, QPalette::ColorRole> ROLE_NAME_MAP(
       {"AlternateBase", QPalette::AlternateBase},
       {"NoRole", QPalette::NoRole},
       {"ToolTipBase", QPalette::ToolTipBase},
-      {"ToolTipText", QPalette::ToolTipText}
-    }
-  );
-
-PaletteSettings::PaletteSettings(const QString& settingsFile, const QString& groupName, const QString& keyPrefix)
-  : group(groupName), prefix(keyPrefix)
-{
-  settings = new QSettings(settingsFile, QSettings::IniFormat);
-}
-
-PaletteSettings::~PaletteSettings()
-{
-  delete settings;
-}
+      {"ToolTipText", QPalette::ToolTipText},
+      {"PlaceholderText", QPalette::PlaceholderText},
+      {"Accent", QPalette::Accent}
+    });
 
 void PaletteSettings::syncPalette(QPalette& palette)
 {
-  settings->setValue("Options/Version", QCoreApplication::applicationVersion());
+  QSettings settings(settingsFile, QSettings::IniFormat);
+  settings.setValue("Options/Version", QCoreApplication::applicationVersion());
 
-  settings->beginGroup(group);
+  settings.beginGroup(group);
   for(auto groupIt = GROUP_NAME_MAP.begin(); groupIt != GROUP_NAME_MAP.end(); ++groupIt)
   {
     for(auto roleIt = ROLE_NAME_MAP.begin(); roleIt != ROLE_NAME_MAP.end(); ++roleIt)
     {
       QString key(prefix + groupIt.key() + "_" + roleIt.key());
-      if(settings->contains(key))
+      if(settings.contains(key))
         palette.setColor(GROUP_NAME_MAP.value(groupIt.key()), ROLE_NAME_MAP.value(roleIt.key()),
-                         QColor(settings->value(key).toString()));
+                         QColor(settings.value(key).toString()));
       else
-        settings->setValue(key, palette.color(GROUP_NAME_MAP.value(groupIt.key()), ROLE_NAME_MAP.value(roleIt.key())).name());
+        settings.setValue(key, palette.color(GROUP_NAME_MAP.value(groupIt.key()), ROLE_NAME_MAP.value(roleIt.key())).name());
     }
   }
-  settings->endGroup();
-  settings->sync();
+
+  settings.endGroup();
+  settings.sync();
 }
 
 void PaletteSettings::savePalette(const QPalette& palette)
 {
-  settings->beginGroup(group);
+  QSettings settings(settingsFile, QSettings::IniFormat);
+  settings.beginGroup(group);
+
   for(auto groupIt = GROUP_NAME_MAP.begin(); groupIt != GROUP_NAME_MAP.end(); ++groupIt)
   {
     for(auto roleIt = ROLE_NAME_MAP.begin(); roleIt != ROLE_NAME_MAP.end(); ++roleIt)
     {
       QString key(prefix + groupIt.key() + "_" + roleIt.key());
-      settings->setValue(key, palette.color(GROUP_NAME_MAP.value(groupIt.key()), ROLE_NAME_MAP.value(roleIt.key())).name());
+      settings.setValue(key, palette.color(GROUP_NAME_MAP.value(groupIt.key()), ROLE_NAME_MAP.value(roleIt.key())).name());
     }
   }
-  settings->endGroup();
-  settings->sync();
+
+  settings.endGroup();
+  settings.sync();
 }
 
 void PaletteSettings::loadPalette(QPalette& palette)
 {
-  settings->beginGroup(group);
+  QSettings settings(settingsFile, QSettings::IniFormat);
+  settings.beginGroup(group);
+
   for(auto groupIt = GROUP_NAME_MAP.begin(); groupIt != GROUP_NAME_MAP.end(); ++groupIt)
   {
     for(auto roleIt = ROLE_NAME_MAP.begin(); roleIt != ROLE_NAME_MAP.end(); ++roleIt)
     {
       QString key(prefix + groupIt.key() + "_" + roleIt.key());
-      if(settings->contains(key))
+      if(settings.contains(key))
         palette.setColor(GROUP_NAME_MAP.value(groupIt.key()), ROLE_NAME_MAP.value(roleIt.key()),
-                         QColor(settings->value(key).toString()));
+                         QColor(settings.value(key).toString()));
     }
   }
-  settings->endGroup();
-  settings->sync();
+
+  settings.endGroup();
+  settings.sync();
 }
 
 } // namespace gui

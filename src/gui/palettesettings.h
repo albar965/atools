@@ -30,21 +30,25 @@ namespace gui {
 class PaletteSettings
 {
 public:
-  PaletteSettings(const QString& settingsFile, const QString& groupName, const QString& keyPrefix = QString());
-  virtual ~PaletteSettings();
+  PaletteSettings(const QString& settingsFileParam, const QString& groupName, const QString& keyPrefix = QString())
+    : group(groupName), prefix(keyPrefix), settingsFile(settingsFileParam)
+  {
+  }
 
   PaletteSettings(const PaletteSettings& other) = delete;
   PaletteSettings& operator=(const PaletteSettings& other) = delete;
 
-  void savePalette(const QPalette& palette);
-
+  /* Load from ini file */
   void loadPalette(QPalette& palette);
 
+  /* Writes to file and overwrites all entries */
+  void savePalette(const QPalette& palette);
+
+  /* Adds missing entries to file */
   void syncPalette(QPalette& palette);
 
 private:
-  QSettings *settings = nullptr;
-  QString group, prefix;
+  QString group, prefix, settingsFile;
 };
 
 } // namespace gui
